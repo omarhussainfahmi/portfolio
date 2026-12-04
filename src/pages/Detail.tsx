@@ -85,7 +85,7 @@ export default function Detail({ caseStudy = false }: { caseStudy?: boolean }) {
       {project.evidence && (
         <section className="project-gallery">
           <h2>Explore the work on GitHub</h2>
-          <ul className="feature-list">
+          <ul className="evidence-links">
             {project.evidence.map(({ label, url }) => (
               <li key={url}>
                 <ExternalLink className="text-link" href={url}>

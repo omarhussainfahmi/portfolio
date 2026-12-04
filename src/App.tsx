@@ -337,10 +337,20 @@ export default function App({ pages }: { pages?: ServerPages } = {}) {
               {siteConfig.location}
             </p>
           </div>
-          <div className="footer-links">
+          <nav className="footer-group" aria-label="Explore the portfolio">
+            <h3>Explore</h3>
+            <Link to="/#projects">Selected work</Link>
+            <Link to="/#experience">Experience</Link>
+            <Link to="/#certifications">Learning</Link>
+          </nav>
+          <div className="footer-group">
+            <h3>Profiles</h3>
             <ExternalLink href={siteConfig.github}>GitHub</ExternalLink>
             <ExternalLink href={siteConfig.linkedin}>LinkedIn</ExternalLink>
             <ExternalLink href={siteConfig.instagram}>Instagram</ExternalLink>
+          </div>
+          <div className="footer-group">
+            <h3>Get in touch</h3>
             <ExternalLink href={siteConfig.whatsapp}>WhatsApp</ExternalLink>
             <a href={siteConfig.phoneHref}>Call Omar</a>
             <a href={`mailto:${siteConfig.email}`} className="text-link">
