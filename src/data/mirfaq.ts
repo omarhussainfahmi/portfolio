@@ -16,6 +16,16 @@ export const mirfaq: Project = {
   cardImage: '/images/mirfaq-home.webp',
   gallery: [
     {
+      src: '/images/mirfaq-sign-in.webp',
+      alt: 'English sign-in screen with empty credentials fields and Google and Apple options',
+      caption: 'Customer sign-in screen with email and provider options.',
+    },
+    {
+      src: '/images/mirfaq-account-ar.webp',
+      alt: 'Arabic guest account overview with empty pet, appointment, order, and favorites summaries',
+      caption: 'Arabic account overview in a guest browser session.',
+    },
+    {
       src: '/images/mirfaq-catalog.webp',
       alt: 'English shop catalog with search, category filters, and four product cards',
       caption: 'English storefront catalog with search, filters, and sorting.',
@@ -26,11 +36,6 @@ export const mirfaq: Project = {
       caption: 'More of the product catalog, including prices, favorites, and pagination.',
     },
     {
-      src: '/images/mirfaq-sign-in.webp',
-      alt: 'English sign-in screen with empty credentials fields and Google and Apple options',
-      caption: 'Customer sign-in screen with email and provider options.',
-    },
-    {
       src: '/images/mirfaq-clinic-services-ar.webp',
       alt: 'Arabic right-to-left veterinary service list with prices in Saudi riyals',
       caption: 'Veterinary services and pricing in Arabic.',
@@ -39,11 +44,6 @@ export const mirfaq: Project = {
       src: '/images/mirfaq-care-services-ar.webp',
       alt: 'Arabic care services page with grooming, boarding, daycare, and training',
       caption: 'Arabic care services overview.',
-    },
-    {
-      src: '/images/mirfaq-account-ar.webp',
-      alt: 'Arabic guest account overview with empty pet, appointment, order, and favorites summaries',
-      caption: 'Arabic account overview in a guest browser session.',
     },
     {
       src: '/images/mirfaq-branches-ar.webp',
