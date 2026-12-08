@@ -13,6 +13,7 @@ export const mirfaq: Project = {
   technologies: ['Next.js', 'TypeScript', 'ASP.NET Core 10', 'C#', 'SQL Server', 'Playwright'],
   cardTechnologies: ['Next.js', 'TypeScript', 'ASP.NET Core 10', 'SQL Server'],
   image: '/images/mirfaq-home.webp',
+  cardImage: '/images/mirfaq-home.webp',
   gallery: [
     {
       src: '/images/mirfaq-home.webp',
