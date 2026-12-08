@@ -16,24 +16,39 @@ export const mirfaq: Project = {
   cardImage: '/images/mirfaq-home.webp',
   gallery: [
     {
-      src: '/images/mirfaq-home.webp',
-      alt: 'Mirfaq English homepage',
-      caption: 'English storefront homepage.',
+      src: '/images/mirfaq-catalog.webp',
+      alt: 'English shop catalog with search, category filters, and four product cards',
+      caption: 'English storefront catalog with search, filters, and sorting.',
     },
     {
-      src: '/images/mirfaq-showcase.webp',
-      alt: 'Mirfaq showcase with business and appearance controls',
-      caption: 'Switch between the store, clinic, and combined business profiles.',
+      src: '/images/mirfaq-catalog-grid.webp',
+      alt: 'Eight English catalog products with SAR prices and pagination controls',
+      caption: 'More of the product catalog, including prices, favorites, and pagination.',
     },
     {
-      src: '/images/mirfaq-clinic-ar.webp',
-      alt: 'Arabic veterinary clinic page with right-to-left navigation',
-      caption: 'The clinic experience in Arabic.',
+      src: '/images/mirfaq-sign-in.webp',
+      alt: 'English sign-in screen with empty credentials fields and Google and Apple options',
+      caption: 'Customer sign-in screen with email and provider options.',
     },
     {
-      src: '/images/mirfaq-shop-mobile.webp',
-      alt: 'Mirfaq shop catalog on a phone-sized viewport',
-      caption: 'The shop catalog on mobile.',
+      src: '/images/mirfaq-clinic-services-ar.webp',
+      alt: 'Arabic right-to-left veterinary service list with prices in Saudi riyals',
+      caption: 'Veterinary services and pricing in Arabic.',
+    },
+    {
+      src: '/images/mirfaq-care-services-ar.webp',
+      alt: 'Arabic care services page with grooming, boarding, daycare, and training',
+      caption: 'Arabic care services overview.',
+    },
+    {
+      src: '/images/mirfaq-account-ar.webp',
+      alt: 'Arabic guest account overview with empty pet, appointment, order, and favorites summaries',
+      caption: 'Arabic account overview in a guest browser session.',
+    },
+    {
+      src: '/images/mirfaq-branches-ar.webp',
+      alt: 'Arabic branch cards for Al Rawdah and Al Zahra with operating hours',
+      caption: 'Demo branch directory with operating hours in Jeddah time.',
     },
   ],
   galleryInvite:
