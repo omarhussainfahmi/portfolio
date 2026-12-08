@@ -78,35 +78,47 @@ export const mirfaq: Project = {
 
 export const mirfaqCaseSections = [
   [
-    'Phase 1: Research and planning',
-    'The brief was to adapt one product to a pet shop, clinic, or combined care center in Jeddah. I translated the research into a product specification, bilingual route inventory, Figma direction, design tokens, architecture, and API contracts. The resulting 90 screen families gave the implementation and QA phases a shared scope.',
+    'Phase 1: Research and design',
+    'Mirfaq began with a Jeddah business brief: one product should serve a pet shop, a veterinary clinic, or a combined care center. I used the research to define the retail, booking, and staff workflows, then mapped 90 screen families across guest, customer, and staff roles. The handoff included a sitemap, Arabic and English requirements, Figma designs, three visual directions, reusable design tokens, a data model, and API contracts. Saudi riyal pricing, local delivery districts, Jeddah opening hours, and right-to-left navigation informed the design from the start.',
   ],
   [
-    'Phase 2: Retail and veterinary workflows',
-    'The Next.js frontend handles bilingual navigation and keeps in-progress form state through a language switch. The ASP.NET Core API and SQL Server handle catalog variants, inventory allocation, delivery and pickup quotes, and order persistence. Veterinary workflows cover branch and practitioner availability, temporary appointment holds, rescheduling, and cancellation.',
+    'Phase 2: Application architecture',
+    'I built the bilingual interface with Next.js and TypeScript, the service API with ASP.NET Core 10 and C#, and persistence with SQL Server. The API owns transaction rules and permissions. The three local demonstration profiles use separate databases and fictional seed data, so orders and appointments persist independently. SQL migrations and repeatable seed scripts make the demo reproducible. The storefront preserves the current route and supported workflow selections when switching languages.',
   ],
   [
-    'Customer and staff operations',
-    'Owners can manage pet profiles and view released records, reminders, and orders. Staff tools handle tasks such as inventory updates, booking requests, refunds, and clinical release. Business profiles support three operating modes and independently saved appearance settings. The brand editor can preview, publish, and restore an earlier version.',
+    'From product search to order fulfillment',
+    'The SQL-backed catalog supports Arabic and English search, filtering, sorting, pagination, and variant selection. Returning from a product restores the catalog position and keyboard focus. Checkout builds a server-side quote from the chosen branch, stock, fulfillment method, district, promotion, and tax. An expired quote must be refreshed, and atomic stock allocation prevents two customers from buying the last unit. In the seeded demo, the medium carrier costs SAR 115.00 and Al Rawdah delivery adds SAR 11.50. The receipt shows a SAR 126.50 total that includes SAR 16.50 VAT. Staff can move orders through fulfillment, and finance roles can review and settle refunds.',
   ],
   [
-    'Security and provider integrations',
-    'The application checks staff permissions on administrative requests and scopes owner records to their account. The release tests covered revoked sessions, verification expiry, and owner-only record access. Pet-photo uploads check size, declared type, and file signature. Google and Apple sign-in, SMS verification, transactional email, and Stripe-hosted checkout have adapters and local tests. Live provider activation and settlement require a configured merchant environment.',
+    'Booking, scheduling, and care services',
+    'The booking flow combines branch hours, practitioner shifts, service duration, buffers, closures, and dated exceptions in Jeddah time. A temporary hold protects the selected slot while a customer completes intake. SQL serializes competing holds, and rescheduling replaces the old slot atomically. If a slot is taken, the page refreshes availability while preserving the other choices. Instant and request-only services follow different approval paths. The combined demo also models grooming, boarding, daycare, and training with their own capacity rules.',
   ],
   [
-    'Phase 3: QA and recovery',
-    'The December 7 release report recorded 48 browser tests, 19 SQL-backed API test groups, and 38 provider fixture checks passing. Browser checks covered checkout and receipts, bilingual form state, booking and cancellation, staff changes, and brand rollback. A restore drill recovered an order and appointment, compared 12 tables, and checked protection on staff access.',
+    'Pet owner portal and staff operations',
+    'Owners can manage pet profiles, appointments, reminders, and orders. Owner observations stay separate from clinical notes, which treating staff can explicitly release or retract. Staff workspaces include reception and booking queues, inventory adjustments, order fulfillment, refunds, and notification retries. Role and branch checks scope what each staff member can see or change. The separate business profiles let reviewers try the shop, clinic, and combined experiences. Staff can preview, publish, and roll back changes to bilingual branding and storefront content.',
   ],
   [
-    'Responsive design and accessibility',
-    'The release checked 90 screen families in two languages at three widths, for 540 route, direction, and layout checks. A further 222 views exercised business profiles, themes, and appearance settings. The 22 sampled views had zero axe violations under the selected WCAG A/AA rules. Physical-device screen-reader testing remains a launch task.',
+    'Security and integration boundaries',
+    'The API checks authorization on administrative requests and verifies ownership before returning private pet records. Release checks exercised revoked sessions, expired verification challenges, owner-only access, and staff MFA. Pet-photo uploads validate the request size, declared type, and file signature. The application includes adapters for Google and Apple sign-in, Twilio Verify, Resend email, and Stripe-hosted retail checkout with signed webhook events. Local fixtures exercise these integrations, including duplicate and delayed events. Real delivery and settlement require configured provider accounts and sandbox verification.',
   ],
   [
-    'Performance and tradeoffs',
-    'Responsive artwork reduced the tested mobile campaign image transfer from 57 KiB to 27 KiB. In throttled local Chromium runs, median homepage LCP improved from 1.608 s to 1.228 s in Arabic and 1.616 s to 1.104 s in English. Some language switches took longer after the change, so interaction latency still needs profiling and hosted field measurements.',
+    'Phase 3: Reliability and recovery',
+    'The December 7 release report records 48 applicable browser tests passing across desktop Chromium, mobile Chromium, and mobile WebKit, alongside 19 SQL-backed API test groups and 38 provider fixture checks. Coverage includes competing stock allocation and booking holds, quote expiry, declined payments, cancellation and rescheduling, language-switch state, staff changes, and brand rollback. The restore drill loaded a backup into a fresh QA database, compared 12 tables in both directions, and confirmed that a recovered owner could open the demo order and appointment.',
   ],
   [
-    'Release history and reviewer access',
-    'The project progressed from research and a design handoff, through full-stack implementation and bilingual browser regression checks, to Phase 3 optimization and QA. The public Vercel showcase demonstrates the interface with fictional data. The full application, automated tests, verification reports, security implementation, and commit history are in a private GitHub repository. Contact me for a source or test walkthrough.',
+    'Bilingual design and accessibility',
+    'I checked 90 mapped screen families in two languages at three widths, for 540 route, direction, and layout checks. Another 222 views covered the three business profiles, three visual directions, light and dark appearance, and a 200% text-size sample. The release audit found zero axe violations under the selected WCAG A/AA rules on 22 sampled views, including checkout and booking. The visible bilingual language label is exposed to voice-control and screen-reader software. Physical-device VoiceOver and TalkBack checks remain part of launch acceptance.',
+  ],
+  [
+    'Mobile performance and tradeoffs',
+    'Responsive artwork cut the measured campaign image transfer from 57 KiB to 27 KiB. On a local production build, six cold Chromium traces used a 390 × 844 viewport, 4× CPU throttling, 70 ms latency, and a 1.6 Mbit/s download limit. Median homepage Largest Contentful Paint dropped from 1.608 s to 1.228 s in Arabic and from 1.616 s to 1.104 s in English. The sampled collection-to-clinic scroll added no layout shift. Language switches could still feel slower under throttling, so interaction latency needs further profiling and real-world measurement.',
+  ],
+  [
+    'Development history and what reviewers can try',
+    'The work progressed from the research and design handoff to the bilingual foundation, then retail, clinic, owner and staff workflows, reusable branding, and release verification. The public Vercel showcase lets reviewers explore the catalog, clinic, and business modes in Arabic or English using fictional data. It disables checkout, booking submissions, and account actions. The private repository contains the full implementation, test suites, verification reports, and commit history. Use the source walkthrough link to request a review of those materials.',
+  ],
+  [
+    'What remains before a merchant launch',
+    'A merchant deployment needs a dedicated database, protected key storage, monitoring, a restore drill on the target host, approved bilingual content, and real branch and practitioner details. The merchant also needs to confirm payment-provider eligibility, settlement, refunds, and applicable tax and invoicing requirements. Real-device accessibility and hosted performance checks are part of that final acceptance.',
   ],
 ] as const;
