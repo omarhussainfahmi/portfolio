@@ -101,13 +101,15 @@ export default function GithubSection() {
         Personal and team projects, including Next Chapter in the shared project repository.
       </p>
       <div className="repo-grid project-repositories">
-        {projects.map((project) => (
-          <article key={project.id}>
-            <ExternalLink href={project.githubUrl}>{project.title}</ExternalLink>
-            <p>{project.description}</p>
-            <span>{project.githubUrl.replace('https://github.com/', '')}</span>
-          </article>
-        ))}
+        {projects
+          .filter((project) => !project.privateRepository)
+          .map((project) => (
+            <article key={project.id}>
+              <ExternalLink href={project.githubUrl}>{project.title}</ExternalLink>
+              <p>{project.description}</p>
+              <span>{project.githubUrl.replace('https://github.com/', '')}</span>
+            </article>
+          ))}
       </div>
       {!data && !error && (
         <div className="github-loading" role="status">

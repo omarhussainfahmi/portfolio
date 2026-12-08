@@ -1,3 +1,4 @@
+import { mirfaq, mirfaqCaseSections } from './mirfaq';
 import { stocklumo, stocklumoCaseSections } from './stocklumo';
 
 export interface GalleryImage {
@@ -22,6 +23,7 @@ export interface Project {
   liveUrl?: string;
   liveUnavailable?: boolean;
   githubUrl: string;
+  privateRepository?: boolean;
   videoUrl?: string;
   videoEmbedUrl?: string;
   documentationUrl?: string;
@@ -36,6 +38,7 @@ export interface Project {
 }
 export const projects: Project[] = [
   stocklumo,
+  mirfaq,
   {
     id: 'next-chapter',
     cardTechnologies: ['HTML', 'PHP', 'MySQL', 'Google Books API'],
@@ -209,6 +212,7 @@ export const caseSections = [
   ],
 ] as const;
 export function getCaseSections(slug: string) {
+  if (slug === mirfaq.slug) return mirfaqCaseSections;
   if (slug === stocklumo.slug) return stocklumoCaseSections;
   return slug === 'next-chapter' ? caseSections : [];
 }

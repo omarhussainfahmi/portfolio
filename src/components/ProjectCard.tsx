@@ -46,7 +46,9 @@ export default function ProjectCard({ project, index = 0 }: { project: Project; 
           <Link to={`/projects/${project.slug}`}>
             View details <ArrowRight size={17} />
           </Link>
-          <ExternalLink href={project.githubUrl}>GitHub</ExternalLink>
+          {!project.privateRepository && (
+            <ExternalLink href={project.githubUrl}>GitHub</ExternalLink>
+          )}
           {project.liveUrl &&
             (project.liveUnavailable ? (
               <span className="demo-unavailable">Demo unavailable</span>

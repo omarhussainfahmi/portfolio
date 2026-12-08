@@ -9,6 +9,7 @@ My personal portfolio brings together full-stack development, SAP Fiori, ABAP Cl
 
 - Responsive layouts, light/dark themes, and a persistent mobile email/CV bar.
 - Normal and recruiter modes, with projects and certifications available in both.
+- [Mirfaq](https://omar-hussain-fahmi-portfolio.pages.dev/case-studies/mirfaq/) covers bilingual commerce and booking, staff operations, test and security evidence, and the public Vercel showcase. The full Mirfaq repository is private.
 - Project pages and case studies for Stocklumo and Next Chapter. Stocklumo links to the live app, source, tests, security changes, and development history. Next Chapter includes an optional LinkedIn walkthrough.
 - The [Stocklumo case study](https://omar-hussain-fahmi-portfolio.pages.dev/case-studies/stocklumo/) covers provider recovery, the local research prototype, and production verification. Its gallery has 13 screenshots, led by the dark and light homepages.
 - The contact section and footer link to Instagram, WhatsApp, email, and click-to-call.

@@ -50,9 +50,15 @@ export default function Detail({ caseStudy = false }: { caseStudy?: boolean }) {
                 Live demo
               </ExternalLink>
             ))}
-          <ExternalLink className="button secondary" href={project.githubUrl}>
-            GitHub repository
-          </ExternalLink>
+          {project.privateRepository ? (
+            <Link className="button secondary" to="/#contact">
+              Request a source walkthrough
+            </Link>
+          ) : (
+            <ExternalLink className="button secondary" href={project.githubUrl}>
+              GitHub repository
+            </ExternalLink>
+          )}
           {project.videoUrl && (
             <ExternalLink className="button secondary" href={project.videoUrl}>
               LinkedIn video
@@ -84,7 +90,11 @@ export default function Detail({ caseStudy = false }: { caseStudy?: boolean }) {
       )}
       {project.evidence && (
         <section className="project-gallery">
-          <h2>Explore the work on GitHub</h2>
+          <h2>
+            {project.privateRepository
+              ? 'Explore the interactive showcase'
+              : 'Explore the work on GitHub'}
+          </h2>
           <ul className="evidence-links">
             {project.evidence.map(({ label, url }) => (
               <li key={url}>
