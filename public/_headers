@@ -3,10 +3,16 @@
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com https://cloudflareinsights.com; frame-src https://www.linkedin.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; frame-src https://www.linkedin.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=31536000; includeSubDomains
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+/art/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=3600
+/previews/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=3600
+/images/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=3600
 /OmarHussainCV.pdf
   Content-Disposition: attachment; filename="OmarHussainCV.pdf"
   Cache-Control: public, max-age=3600

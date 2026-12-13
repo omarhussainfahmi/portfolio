@@ -1,12 +1,31 @@
 # Sources and attribution
 
-Portfolio identity, experience, education, skills and certifications were supplied by Omar Hussain Fahmi. Public professional links are listed on the live portfolio.
+Omar Hussain Fahmi supplied the public profile, work history, education, certifications, contact links and project screenshots.
 
-- [Next Chapter repository](https://github.com/qus0i/Graduation-project): team graduation project, including the original low-fidelity homepage wireframe used here. The wireframe is labeled as a wireframe, not a screenshot of the deployed application.
-- [Next Chapter video post](https://lnkd.in/p/evh-tuQV): the team's walkthrough shared through Omar's LinkedIn post. The player is optional and loaded only after a visitor's explicit choice.
-- [ASP.NET sample repository](https://github.com/omarhussainfahmi/ASP.NET-project-Full-dummy-sample-): the portfolio distinguishes repository-backed information from technical assessment and proposed future improvements.
-- The original project report and CV are available through the live portfolio. They are intentionally not copied into this source repository.
-- Interface icons use Lucide. Technology brand icons are sourced from Simple Icons. Their respective licenses and trademark rights still apply.
-- Inter and Poppins fonts are self-hosted through their npm font packages, which retain their own license notices.
+## Project evidence
 
-Descriptions of measured performance are dated lab observations. They do not claim identical results for every visitor or certify the security of the linked sample projects. No testimonials, contribution totals, or project results were invented.
+- [Stocklumo](https://github.com/omarhussainfahmi/stocklumo) contains the public implementation, tests, workflow and history. The portfolio uses Omar’s 13 screenshots. The dark home page is the cover.
+- [Mirfaq’s public showcase](https://mirfaq-by-omar.vercel.app/en/showcase) demonstrates bilingual commerce and care workflows with fictional data. Its source is private. The gallery starts with sign-in and the Arabic guest account overview.
+- [Next Chapter](https://github.com/qus0i/Graduation-project) is a team project. Its low-fidelity homepage wireframe comes from the repository. The [team walkthrough](https://lnkd.in/p/evh-tuQV) loads from LinkedIn only when requested. The project report and CV are separate owner downloads.
+- [The ASP.NET MVC sample](https://github.com/omarhussainfahmi/ASP.NET-project-Full-dummy-sample-) supplies the implementation details. The project page separates technical assessment and proposed improvements from existing features.
+- The Blog links to sections of the project case studies. Standalone articles appear only when supplied.
+
+## Artwork
+
+The OF module, book and code keycaps are original Blender scenes in [scripts/art](../scripts/art). The four orthographic plates share a camera and lighting. Browsers animate their individual projections and use responsive AVIF or WebP assets. The book and keycaps are illustrations. The gallery uses the original project imagery.
+
+The generated assets are checked in. To regenerate them with Blender 4.5, installed npm dependencies and Playwright Chromium, run these commands from the repository root. Use a separate working directory for the large intermediate renders.
+
+```sh
+blender -b -t 6 -P scripts/art/assembly.py -- ../renders parts 1600
+blender -b -t 6 -P scripts/art/studies.py -- ../renders parts 1250
+node scripts/art/export.mjs ../renders
+node scripts/art/previews.mjs
+node scripts/art/brand.mjs
+```
+
+The globe uses the [Natural Earth 1:110m land polygons](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/), available under [Natural Earth’s public domain terms](https://www.naturalearthdata.com/about/terms-of-use/). Download the [pinned v5.1.2 GeoJSON](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_110m_land.geojson) and run `node scripts/art/land.mjs ../ne_110m_land.geojson` with the path to that file. The script checks its SHA-256 and samples the land into runs of dots. The [Jeddah city reference](https://www.geonames.org/105343/jeddah.html) is from [GeoNames](https://www.geonames.org/about.html), rounded to two decimal places. The globe has no access to visitor location.
+
+Lucide supplies interface icons and Simple Icons supplies technology marks. The site self-hosts Inter and Manrope through their Fontsource packages. Their respective licenses and trademark rights apply.
+
+Performance measurements are lab observations for the recorded configuration. They do not certify the security of linked projects or guarantee the same results on every device.

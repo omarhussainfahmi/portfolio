@@ -8,7 +8,7 @@ export default function SiteInformation({ terms = false }: { terms?: boolean }) 
       <Link className="text-link" to="/">
         <ArrowLeft size={17} aria-hidden="true" /> Back to portfolio
       </Link>
-      <p className="eyebrow">PORTFOLIO INFORMATION / UPDATED 18 OCTOBER 2026</p>
+      <p className="eyebrow">Portfolio information / Updated 12 December 2026</p>
       <h1>{terms ? 'Website terms' : 'Privacy & cookies'}</h1>
       {terms ? (
         <>
@@ -48,18 +48,17 @@ export default function SiteInformation({ terms = false }: { terms?: boolean }) 
           </p>
           <h2>Contacting me</h2>
           <p>
-            Email and phone links open your mail or calling application. Instagram and WhatsApp
-            open those services, where their privacy policies apply. I use the information you send
-            to respond to your enquiry. Please avoid sending sensitive documents in an initial
-            message. This portfolio has no contact form, visitor account, payment system, or
-            mailing list.
+            Email and phone links open your mail or calling application. Instagram and WhatsApp open
+            those services, where their privacy policies apply. I use the information you send to
+            respond to your enquiry. Please avoid sending sensitive documents in an initial message.
+            This portfolio has no contact form, visitor account, payment system, or mailing list.
           </p>
           <h2>Browser storage and cookies</h2>
           <p>
-            The portfolio remembers your theme and recruiter-mode choices in local storage. It also
-            caches public GitHub results for a short period to reduce repeated requests. These
-            values stay in your browser; clearing this site's data in your browser settings removes
-            them. The portfolio does not set advertising cookies or use advertising pixels.
+            The portfolio remembers your theme, motion and recruiter-mode choices in local storage.
+            It also caches public GitHub results for a short period to reduce repeated requests.
+            These values stay in your browser; clearing this site's data in your browser settings
+            removes them. The portfolio does not set advertising cookies or use advertising pixels.
           </p>
           <h2>Visitor analytics and hosting</h2>
           <p>
@@ -73,8 +72,11 @@ export default function SiteInformation({ terms = false }: { terms?: boolean }) 
           </ExternalLink>
           <h2>GitHub and optional LinkedIn videos</h2>
           <p>
-            The homepage requests public repository information from GitHub. GitHub receives the
-            technical information needed for that request. LinkedIn's embedded player is loaded only
+            When you reach the GitHub section, this site requests a summary of Omar’s public
+            activity from a Cloudflare Pages Function. It fetches public data from GitHub without
+            forwarding your cookies or contact details. The browser reuses a public summary for 15
+            minutes. If GitHub is unavailable, the server can show its last successful update for up
+            to six hours, with the original timestamp. LinkedIn's embedded player is loaded only
             after you choose the video button. Loading it connects your browser to LinkedIn, which
             may use cookies and process information under its own policy. You can browse the
             portfolio without loading that player.

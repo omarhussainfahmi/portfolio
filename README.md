@@ -1,33 +1,32 @@
-# Omar Hussain Fahmi - Portfolio
+# Omar Hussain Fahmi — Portfolio
 
-[Visit the live portfolio](https://omar-hussain-fahmi-portfolio.pages.dev/) 
-![Omar Hussain Fahmi portfolio](public/og.png)
+[Visit the portfolio](https://omar-hussain-fahmi-portfolio.pages.dev/) · [Explore the projects](https://omar-hussain-fahmi-portfolio.pages.dev/#projects) · [View the checks](https://github.com/omarhussainfahmi/portfolio/actions)
 
-My personal portfolio brings together full-stack development, SAP Fiori, ABAP Cloud, and UI/UX work. It presents selected projects, technical case studies, professional experience, education, and certifications, with a focused recruiter view for a quick introduction.
+![Omar Hussain Fahmi, full-stack development and SAP, alongside a four-layer OF module](public/og.png)
 
-## Features
+I’m a Computer Information Systems graduate based in Jeddah. This portfolio shows how I approach interfaces, APIs, databases and testing. Open **Explode view** to separate the four layers of the OF model. Each layer leads to an implementation decision in a project.
 
-- Responsive layouts, light/dark themes, and a persistent mobile email/CV bar.
-- Normal and recruiter modes, with projects and certifications available in both.
-- [Mirfaq](https://omar-hussain-fahmi-portfolio.pages.dev/case-studies/mirfaq/) covers bilingual commerce and booking, staff operations, test and security evidence, and the public Vercel showcase. The full Mirfaq repository is private.
-- Project pages and case studies for Stocklumo and Next Chapter. Stocklumo links to the live app, source, tests, security changes, and development history. Next Chapter includes an optional LinkedIn walkthrough.
-- The [Stocklumo case study](https://omar-hussain-fahmi-portfolio.pages.dev/case-studies/stocklumo/) covers provider recovery, the local research prototype, and production verification. Its gallery has 13 screenshots, led by the dark and light homepages.
-- The contact section and footer link to Instagram, WhatsApp, email, and click-to-call.
-- Searchable navigation, an interactive portfolio terminal, and keyboard-accessible dialogs.
-- Public GitHub activity with caching, deferred requests, and useful rate-limit fallbacks.
-- Prerendered HTML, page metadata, social previews, sitemap, robots.txt, and a custom 404.
-- Self-hosted fonts, SVG icons, optimized images, and reduced-motion support.
-- Privacy information and website terms. The deployed site uses cookie-free Cloudflare Web Analytics; LinkedIn media loads only when requested.
+**Recruiter mode** gives a shorter introduction with the projects, experience, certifications, CV and contact options together. The English and Arabic versions of my introduction are available in either mode.
 
-## Stack
+## Projects
 
-React 19 · TypeScript · Vite · React Router · Lucide · CSS · Playwright · axe-core
+| Project | What to look for |
+| --- | --- |
+| [Stocklumo](https://omar-hussain-fahmi-portfolio.pages.dev/case-studies/stocklumo/) | How one market feed serves multiple browsers, how the app handles late quotes and how I tested recovery. Includes links to source, release checks and commit history. |
+| [Mirfaq](https://omar-hussain-fahmi-portfolio.pages.dev/case-studies/mirfaq/) | Arabic and English layouts, competing appointment requests, SQL transactions, access controls and recovery testing. The public demo supports browsing. The source remains private. |
+| [Next Chapter](https://omar-hussain-fahmi-portfolio.pages.dev/case-studies/next-chapter/) | A university team project connecting Google Books to MySQL reading lists. Includes my responsibilities, a project report and an optional walkthrough. |
+| [ASP.NET MVC sample](https://omar-hussain-fahmi-portfolio.pages.dev/projects/asp-net-project/) | How a person-management request travels between Razor views, application services and data access. The project page identifies technical challenges and future work. |
 
-The production site is hosted on Cloudflare Pages. It has no database, contact submission endpoint, or required private API key.
+## How this site works
 
-## Run locally
+- **Interface.** React 19, TypeScript, React Router and CSS. The home page uses four independently animated Blender renders, a draggable globe centered on Jeddah and interactive project previews. The gallery supports keyboard navigation, swiping, zoom and pan. Pause animations from the menu or use the operating system’s reduced-motion preference.
+- **Delivery.** Vite builds the client. [The prerenderer](scripts/prerender.tsx) writes HTML, page metadata, a sitemap, robots.txt, a 404 page and a hash for the initial preferences script. Most of the site can be read before React starts.
+- **Public data.** A [Cloudflare Pages Worker](server/worker.ts) serves `GET /api/github`. It requests one public account, validates the data and returns a small set of fields. The browser starts the request near the GitHub section. The site reuses a snapshot for 15 minutes and can show a time-stamped copy during an outage for up to six hours. Project and profile links stay available independently.
+- **Access.** Search with Ctrl/⌘ + K, open the interactive terminal or use the navigation menu. All project screenshots and fonts are self-hosted. The LinkedIn player loads only on request.
 
-Use Node.js 24, the version used by CI.
+## Local development
+
+Use Node.js 24, matching CI.
 
 ```sh
 git clone https://github.com/omarhussainfahmi/portfolio.git
@@ -36,65 +35,29 @@ npm ci
 npm run dev
 ```
 
-Development opens at `http://127.0.0.1:5173`. For a production preview:
+Open [the development server](http://127.0.0.1:5173/). To try the production build, run `npm run build`, then `npm run preview` and open [the preview](http://127.0.0.1:4173/). Both servers run the same feed handler with an in-memory cache. No account, database or private API key is required.
+
+## Verification
 
 ```sh
-npm run build
-npm run preview
-```
-
-The build type-checks the project and creates static pages in `dist/`. The preview runs at `http://127.0.0.1:4173`.
-
-## Checks
-
-```sh
+npx playwright install chromium webkit
 npm run check:publication
 npm run lint
 npm run typecheck
 npm run build
-npm test
-npx playwright test --browser=webkit
+npm run test:all
 npm audit --audit-level=high
 ```
 
-Install the test browsers once with `npx playwright install chromium webkit`. Automated checks cover routes, metadata, mobile layouts, accessibility in both themes, certificate filtering, dialogs and keyboard focus, project cards, API failures, and optional media loading. Fixtures are used only in tests.
+The [tests](tests/) cover the API, privacy boundaries, static HTML, responsive layouts, keyboard focus, theme and recruiter preferences, motion controls, galleries and accessibility with axe-core. GitHub Actions also runs a redacted Gitleaks history scan. To check staged files locally, install Gitleaks and run `git config core.hooksPath .githooks`.
 
-The October 2026 release passed 36 checks each in Chromium and WebKit. Its public mobile Lighthouse run scored 99 for performance and 100 for accessibility, best practices, and SEO, with an LCP of 1.8 seconds. These are dated lab results, not guarantees for every device or connection.
+## Source and release
 
-## Project structure
+- `src/data/` contains the public profile, certifications, experience, project evidence and routes.
+- `src/components/` and `src/pages/` hold the interactions and page layouts. The CSS files in `src/` define the two themes and responsive states.
+- `server/` holds the Pages entry point, the feed and the local adapter.
+- `scripts/art/` reproduces the model, supporting illustrations, icons, previews and sampled land data. The finished assets are included for a normal build.
 
-- `src/data/` - profile, experience, certifications, projects, articles, and metadata.
-- `src/pages/` - homepage, project/case-study pages, articles, privacy, and website terms.
-- `src/components/` - shared interface, media, navigation tools, and GitHub activity.
-- `src/styles.css` and `src/sections.css` - themes and responsive styling.
-- `public/` - public brand assets, icons, fonts supplied by the build, and security headers.
-- `scripts/prerender.tsx` - static page generation, metadata, sitemap, and robots.txt.
-- `tests/` - browser and accessibility regression checks.
+The public repository contains reviewed source and web assets. Personal downloads, private project code, administrative screenshots, backup archives and raw audit reports stay outside Git. The CV and project report links point to the live site. Preserve the owner’s download files separately when deploying an update.
 
-## Privacy and secrets
-
-This repository contains reviewed website source. CV/report downloads, dashboard screenshots, raw audit logs, local backups, environment files, and old hosting metadata are intentionally excluded. Download links point to the existing live portfolio, so these personal documents do not need to be copied into GitHub.
-
-The name, professional contact information, project links, and certifications already shown on the live portfolio remain part of the site content. No private API key is needed: GitHub data uses its public unauthenticated API. Never place credentials in client code or variables prefixed with `VITE_`, because those values are exposed to browsers. See [SECURITY.md](SECURITY.md).
-
-## Configuration and deployment
-
-`VITE_SITE_URL` is an optional **public** HTTPS origin used for canonical URLs, metadata, and the sitemap. `.env.example` documents it. Review `src/data/siteConfig.ts` and project download links when adapting the site for another owner or domain.
-
-Run the checks, then upload the **contents of `dist/`** to Cloudflare Pages. Keep `public/_headers` so the host can apply CSP, HTTPS, referrer, and other security headers. Vite's local preview does not simulate host headers. Cloudflare analytics is enabled in the owner's hosting dashboard; no tracking credential is committed here.
-
-See [deployment notes](docs/DEPLOYMENT.md) and [sources and attribution](docs/SOURCES.md).
-
-## Content and reuse
-
-This is Omar Hussain Fahmi's personal portfolio. Personal content, certificates, project documentation, third-party trademarks, and linked repositories retain their respective ownership and license terms. Review those rights before reusing materials; publication of this repository does not grant a blanket license to personal documents or third-party project assets.
-
-For optional local commit protection, install Gitleaks and run `git config core.hooksPath .githooks`. The hook checks staged source and blocks a commit if its checks fail. CI performs the publication check and a redacted Git-history secret scan as well.
-
-## Reel review improvements - 21 October 2026
-
-[Review notes](docs/REEL-REVIEW.md) map all ten supplied reels to applicable changes and explain review limits and excluded advice. Scroll progress now avoids a full React tree update on every pixel and coalesces work per animation frame. Command search adds Home/End navigation and keeps selection visible; the navigation disclosure supports outside/focus dismissal and Escape focus return. GitHub cache/provider validation rejects corrupt or future-dated data and unsafe cached links. The Vite development dependency was patched to 7.3.7 after a package audit reported advisories. Existing architecture, themes, content, routes and downloads are preserved.
-
-Verification: production build, TypeScript and ESLint passed; all 40 tests passed in Chromium and all 40 passed in WebKit. The package audit reported zero known vulnerabilities. Publication policy checks passed for the reviewed source; private downloads and internal records remain excluded from GitHub. Tests cover all existing routes, nine responsive widths, both themes, mobile actions, filtering, dialogs, optional media, command selection and malformed/future cache data. Pending scroll work is non-urgent so it does not interrupt hydration of deferred sections.
-
-The tested application build from commit `4ffcf8e` was uploaded to the existing Cloudflare Pages project and the dashboard confirmed deployment success. The live command palette's End navigation selected and revealed Terminal correctly. Local source/website ZIPs and dated backups were refreshed. The remote README edit that removed the top case-study link was preserved when integrating this work.
+See [deployment and rollback](docs/DEPLOYMENT.md), [security and privacy](SECURITY.md), [artwork and sources](docs/SOURCES.md) and [the earlier design review](docs/REEL-REVIEW.md). Personal material and third-party assets retain their respective ownership and license terms.

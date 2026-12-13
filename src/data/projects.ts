@@ -3,6 +3,7 @@ import { stocklumo, stocklumoCaseSections } from './stocklumo';
 
 export interface GalleryImage {
   src: string;
+  previewLabel?: string;
   alt: string;
   caption: string;
 }
@@ -44,7 +45,8 @@ export const projects: Project[] = [
     cardTechnologies: ['HTML', 'PHP', 'MySQL', 'Google Books API'],
     slug: 'next-chapter',
     title: 'Next Chapter',
-    description: 'A new chapter in book discovery.',
+    description:
+      'Search Google Books, build reading lists and discover recommendations from other readers.',
     longDescription:
       'Next Chapter is a University of Jordan graduation project that brings book search, reader ratings, reviews, and personal reading lists into one website. Readers can explore titles from Google Books, choose their favorite genres, and discover suggestions from the community.',
     dates: 'Feb 2025 - Jun 2025',
@@ -85,10 +87,11 @@ export const projects: Project[] = [
   },
   {
     id: 'asp-net-project',
-    cardTechnologies: ['C#', 'ASP.NET Core MVC', 'SQL Server', 'Razor'],
+    cardTechnologies: ['C#', 'ASP.NET Core MVC', '.NET 8', 'Razor'],
     slug: 'asp-net-project',
     title: 'ASP.NET Project - Full Dummy Sample',
-    description: 'Exploring the layers of an MVC application.',
+    description:
+      'A person management sample that follows MVC requests from Razor views to the database.',
     longDescription:
       'A learning-oriented ASP.NET Core MVC sample organized into entities, service contracts, services, and repositories. The repository contains person-management functionality, country and product views, custom filters, and exception-handling components.',
     technologies: [

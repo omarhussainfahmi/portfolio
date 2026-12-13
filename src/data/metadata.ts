@@ -39,7 +39,7 @@ export function pageMetadata(path: string) {
       : a
         ? a.description
         : clean === '/blog'
-          ? 'Articles and notes on development, SAP, and continuous learning. Articles coming soon.'
+          ? 'Engineering notes on live prices, appointment scheduling and book recommendations from Omar’s Stocklumo, Mirfaq and Next Chapter case studies.'
           : siteConfig.summary);
   return {
     title,

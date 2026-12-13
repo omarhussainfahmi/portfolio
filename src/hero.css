@@ -1,0 +1,694 @@
+/* Designed around the orthographic projection in scripts/art/assembly.py. */
+.hero {
+  margin-top: calc(-1 * var(--bar) - 1px);
+  padding-top: calc(var(--bar) + 1px);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse 49% 76% at 78% 46%, #5241b42a, transparent 80%),
+    radial-gradient(ellipse 36% 45% at 100% 8%, #5957c11f, transparent 87%);
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image: radial-gradient(circle at 1px 1px, #a09ae03a 0.75px, transparent 1px);
+  background-size: 29px 29px;
+  mask-image: radial-gradient(ellipse 45% 57% at 78% 52%, #000 45%, transparent 100%);
+}
+.hero-stage,
+.hero-rail {
+  width: var(--page);
+  margin: auto;
+}
+.hero-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.07fr 1fr;
+  align-items: center;
+  min-height: clamp(598px, calc(100svh - var(--bar) - 92px), 930px);
+  padding-block: 34px 40px;
+}
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+.availability {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  font-weight: 500;
+  color: var(--muted);
+  margin: 0 0 clamp(20px, 2vw, 36px) 3px;
+}
+.availability span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow:
+    0 0 0 5px color-mix(in srgb, var(--mint) 10%, transparent),
+    0 0 14px color-mix(in srgb, var(--mint) 44%, transparent);
+}
+.hero h1 {
+  font-weight: 690;
+  font-size: min(6.86vw, 110px);
+  line-height: 0.995;
+  letter-spacing: -0.061em;
+  word-spacing: 0.056em;
+  margin-left: -0.052em;
+}
+.name-line {
+  display: block;
+  white-space: nowrap;
+}
+.name-stop {
+  margin-left: 0.012em;
+}
+.role-line {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--accent);
+  margin: clamp(22px, 2vw, 36px) 0 15px;
+  font: 600 clamp(1.17rem, 1.76vw, 1.78rem)/1.32 var(--display);
+  letter-spacing: -0.033em;
+}
+.role-line svg {
+  width: 1em;
+  height: 1em;
+  stroke-width: 2.15;
+}
+.role-rotator {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+.role-rotator span {
+  grid-area: 1/1;
+  visibility: hidden;
+  opacity: 0;
+  align-self: center;
+}
+.role-rotator .role-active {
+  visibility: visible;
+  opacity: 1;
+  animation: role-change 0.56s var(--ease);
+}
+@keyframes role-change {
+  from {
+    transform: translateY(0.34em);
+    clip-path: inset(86% -4px 0);
+  }
+  to {
+    clip-path: inset(-4px);
+  }
+}
+.hero-description {
+  font-size: clamp(1rem, 1.18vw, 1.15rem);
+  max-width: 44ch;
+  line-height: 1.7;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: clamp(25px, 2.55vw, 44px);
+}
+.hero-actions .secondary {
+  background: transparent;
+}
+.hero-rail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 91px;
+  border-top: 1px solid var(--line);
+  position: relative;
+  font-size: 0.815rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+.hero-meta,
+.hero-meta a,
+.location,
+.scroll-cue {
+  display: flex;
+  align-items: center;
+}
+.hero-meta {
+  gap: 30px;
+}
+.hero-meta a {
+  gap: 7px;
+}
+.hero-meta a svg:first-child {
+  display: none;
+}
+.location {
+  gap: 9px;
+  margin-right: 2px;
+  padding-right: 30px;
+  border-right: 1px solid var(--line);
+}
+.location time {
+  font-variant-numeric: tabular-nums;
+  color: var(--soft);
+}
+.scroll-cue {
+  gap: 13px;
+}
+.scroll-cue span {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.scroll-cue:hover span {
+  color: var(--accent);
+  border-color: currentColor;
+}
+.hero-panel {
+  position: relative;
+  align-self: center;
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  width: min(49.8vw, 78svh, 800px);
+  min-width: min(44vw, 590px);
+  aspect-ratio: 1;
+  margin: -6% -8% -3% -3%;
+  isolation: isolate;
+  outline-offset: 4px;
+  border-radius: 24%;
+  --travel: 0;
+  --mx: 0;
+  --my: 0;
+}
+.hero-panel::before,
+.explorer-art::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  inset: -12%;
+  background: radial-gradient(
+    ellipse 50% 48% at 50% 52%,
+    #6058ff5e 0%,
+    #4a39d932 38%,
+    #5848ca13 60%,
+    transparent 79%
+  );
+}
+.hero-panel::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 85% 12% 4%;
+  border-radius: 50%;
+  filter: blur(20px);
+  background: radial-gradient(ellipse at center, #070719be, #3e2f9f48 45%, transparent 69%);
+  opacity: calc(0.73 - var(--travel) * 0.5);
+}
+[data-theme='light'] .hero-panel::after {
+  opacity: 0.28;
+}
+.orbits {
+  position: absolute;
+  inset: 1%;
+  pointer-events: none;
+  transform: rotate(calc(var(--travel) * 17deg));
+}
+.orbits i {
+  position: absolute;
+  display: block;
+  inset: 0;
+  border: 1px solid color-mix(in srgb, var(--accent) 17%, transparent);
+  border-radius: 50%;
+}
+.orbits i:nth-child(1) {
+  inset: 6%;
+  mask-image: linear-gradient(85deg, #000a, transparent 35%, #000);
+}
+.orbits i:nth-child(2) {
+  inset: 0;
+  border-style: dashed;
+  opacity: 0.67;
+  mask-image: linear-gradient(165deg, #000, transparent 34%, #000 65%, transparent);
+}
+.orbits i:nth-child(3) {
+  inset: 27% -12% 26%;
+  transform: rotate(-29deg);
+  opacity: 0.83;
+}
+.orbits i:nth-child(4) {
+  inset: 29% -9% 31%;
+  transform: rotate(-29deg);
+  opacity: 0.37;
+}
+.orbits b {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--violet);
+  border-radius: 50%;
+}
+.orbits b:first-of-type {
+  left: 12.25%;
+  top: 26%;
+}
+.orbits b:nth-of-type(2) {
+  right: 5.7%;
+  top: 51%;
+  width: 4px;
+  height: 4px;
+}
+.orbits b:nth-of-type(3) {
+  bottom: 14.5%;
+  right: 22.5%;
+  opacity: 0.7;
+  width: 4px;
+  height: 4px;
+}
+.assembly-model {
+  display: block;
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+  isolation: isolate;
+  pointer-events: none;
+  user-select: none;
+}
+.hero-panel .assembly-model {
+  width: 96%;
+  --spread: calc(0.32 + var(--travel) * 0.78);
+  transform: translate3d(
+      calc(var(--mx) * 2.5%),
+      calc(-2.4% + var(--my) * 2.5% - var(--travel) * 18%),
+      0
+    )
+    rotate(calc(var(--mx) * 4deg - var(--travel) * 10deg));
+  transition: transform 0.45s var(--ease);
+}
+.component,
+.component img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.component {
+  transform: translate3d(
+    calc((var(--spread) - 0.32) * var(--depth) * 4.3%),
+    calc((var(--spread) - 0.32) * var(--depth) * -18.5%),
+    0
+  );
+  transition:
+    filter 0.38s var(--ease),
+    opacity 0.36s;
+}
+.hero-panel .component {
+  transition: transform 0.26s var(--ease);
+}
+.hero-panel .component-logic::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mask: url('/art/logic-720.webp') center/contain no-repeat;
+  mask-image: image-set(
+    url('/art/logic-720.avif') type('image/avif'),
+    url('/art/logic-720.webp') type('image/webp')
+  );
+  background: linear-gradient(120deg, transparent 40%, #d9ebff82 50%, transparent 60%) no-repeat;
+  background-size: 270% 100%;
+  background-position: 100% 0;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html:not([data-motion='off']) .hero-panel:hover .component-logic::after {
+    content: '';
+    animation: power-on 1s var(--ease) both;
+  }
+}
+@keyframes power-on {
+  to {
+    background-position: 0 0;
+  }
+}
+.component img {
+  object-fit: contain;
+}
+.explode-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  position: absolute;
+  z-index: 6;
+  bottom: -1.5%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--muted);
+  padding: 10px 17px;
+  border: 1px solid var(--line);
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  border-radius: 999px;
+  transition:
+    color 0.25s,
+    background 0.25s,
+    border-color 0.25s;
+}
+.explode-action svg {
+  color: var(--accent);
+}
+.hero-panel:is(:hover, :focus-visible) .explode-action {
+  color: var(--text);
+  border-color: var(--accent);
+  background: var(--raised);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='off']) .hero-panel:hover .assembly-model {
+    --spread: calc(0.47 + var(--travel) * 0.63);
+  }
+}
+@keyframes enter-type {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+    clip-path: inset(0 0 90% 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(-20%);
+  }
+}
+@keyframes assemble {
+  from {
+    translate: calc((var(--depth) + 1.5) * 3.5%) calc((var(--depth) + 1.5) * -15%);
+    opacity: 0;
+    rotate: -9deg;
+  }
+  to {
+    translate: 0 0;
+    opacity: 1;
+    rotate: 0deg;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy .name-line {
+    animation: enter-type 0.74s var(--ease) backwards;
+  }
+  .hero-copy .name-line:last-child {
+    animation-delay: 0.075s;
+  }
+  /* Anchor the chassis on first paint. The remaining plates descend in order. */
+  .hero-panel .component:not(.component-foundation) {
+    animation: assemble 1.02s cubic-bezier(0.16, 0.84, 0.25, 1) backwards;
+    animation-delay: calc((var(--depth) + 0.5) * 65ms);
+  }
+  .hero-rail,
+  .explode-action {
+    animation: appear 0.68s 0.48s var(--ease) backwards;
+  }
+  .hero-copy :is(.hero-description, .hero-actions) {
+    animation: appear 0.7s 0.15s var(--ease) backwards;
+  }
+}
+.recruiter-summary,
+.recruiter .standard-summary,
+html.recruiter .hero-panel,
+html.recruiter .city-scene {
+  display: none;
+}
+.recruiter .recruiter-summary {
+  display: inline;
+}
+.recruiter .hero {
+  margin-top: 0;
+  padding: 0;
+  background: none;
+}
+.recruiter .hero-stage {
+  display: block;
+  min-height: 0;
+  padding: 64px 0 46px;
+}
+.recruiter .hero-copy {
+  max-width: 1000px;
+}
+.recruiter .hero h1 {
+  font-size: clamp(2.65rem, 6vw, 6rem);
+}
+.recruiter .name-line {
+  display: inline;
+}
+.recruiter .hero-description {
+  max-width: 76ch;
+}
+.recruiter .hero-rail {
+  min-height: 70px;
+}
+.recruiter .scroll-cue,
+.recruiter .hero::before {
+  display: none;
+}
+.recruiter .hero-meta {
+  flex-direction: row;
+}
+@media (max-height: 760px) and (min-width: 941px) {
+  .hero-stage {
+    min-height: calc(100svh - var(--bar) - 74px);
+    padding-block: 23px 34px;
+  }
+  .hero h1 {
+    font-size: min(6.86vw, 12.25vh);
+  }
+  .availability {
+    margin-bottom: 18px;
+  }
+  .role-line {
+    margin: 20px 0 12px;
+  }
+  .hero-actions {
+    margin-top: 25px;
+  }
+  .hero-panel {
+    min-width: min(39vw, 530px);
+    width: min(48vw, 75svh);
+  }
+  .hero-rail {
+    min-height: 74px;
+  }
+}
+@media (max-width: 1060px) {
+  .hero-description {
+    max-width: 37ch;
+  }
+  .hero-stage {
+    grid-template-columns: 1.13fr 1fr;
+  }
+  .role-line {
+    font-size: 1.16rem;
+  }
+  .hero-panel {
+    width: 47vw;
+  }
+  .hero-actions .button {
+    padding: 0 18px;
+  }
+}
+@media (max-width: 940px) and (min-width: 761px) {
+  .hero-stage {
+    min-height: 600px;
+  }
+  .hero-description {
+    font-size: 0.945rem;
+  }
+  .hero-actions {
+    gap: 9px;
+  }
+  .hero-actions .button {
+    font-size: 0.84rem;
+    min-height: 46px;
+    padding: 0 13px;
+    gap: 8px;
+  }
+  .role-line {
+    font-size: 1.04rem;
+    gap: 6px;
+  }
+  .location {
+    border: none;
+    padding-right: 0;
+  }
+  .hero-meta {
+    gap: 17px;
+  }
+}
+@media (max-width: 760px) {
+  .hero-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    min-height: 0;
+    padding: clamp(30px, 4.45svh, 46px) 0 35px;
+  }
+  .hero-copy {
+    width: 100%;
+    max-width: 540px;
+    margin: auto;
+  }
+  .hero h1 {
+    font-size: min(13.6vw, 81px);
+    line-height: 1.01;
+  }
+  .availability {
+    font-size: 0.8rem;
+    margin-bottom: 20px;
+  }
+  .hero-description {
+    font-size: clamp(0.92rem, 3.6vw, 1rem);
+    max-width: 44ch;
+    line-height: 1.6;
+  }
+  .hero-actions {
+    margin-top: 22px;
+    gap: 10px;
+  }
+  .hero-actions .button {
+    padding: 0 clamp(12px, 4vw, 22px);
+  }
+  .role-line {
+    font-size: clamp(0.98rem, 4.25vw, 1.2rem);
+    margin: 19px 0 9px;
+    gap: 7px;
+  }
+  .role-rotator span {
+    white-space: normal;
+  }
+  .hero-panel {
+    width: min(92vw, 47svh, 500px);
+    margin: -6px auto 0;
+    left: -1.5vw;
+  }
+  .hero-panel .assembly-model {
+    width: 95%;
+  }
+  .hero::before {
+    mask-image: radial-gradient(ellipse 68% 37% at 54% 72%, #000, transparent);
+  }
+  .hero {
+    background: radial-gradient(ellipse 70% 40% at 68% 69%, #5241b435, transparent 92%);
+  }
+  .explode-action {
+    font-size: 0.78rem;
+    padding: 9px 16px;
+    bottom: -2.5%;
+  }
+  .hero-rail {
+    min-height: 68px;
+    justify-content: center;
+  }
+  .hero-meta {
+    gap: 18px;
+    justify-content: space-between;
+    width: 100%;
+  }
+  .location {
+    font-size: 0.76rem;
+    gap: 6px;
+    flex: 1;
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .hero-meta a svg:first-child {
+    display: block;
+  }
+  .hero-meta a svg:last-child,
+  .hero-meta a span,
+  .scroll-cue {
+    display: none;
+  }
+  .hero-meta a {
+    padding: 10px 0;
+  }
+  .recruiter .hero-stage {
+    padding: 32px 0 26px;
+  }
+  .recruiter .hero-description {
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+  .recruiter .name-line {
+    display: block;
+  }
+  .recruiter .hero h1 {
+    font-size: min(12.2vw, 63px);
+  }
+}
+@media (max-width: 389px) {
+  .hero-actions .button {
+    font-size: 0.8rem;
+    padding: 0 12px;
+    gap: 6px;
+    min-height: 46px;
+  }
+  .hero-actions {
+    gap: 8px;
+  }
+  .hero-stage {
+    padding-top: 28px;
+  }
+  .availability {
+    margin-bottom: 14px;
+  }
+  .role-line {
+    font-size: 0.9rem;
+    margin-top: 14px;
+  }
+  .hero-description {
+    font-size: 0.875rem;
+  }
+  .hero-meta {
+    gap: 12px;
+  }
+  .location {
+    font-size: 0.7rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-panel .assembly-model {
+    transform: translateY(-2.4%);
+  }
+}
+:root[data-motion='off'] .hero-panel .assembly-model {
+  transform: translateY(-2.4%);
+}

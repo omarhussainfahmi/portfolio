@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -15,16 +15,40 @@ import {
   Instagram,
   MessageCircle,
 } from 'lucide-react';
-import { Section, Tags, ExternalLink, Modal } from '../components/ui';
+import { Section, Tags, ExternalLink, Modal, useInteractive } from '../components/ui';
 import { skills, techStack, techIcons } from '../data/skills';
 import { experience } from '../data/experience';
 import { certificates } from '../data/certificates';
 import type { Certificate } from '../data/certificates';
 import { siteConfig, education } from '../data/siteConfig';
 import GithubSection from '../components/GithubSection';
+import { PreviewImage } from '../components/PreviewImage';
+import { projects, getCaseSections } from '../data/projects';
+const studySubjects: Record<string, string> = {
+  stocklumo: 'How a single data feed serves multiple browsers',
+  mirfaq: 'Designing a booking system in Arabic and English',
+  'next-chapter': 'Turning book searches into personal reading lists',
+};
+const skillExamples: Record<string, { label: string; to: string }> = {
+  Frontend: { label: 'How Mirfaq adapts to Arabic and English', to: '/case-studies/mirfaq#case-7' },
+  Backend: {
+    label: 'How Stocklumo shares a single market feed',
+    to: '/case-studies/stocklumo#case-2',
+  },
+  Databases: {
+    label: 'How Next Chapter stores reading lists',
+    to: '/case-studies/next-chapter#case-7',
+  },
+  SAP: { label: 'My SAP Fiori and ABAP Cloud experience', to: '/#experience' },
+  Mobile: { label: 'My mobile development placement', to: '/#mobile-experience' },
+  Testing: {
+    label: 'Testing Stocklumo when the feed fails',
+    to: '/case-studies/stocklumo#case-12',
+  },
+  Other: { label: 'Explore the project repositories', to: '/#github' },
+};
 export default function ExtendedHome() {
-  const [interactive, setInteractive] = useState(false);
-  useEffect(() => setInteractive(true), []);
+  const interactive = useInteractive();
   const [tech, setTech] = useState('All');
   const [category, setCategory] = useState('All');
   const [certificate, setCertificate] = useState<Certificate | null>(null);
@@ -41,7 +65,6 @@ export default function ExtendedHome() {
   return (
     <>
       <Section id="skills" number="03" title="My toolkit">
-        <p className="section-subtitle">A foundation in development. A focus on useful outcomes.</p>
         <div className="skills-grid">
           {Object.entries(skills).map(([label, items], i) => {
             const Icon = [Code2, Database, PanelsTopLeft][i];
@@ -56,7 +79,7 @@ export default function ExtendedHome() {
         </div>
         <div id="tech-stack" className="tech-stack advanced-section">
           <h3>Technologies I work with</h3>
-          <div className="filters" aria-label="Technology categories">
+          <div className="filters" role="group" aria-label="Technology categories">
             {['All', ...Object.keys(techStack)].map((t) => (
               <button
                 disabled={!interactive}
@@ -92,16 +115,30 @@ export default function ExtendedHome() {
               </span>
             ))}
           </div>
+          {skillExamples[tech] && (
+            <Link className="text-link skill-example" to={skillExamples[tech].to}>
+              {skillExamples[tech].label} <ArrowRight size={17} aria-hidden="true" />
+            </Link>
+          )}
         </div>
       </Section>
       <Section id="experience" number="04" title="Experience & growth">
         <div className="timeline">
           {experience.map((job, i) => (
-            <article className="timeline-row" key={job.role}>
+            <article
+              className="timeline-row"
+              data-scroll=""
+              key={job.role}
+              id={
+                job.role === 'Mobile Application Developer Trainee'
+                  ? 'mobile-experience'
+                  : undefined
+              }
+            >
               <div className="timeline-date">
                 <span className="timeline-dot" />
                 {job.dates}
-                <small>0{i + 1}</small>
+                <small aria-hidden="true">0{i + 1}</small>
               </div>
               <div>
                 <h3>{job.role}</h3>
@@ -114,38 +151,30 @@ export default function ExtendedHome() {
         </div>
       </Section>
       <Section id="case-studies" number="05" title="Behind the build" className="advanced-section">
-        <Link className="case-promo" to="/case-studies/next-chapter">
-          <div>
-            <span className="eyebrow">CASE STUDY / NEXT CHAPTER</span>
-            <h3>
-              From an idea
-              <br />
-              to the next good read.
-            </h3>
-            <p>
-              The project, the interface, and the implementation.
-              <br />A transparent look at the documented work.
-            </p>
-            <span className="text-link">
-              Read the case study <ArrowRight size={18} />
-            </span>
-          </div>
-          <div className="case-type" aria-hidden="true">
-            N<span>C</span>
-            <small>PHP · JAVASCRIPT · MYSQL</small>
-          </div>
-        </Link>
-        <p>
-          <Link className="text-link" to="/case-studies/stocklumo">
-            Stocklumo case study <ArrowRight size={18} />
-          </Link>
-        </p>
+        <div className="study-index">
+          {projects
+            .filter((p) => p.caseStudy)
+            .map((project) => (
+              <Link key={project.id} to={project.caseStudy!} data-scroll="">
+                <span className="study-thumb">
+                  <PreviewImage
+                    src={project.id === 'next-chapter' ? '/art/book.webp' : project.gallery[0].src}
+                    sizes="(max-width:760px) 90px, 160px"
+                    loading="lazy"
+                  />
+                </span>
+                <div>
+                  <span className="study-label">{project.title}</span>
+                  <h3>{studySubjects[project.id]}</h3>
+                </div>
+                <span className="study-count">{getCaseSections(project.slug).length} sections</span>
+                <ArrowRight size={25} strokeWidth={1.55} aria-hidden="true" />
+              </Link>
+            ))}
+        </div>
       </Section>
-      <Section id="certifications" number="06" title="Learning, continuously">
-        <p className="section-subtitle">
-          Specialized training across enterprise software, development, and design.
-        </p>
-        <div className="filters" aria-label="Certificate categories">
+      <Section id="certifications" number="06" title="Learning">
+        <div className="filters" role="group" aria-label="Certificate categories">
           {['All', ...new Set(certificates.map((c) => c.category))].map((c) => (
             <button
               disabled={!interactive}
@@ -199,23 +228,20 @@ export default function ExtendedHome() {
           <span className="education-languages">Arabic / English</span>
         </article>
       </Section>
-      <Section id="github" number="08" title="Code, out in the open" className="advanced-section">
+      <Section id="github" number="08" title="On GitHub" className="advanced-section">
         <GithubSection />
       </Section>
       <Section id="contact" number="09" title="Let’s build something useful.">
         <div className="contact-layout">
           <div>
             <p className="contact-lead">
-              Have an opportunity in mind?
+              Have a role or a project in mind?
               <br />
               I’d be glad to hear from you.
             </p>
             <a className="button primary" href={`mailto:${siteConfig.email}`}>
               <Mail size={18} /> Email me
             </a>
-            <p className="contact-note">
-              Opens your email app so you can send your message directly.
-            </p>
           </div>
           <div className="contact-list">
             <a href={`mailto:${siteConfig.email}`}>
@@ -245,7 +271,7 @@ export default function ExtendedHome() {
               <Github size={20} /> GitHub
             </ExternalLink>
             <div>
-              <button className="text-link" onClick={copyEmail}>
+              <button disabled={!interactive} className="text-link" onClick={copyEmail}>
                 Copy email address
               </button>
               <span className="copy-status" role="status">

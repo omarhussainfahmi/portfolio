@@ -18,7 +18,7 @@ test('certificate filters wait for their deferred click handlers', async ({ page
 });
 
 test.beforeEach(async ({ page }) => {
-  await page.route('https://api.github.com/**', (route) =>
+  await page.route('**/api/github', (route) =>
     route.fulfill({ status: 403, json: { message: 'Rate limited' } }),
   );
 });

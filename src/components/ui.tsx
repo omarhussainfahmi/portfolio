@@ -1,6 +1,15 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
 import { ArrowUpRight, X } from 'lucide-react';
+// Static HTML can appear before React handles input. Keep ordinary links usable
+// and enable JS-only controls as each Suspense boundary hydrates.
+const subscribe = () => () => {};
+const clientReady = () => true;
+const serverReady = () => false;
+export function useInteractive() {
+  return useSyncExternalStore(subscribe, clientReady, serverReady);
+}
+
 export function ExternalLink({
   href,
   children,
@@ -50,7 +59,7 @@ export function Section({
           observer.disconnect();
         }
       },
-      { threshold: 0.06 },
+      { rootMargin: '0px 0px -5% 0px' },
     );
     observer.observe(section.current);
     return () => observer.disconnect();
@@ -62,8 +71,10 @@ export function Section({
       className={`section ${className}`}
       aria-labelledby={`${id}-title`}
     >
-      <div className="section-heading">
-        <span className="eyebrow">{number} /</span>
+      <div className="section-heading" data-scroll="">
+        <span className="section-number" aria-hidden="true">
+          {number}
+        </span>
         <h2 id={`${id}-title`}>{title}</h2>
       </div>
       {children}
@@ -91,7 +102,7 @@ export function Modal({
     return () => {
       dialog?.close();
       document.body.style.overflow = before;
-      previous?.focus();
+      previous?.focus({ preventScroll: true });
     };
   }, []);
   return (

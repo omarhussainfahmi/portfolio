@@ -3,14 +3,15 @@ const files = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' })
   .split('\0')
   .filter(Boolean);
 const forbidden =
-  /^(?:\.openai\/|\.codex\/|\.sites-runtime\/|backups\/|docs\/(?:qa|internal)\/|public\/documents\/)|(?:^|\/)(?:\.env(?:\..+)?|credentials\.json|service-account[^/]*\.json|id_rsa|id_ed25519)$|\.(?:pem|key|p12|pfx|keystore|pdf|docx|zip|log)$/i;
+  /^(?:\.openai\/|\.codex\/|\.sites-runtime\/|\.wrangler\/|backups\/|docs\/(?:qa|internal)\/|public\/documents\/)|(?:^|\/)(?:\.env(?:\..+)?|credentials\.json|service-account[^/]*\.json|id_rsa|id_ed25519)$|\.(?:pem|key|p12|pfx|keystore|pdf|docx|zip|log)$/i;
 const machinePath = /(?:[A-Za-z]:[\\/]+Users[\\/]+[A-Za-z0-9._-]+[\\/]|\/Users\/[A-Za-z0-9._-]+\/)/;
 const publicEmails = new Set(['omarhussainfahmi@hotmail.com']);
 const problems = [];
 for (const file of files) {
   if (file !== '.env.example' && forbidden.test(file))
     problems.push({ file, rule: 'private-file' });
-  if (!/\.(?:tsx?|jsx?|mjs|json|css|md|ya?ml|toml|txt|example|svg)$/.test(file)) continue;
+  if (!/\.(?:tsx?|jsx?|mjs|py|ps1|html|json|css|md|ya?ml|toml|txt|example|svg)$/.test(file))
+    continue;
   const contents = execFileSync('git', ['show', `:${file}`], {
     encoding: 'utf8',
     maxBuffer: 5 * 1024 * 1024,

@@ -1,6 +1,13 @@
 # Security and privacy
 
-This is a static personal portfolio. It does not require a private GitHub token, email-service credential, or database password.
+The portfolio serves prerendered pages and a read-only public GitHub feed. No private API key, database password or email-service credential is required.
+
+## Public activity feed
+
+- `GET /api/github` reads the configured public profile, owned repositories and public events. The server constructs each upstream URL and supplies its own request headers. Visitors cannot choose a remote URL, forward a cookie or supply credentials to GitHub.
+- The Worker rejects redirects, stops long requests, validates the response and selects the fields displayed by the site. Upstream response bodies and diagnostic messages stay out of error responses.
+- A successful snapshot can be reused for 15 minutes. If the provider fails, the edge cache can serve a previously validated result for up to six hours from the original fetch, with the observation time preserved. Browser storage is optional.
+- The build generates a content security policy hash for the layout and theme bootstrap. The LinkedIn walkthrough is opt-in. The optional map uses bundled land coordinates and does not request location access.
 
 ## Keep secrets out of the browser
 

@@ -8,6 +8,10 @@ backups/
 test-results/
 playwright-report/
 *.tsbuildinfo
+__pycache__/
+*.pyc
+output/playwright/
+.playwright-cli/
 *.zip
 *.tar.gz
 *.log
@@ -37,3 +41,5 @@ service-account*.json
 .agents/
 .taste-skill/
 skills-lock.json
+
+.wrangler/

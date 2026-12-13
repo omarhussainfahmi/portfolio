@@ -1,50 +1,62 @@
-import { useState } from 'react';
-import { Play, Film } from 'lucide-react';
+import { useId, useState } from 'react';
+import { Play, X } from 'lucide-react';
 import type { Project } from '../data/projects';
-import { ExternalLink } from './ui';
+import { ExternalLink, useInteractive } from './ui';
+import { PreviewImage } from './PreviewImage';
 
 export default function ProjectVideo({ project }: { project: Project }) {
   const [loaded, setLoaded] = useState(false);
+  const interactive = useInteractive();
+  const description = useId();
   if (!project.videoUrl || !project.videoEmbedUrl) return null;
   return (
     <div className="video-showcase">
       {loaded ? (
-        <iframe
-          src={project.videoEmbedUrl}
-          title={`${project.title} website walkthrough on LinkedIn`}
-          allow="fullscreen"
-          allowFullScreen
-          referrerPolicy="strict-origin-when-cross-origin"
-        />
+        <>
+          <iframe
+            src={project.videoEmbedUrl}
+            title={project.title + ' website walkthrough on LinkedIn'}
+            allow="fullscreen"
+            allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin"
+          />
+          <button
+            className="video-close icon-button"
+            aria-label="Close walkthrough"
+            onClick={() => setLoaded(false)}
+          >
+            <X size={18} />
+          </button>
+        </>
       ) : (
         <button
           className="video-launch"
+          disabled={!interactive}
           onClick={() => setLoaded(true)}
-          aria-describedby={`video-privacy-${project.id}`}
+          aria-describedby={description}
         >
-          <span className="eyebrow">
-            <Film size={16} /> PROJECT WALKTHROUGH
+          <span className="art-projection">
+            <PreviewImage
+              src="/art/book.webp"
+              sizes="(max-width:760px) 49vw, (max-width:1600px) 22vw, 360px"
+              loading="lazy"
+            />
           </span>
+          <span className="sr-only">{project.title} in action </span>
           <span className="video-play">
-            <Play size={30} />
+            <Play size={15} fill="currentColor" aria-hidden="true" />
+            Watch the website walkthrough
           </span>
-          <strong>{project.title} in action</strong>
-          <span>Watch the website walkthrough</span>
-          <small id={`video-privacy-${project.id}`} className="video-privacy">
-            Loads LinkedIn content, which may use cookies.
-          </small>
         </button>
       )}
       <div className="video-caption">
-        <span>Team demonstration shared in Omar’s LinkedIn post.</span>
+        <span id={description}>
+          {loaded
+            ? 'If the player is unavailable, use this link.'
+            : 'LinkedIn video may use cookies.'}
+        </span>
         <ExternalLink href={project.videoUrl}>Watch on LinkedIn</ExternalLink>
       </div>
-      {loaded && (
-        <p className="data-note">
-          If LinkedIn does not display the player, use “Watch on LinkedIn” to open the original
-          post.
-        </p>
-      )}
     </div>
   );
 }

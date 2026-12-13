@@ -42,6 +42,9 @@ export default function GithubSection() {
     let valid = true;
     async function refresh() {
       setError('');
+      setData((current) =>
+        current && Date.now() - current.fetchedAt >= githubConfig.retentionMs ? null : current,
+      );
       try {
         const saved = localStorage.getItem(githubConfig.cacheKey);
         if (saved) {
@@ -50,6 +53,7 @@ export default function GithubSection() {
             if (valid) setData(cache);
             return;
           }
+          localStorage.removeItem(githubConfig.cacheKey);
         }
       } catch {
         /* Ignore unavailable or invalid local storage. */
@@ -59,14 +63,20 @@ export default function GithubSection() {
         if (valid) {
           setData(snapshot);
           try {
-            localStorage.setItem(githubConfig.cacheKey, JSON.stringify(snapshot));
+            if (Date.now() - snapshot.fetchedAt < githubConfig.cacheMs)
+              localStorage.setItem(githubConfig.cacheKey, JSON.stringify(snapshot));
+            else localStorage.removeItem(githubConfig.cacheKey);
           } catch {
             /* caching is optional */
           }
         }
       } catch (e) {
         if (valid && !controller.signal.aborted)
-          setError(e instanceof Error ? e.message : 'GitHub is unavailable.');
+          setError(
+            e instanceof Error && e.message.startsWith('GitHub')
+              ? e.message
+              : 'GitHub is temporarily unavailable.',
+          );
       }
     }
     void refresh();
@@ -91,7 +101,7 @@ export default function GithubSection() {
   return (
     <>
       <div className="github-intro">
-        <p>Public projects and recent activity, directly from GitHub.</p>
+        <p>Public projects and recent activity from GitHub.</p>
         <ExternalLink className="text-link" href={githubConfig.profileUrl}>
           <Github size={20} /> @omarhussainfahmi
         </ExternalLink>
@@ -119,7 +129,7 @@ export default function GithubSection() {
       )}
       {error && (
         <div className="api-error" role="status">
-          <p>{error} The profile remains available below.</p>
+          <p>{error} The project links and profile are still available.</p>
           <button className="button secondary" onClick={() => setAttempt((v) => v + 1)}>
             Retry GitHub
           </button>
@@ -185,8 +195,11 @@ export default function GithubSection() {
             <p>No recent public events returned by GitHub.</p>
           )}
           <p className="data-note">
-            Fetched {new Date(data.fetchedAt).toLocaleString('en-GB')}. Cached for 15 minutes.
-            Public events are not a total contribution count.
+            {Date.now() - data.fetchedAt >= githubConfig.cacheMs
+              ? 'Showing the last available update from '
+              : 'Fetched '}
+            {new Date(data.fetchedAt).toLocaleString('en-GB')}. Public events are not a total
+            contribution count.
           </p>
         </>
       )}

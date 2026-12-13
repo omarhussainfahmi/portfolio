@@ -16,7 +16,7 @@ export const siteConfig = {
   summary:
     'Computer Information Systems junior building practical solutions through full-stack development, SAP, and thoughtful user experiences.',
   about:
-    'I enjoy turning everyday problems into useful software. My background brings together full-stack web development, SAP, UI/UX, Flutter, and game development. I value clear communication, teamwork, and the focus that comes with working independently. There is always something new to learn - and a better way to build.',
+    'I’m a Computer Information Systems graduate based in Jeddah. I started with games and Flutter, then moved into UI/UX, full-stack development and SAP. Today I’m especially interested in how an interface handles the tricky parts of a system, like a delayed stock quote or a last-minute change to a booking.',
   roles: [
     'Full-Stack Developer',
     'SAP Fiori Developer',

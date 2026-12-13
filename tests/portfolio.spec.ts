@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { existsSync } from 'node:fs';
 test.beforeEach(async ({ page }) => {
-  await page.route('https://api.github.com/**', (route) =>
+  await page.route('**/api/github', (route) =>
     route.fulfill({
       status: 403,
       contentType: 'application/json',
@@ -11,6 +11,8 @@ test.beforeEach(async ({ page }) => {
   );
 });
 test('routes, metadata, local assets and truthful empty states', async ({ page, request }) => {
+  // This check loads eight documents, including their deferred imports, and verifies the downloads.
+  test.setTimeout(75000);
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   for (const [route, title] of [
@@ -151,11 +153,14 @@ test('GitHub fallback and external/contact links', async ({ page }) => {
   }
 });
 test('GitHub success, cached data and source limits', async ({ page }) => {
-  await page.unroute('https://api.github.com/**');
-  await page.route('https://api.github.com/**', (route) => {
-    const url = route.request().url();
-    const data = url.includes('/repos?')
-      ? [
+  await page.unroute('**/api/github');
+  let requests = 0;
+  await page.route('**/api/github', (route) => {
+    requests++;
+    return route.fulfill({
+      json: {
+        profile: { public_repos: 1, followers: 3, following: 4 },
+        repos: [
           {
             id: 1,
             name: 'test-fixture',
@@ -165,11 +170,11 @@ test('GitHub success, cached data and source limits', async ({ page }) => {
             stargazers_count: 2,
             updated_at: '2026-09-27',
           },
-        ]
-      : url.includes('/events/')
-        ? []
-        : { public_repos: 1, followers: 3, following: 4 };
-    return route.fulfill({ json: data });
+        ],
+        events: [],
+        fetchedAt: Date.now() - 1000,
+      },
+    });
   });
   await page.goto('/#github');
   await expect(page.locator('.github-stats')).toContainText('Public repositories1');
@@ -177,6 +182,7 @@ test('GitHub success, cached data and source limits', async ({ page }) => {
   await expect(page.locator('#github')).toContainText('not a total contribution count');
   await page.reload();
   await expect(page.locator('.repo-grid:not(.project-repositories)')).toContainText('test-fixture');
+  expect(requests).toBe(1);
 });
 for (const width of [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920])
   test(`responsive layout at ${width}px`, async ({ page }) => {

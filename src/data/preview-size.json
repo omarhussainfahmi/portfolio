@@ -1,0 +1,42 @@
+{
+  "/art/book.webp": {
+    "width": 1080,
+    "height": 799
+  },
+  "/art/code.webp": {
+    "width": 1080,
+    "height": 799
+  },
+  "/images/stocklumo-home-dark.webp": {
+    "width": 1913,
+    "height": 898
+  },
+  "/images/stocklumo-market-overview.webp": {
+    "width": 1916,
+    "height": 816
+  },
+  "/images/stocklumo-watchlist.webp": {
+    "width": 1513,
+    "height": 720
+  },
+  "/images/stocklumo-stock-spotlight.webp": {
+    "width": 1484,
+    "height": 418
+  },
+  "/images/mirfaq-home.webp": {
+    "width": 1440,
+    "height": 950
+  },
+  "/images/mirfaq-account-ar.webp": {
+    "width": 1915,
+    "height": 958
+  },
+  "/images/mirfaq-catalog.webp": {
+    "width": 1912,
+    "height": 925
+  },
+  "/images/mirfaq-sign-in.webp": {
+    "width": 1917,
+    "height": 816
+  }
+}

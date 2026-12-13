@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, BookOpen } from 'lucide-react';
-import { articles, readingTime } from '../data/blog';
+import { ArrowLeft, ArrowUpRight, BookOpen } from 'lucide-react';
+import { articles, readingTime, studyNotes } from '../data/blog';
 import { Tags } from '../components/ui';
 import { NotFound } from '../App';
 export default function Blog() {
@@ -54,7 +54,11 @@ export default function Blog() {
           <br />
           writing down.
         </h1>
-        <p>Development, SAP, and lessons from the work.</p>
+        <p>
+          {articles.length
+            ? 'Development, SAP, and lessons from the work.'
+            : 'Three engineering decisions from my project case studies.'}
+        </p>
       </header>
       {articles.length ? (
         <>
@@ -91,18 +95,27 @@ export default function Blog() {
           {!filtered.length && <p role="status">No articles match your search.</p>}
         </>
       ) : (
-        <div className="blog-empty">
-          <BookOpen size={42} />
-          <h2>Articles Coming Soon</h2>
-          <p>
-            This space is ready for the first article.
-            <br />
-            In the meantime, explore the projects.
-          </p>
-          <Link className="button secondary" to="/#projects">
-            View projects
-          </Link>
-        </div>
+        <>
+          <div className="study-notes">
+            {studyNotes.map((note) => (
+              <Link key={note.to} to={note.to}>
+                <span className="eyebrow">{note.project}</span>
+                <h2>{note.question}</h2>
+                <p>{note.answer}</p>
+                <span className="text-link">
+                  Read the case study <ArrowUpRight size={18} aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
+          </div>
+          <div className="blog-empty">
+            <BookOpen size={20} aria-hidden="true" />
+            <h2>Articles Coming Soon</h2>
+            <Link className="text-link" to="/#projects">
+              View projects <ArrowUpRight size={17} aria-hidden="true" />
+            </Link>
+          </div>
+        </>
       )}
     </section>
   );

@@ -10,13 +10,14 @@
     "lint": "eslint .",
     "typecheck": "tsc -b",
     "test": "playwright test",
+    "test:all": "playwright test --browser=chromium && playwright test --browser=webkit",
     "backup": "pwsh -NoProfile -File scripts/backup.ps1",
-    "prepare-release": "npm run check:publication && npm run lint && npm run build && npm test && npm audit --audit-level=high && npm run backup",
+    "prepare-release": "npm run check:publication && npm run lint && npm run build && npm run test:all && npm audit --audit-level=high && npm run backup",
     "check:publication": "node scripts/check-public-source.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "^5.2.0",
-    "@fontsource/poppins": "^5.2.0",
+    "@fontsource/manrope": "^5.3.2",
     "lucide-react": "^0.468.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",

@@ -16,6 +16,11 @@ for (const width of [390, 768, 1280]) {
         const r = element.getBoundingClientRect();
         return { x: r.x + scrollX, y: r.y + scrollY, width: r.width, height: r.height };
       });
+    // Compare the resting model after the one-time assembly animation and all four layers load.
+    await panel.evaluate(async (el) => {
+      await Promise.all(Array.from(el.querySelectorAll('img'), (image) => image.decode()));
+      await Promise.all(el.getAnimations({ subtree: true }).map((animation) => animation.finished));
+    });
     const original = await geometry();
     const originalImage = width === 1280 ? await panel.screenshot() : null;
     const verify = async () => {

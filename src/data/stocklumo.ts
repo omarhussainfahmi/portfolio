@@ -15,6 +15,7 @@ const gallery: Project['gallery'] = [
   },
   {
     src: '/images/stocklumo-market-overview.webp',
+    previewLabel: 'Dashboard',
     alt: 'Stocklumo dashboard with market coverage, a daily stock snapshot, and research links',
     caption:
       'Market overview. Coverage, quote availability, and changes for the daily stock selection.',
@@ -26,6 +27,7 @@ const gallery: Project['gallery'] = [
   },
   {
     src: '/images/stocklumo-watchlist.webp',
+    previewLabel: 'Watchlist',
     alt: 'Stocklumo watchlist with saved companies, reorder and remove controls, and recently viewed stocks',
     caption: 'Watchlist. Saved stocks and recently viewed companies stay in the same browser.',
   },

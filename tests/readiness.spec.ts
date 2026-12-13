@@ -26,6 +26,9 @@ for (const width of [320, 375, 390, 430]) {
       expect(cta!.y + cta!.height).toBeLessThan(575);
       await expect(page.locator('.mobile-contact')).toBeVisible();
       await page.locator('#contact').scrollIntoViewIfNeeded();
+      // The dock is activated in the next animation frame after the hero actions leave the screen.
+      await expect(page.locator('.mobile-contact')).toHaveClass(/docked/);
+      await expect(page.locator('.mobile-contact a').first()).toBeInViewport();
       const sticky = await page.locator('.mobile-contact').boundingBox();
       expect(sticky!.y + sticky!.height).toBeLessThanOrEqual(640);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
@@ -105,12 +108,14 @@ test('GitHub and LinkedIn do not add third-party requests before their sections 
   page,
 }) => {
   let githubRequests = 0;
+  let feedRequests = 0;
   let linkedInRequests = 0;
   page.on('request', (request) => {
     if (request.url().startsWith('https://api.github.com/')) githubRequests++;
+    if (new URL(request.url()).pathname === '/api/github') feedRequests++;
     if (request.url().startsWith('https://www.linkedin.com/embed/')) linkedInRequests++;
   });
-  await page.route('https://api.github.com/**', (route) =>
+  await page.route('**/api/github', (route) =>
     route.fulfill({ status: 403, body: '{}', contentType: 'application/json' }),
   );
   await page.goto('/');
@@ -119,7 +124,9 @@ test('GitHub and LinkedIn do not add third-party requests before their sections 
   await page.keyboard.press('Escape');
   expect(githubRequests).toBe(0);
   expect(linkedInRequests).toBe(0);
+  expect(feedRequests).toBe(0);
   await page.locator('#github').scrollIntoViewIfNeeded();
   await expect(page.getByRole('button', { name: 'Retry GitHub' })).toBeVisible();
-  expect(githubRequests).toBeGreaterThan(0);
+  expect(githubRequests).toBe(0);
+  expect(feedRequests).toBe(1);
 });

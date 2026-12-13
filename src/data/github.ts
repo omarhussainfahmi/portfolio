@@ -1,10 +1,11 @@
 export const githubConfig = {
   username: 'omarhussainfahmi',
   profileUrl: 'https://github.com/omarhussainfahmi',
-  apiOrigin: 'https://api.github.com',
+  apiPath: '/api/github',
   cacheMs: 15 * 60 * 1000,
   refreshMs: 15 * 60 * 1000,
-  cacheKey: 'omar-github-v1',
+  retentionMs: 6 * 60 * 60 * 1000,
+  cacheKey: 'omar-github-v2',
 };
 export interface GitHubRepo {
   id: number;
@@ -30,7 +31,8 @@ export function isGithubSnapshot(value: unknown): value is GitHubSnapshot {
     [data.profile.public_repos, data.profile.followers, data.profile.following].every(count) &&
     Number.isFinite(data.fetchedAt) &&
     data.fetchedAt > 0 &&
-    data.fetchedAt <= Date.now() &&
+    // A visitor's clock may trail the server slightly.
+    data.fetchedAt <= Date.now() + 5 * 60 * 1000 &&
     Array.isArray(data.repos) &&
     data.repos.length <= 100 &&
     data.repos.every(
@@ -38,7 +40,9 @@ export function isGithubSnapshot(value: unknown): value is GitHubSnapshot {
         r &&
         count(r.id) &&
         typeof r.name === 'string' &&
-        r.name.length > 0 &&
+        /^[a-z0-9_.-]{1,100}$/i.test(r.name) &&
+        r.name !== '.' &&
+        r.name !== '..' &&
         r.html_url === `${githubConfig.profileUrl}/${encodeURIComponent(r.name)}` &&
         (r.description === null || typeof r.description === 'string') &&
         (r.language === null || typeof r.language === 'string') &&
@@ -58,56 +62,29 @@ export function isGithubSnapshot(value: unknown): value is GitHubSnapshot {
   );
 }
 export async function fetchGithub(signal: AbortSignal): Promise<GitHubSnapshot> {
-  const get = async (path: string) => {
-    const response = await fetch(`${githubConfig.apiOrigin}${path}`, {
-      signal: AbortSignal.any([signal, AbortSignal.timeout(12000)]),
-      headers: { Accept: 'application/vnd.github+json' },
+  const controller = new AbortController();
+  const abort = () => controller.abort();
+  if (signal.aborted) abort();
+  else signal.addEventListener('abort', abort, { once: true });
+  const timer = setTimeout(abort, 10000);
+  try {
+    const response = await fetch(githubConfig.apiPath, {
+      signal: controller.signal,
+      headers: { Accept: 'application/json' },
+      credentials: 'omit',
     });
-    if (!response.ok)
-      throw new Error(
-        response.status === 403 || response.status === 429
-          ? 'GitHub’s public API is temporarily rate-limited.'
-          : 'GitHub is temporarily unavailable.',
-      );
-    return response.json();
-  };
-  const [profile, repos, events] = await Promise.all([
-    get(`/users/${githubConfig.username}`),
-    get(`/users/${githubConfig.username}/repos?sort=updated&per_page=100`),
-    get(`/users/${githubConfig.username}/events/public?per_page=5`),
-  ]);
-  if (
-    !profile ||
-    !Array.isArray(repos) ||
-    !repos.every((r) => r && typeof r.name === 'string') ||
-    !Array.isArray(events)
-  )
-    throw new Error('GitHub returned an unexpected response.');
-  const snapshot = {
-    profile: {
-      public_repos: profile.public_repos,
-      followers: profile.followers,
-      following: profile.following,
-    },
-    repos: repos.map((r: GitHubRepo) => ({
-      id: r.id,
-      name: r.name,
-      html_url: `${githubConfig.profileUrl}/${encodeURIComponent(r.name)}`,
-      description: typeof r.description === 'string' ? r.description : null,
-      language: typeof r.language === 'string' ? r.language : null,
-      stargazers_count: Number(r.stargazers_count) || 0,
-      updated_at: r.updated_at,
-    })),
-    events: events
-      .filter((e: GitHubSnapshot['events'][number]) => e?.repo?.name && e.created_at)
-      .map((e: GitHubSnapshot['events'][number]) => ({
-        id: e.id,
-        type: e.type,
-        repo: { name: e.repo.name },
-        created_at: e.created_at,
-      })),
-    fetchedAt: Date.now(),
-  };
-  if (!isGithubSnapshot(snapshot)) throw new Error('GitHub returned an unexpected response.');
-  return snapshot;
+    if (!response.ok) {
+      if (response.status === 429 || response.status === 403)
+        throw new Error('GitHub’s public API is temporarily rate-limited.');
+      if (response.status === 502) throw new Error('GitHub returned an unexpected response.');
+      throw new Error('GitHub is temporarily unavailable.');
+    }
+    const snapshot: unknown = await response.json().catch(() => null);
+    if (!isGithubSnapshot(snapshot) || Date.now() - snapshot.fetchedAt >= githubConfig.retentionMs)
+      throw new Error('GitHub returned an unexpected response.');
+    return snapshot;
+  } finally {
+    clearTimeout(timer);
+    signal.removeEventListener('abort', abort);
+  }
 }

@@ -1,12 +1,13 @@
 import { Component, Suspense, lazy, startTransition, useEffect, useRef, useState } from 'react';
 import type { ReactNode, ComponentType } from 'react';
-import { Routes, Route, Link, useLocation } from 'react-router-dom';
+import { Routes, Route, Link, useLocation, useNavigationType } from 'react-router-dom';
 import {
   Mail,
   Download,
   ArrowUpRight,
   ArrowUp,
-  Menu,
+  Pause,
+  Play,
   Moon,
   Sun,
   Terminal,
@@ -65,25 +66,31 @@ export default function App({ pages }: { pages?: ServerPages } = {}) {
   const DetailPage = pages?.Detail || Detail;
   const BlogPage = pages?.Blog || Blog;
   const location = useLocation();
+  const navigation = useNavigationType();
+  const [interactive, setInteractive] = useState(false);
   const [menu, setMenu] = useState(false);
   const [theme, setTheme] = useState('dark');
   const [recruiter, setRecruiter] = useState(false);
   const [tool, setTool] = useState<'palette' | 'terminal' | null>(null);
   const [active, setActive] = useState('');
+  const [paused, setPaused] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [showContact, setShowContact] = useState(false);
   const progressRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLElement>(null);
   const menuRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     startTransition(() => {
+      setInteractive(true);
       setTheme(document.documentElement.dataset.theme || 'dark');
-      try {
-        setRecruiter(localStorage.getItem('recruiter') === 'true');
-      } catch {
-        /* storage is optional */
-      }
+      setPaused(document.documentElement.dataset.motion === 'off');
+      setRecruiter(document.documentElement.classList.contains('recruiter'));
     });
   }, []);
+  useEffect(() => {
+    // Once React has applied the same view to .app, it owns subsequent switches.
+    if (recruiter) document.documentElement.classList.remove('recruiter');
+  }, [recruiter]);
   useEffect(() => {
     setMenu(false);
     if (location.hash) {
@@ -96,10 +103,17 @@ export default function App({ pages }: { pages?: ServerPages } = {}) {
           /* optional preference */
         }
       }
+      const smooth =
+        navigation === 'PUSH' &&
+        !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+        document.documentElement.dataset.motion !== 'off' &&
+        !document.querySelector('.app.recruiter');
       const scroll = () => {
         const target = document.getElementById(id);
         if (!target || target.getClientRects().length === 0) return false;
-        target.scrollIntoView();
+        target.scrollIntoView({ behavior: smooth ? 'smooth' : 'instant', block: 'start' });
+        target.tabIndex = -1;
+        target.focus({ preventScroll: true });
         return true;
       };
       const observer = new MutationObserver(() => {
@@ -121,20 +135,37 @@ export default function App({ pages }: { pages?: ServerPages } = {}) {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       document.getElementById('main')?.focus({ preventScroll: true });
     }
-  }, [location]);
+  }, [location, navigation]);
   useEffect(() => {
     let frame = 0;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const updateScroll = () => {
       frame = 0;
       const total = document.documentElement.scrollHeight - innerHeight;
       const progress = total > 0 ? Math.max(0, Math.min(1, scrollY / total)) : 0;
       if (progressRef.current) progressRef.current.style.transform = `scaleX(${progress})`;
-      const found = Array.from(document.querySelectorAll('main section[id]'))
+      const found = Array.from(document.querySelectorAll('main > section[id]'))
         .filter((el) => el.getBoundingClientRect().top < 180)
         .at(-1);
+      const actions = document.querySelector('.hero-actions');
+      const contactVisible = Boolean(actions && actions.getBoundingClientRect().bottom < 70);
+      const inMotion = !reduced.matches && !paused && !recruiter;
+      if (inMotion) {
+        const visible = Array.from(document.querySelectorAll<HTMLElement>('[data-scroll]'))
+          .map((element) => ({ element, rect: element.getBoundingClientRect() }))
+          .filter(({ rect }) => rect.top < innerHeight + 100 && rect.bottom > -100);
+        for (const { element, rect } of visible) {
+          const value = Math.min(
+            1,
+            Math.max(0, (innerHeight - rect.top) / (innerHeight + rect.height)),
+          );
+          element.style.setProperty('--scene', value.toFixed(4));
+        }
+      }
       // Keep scroll decoration from interrupting hydration of deferred sections.
       startTransition(() => {
-        setScrolled(progress > 0.01);
+        setScrolled(scrollY > 32);
+        setShowContact(contactVisible);
         setActive(found?.id || '');
       });
     };
@@ -147,16 +178,22 @@ export default function App({ pages }: { pages?: ServerPages } = {}) {
         setTool((v) => (v === 'palette' ? null : 'palette'));
       }
     };
+    onScroll();
+    const content = new ResizeObserver(onScroll);
+    content.observe(document.body);
+    reduced.addEventListener('change', onScroll);
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     window.addEventListener('keydown', key);
     return () => {
       cancelAnimationFrame(frame);
+      content.disconnect();
+      reduced.removeEventListener('change', onScroll);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
       window.removeEventListener('keydown', key);
     };
-  }, []);
+  }, [location.pathname, recruiter, paused]);
   useEffect(() => {
     if (!menu) return;
     const outside = (event: Event) => {
@@ -187,6 +224,16 @@ export default function App({ pages }: { pages?: ServerPages } = {}) {
       /* storage is optional */
     }
   };
+  const toggleMotion = () => {
+    const next = paused ? 'on' : 'off';
+    document.documentElement.dataset.motion = next;
+    setPaused(!paused);
+    try {
+      localStorage.setItem('motion', next);
+    } catch {
+      /* optional preference */
+    }
+  };
   const toggleRecruiter = () =>
     setRecruiter((v) => {
       try {
@@ -210,9 +257,7 @@ export default function App({ pages }: { pages?: ServerPages } = {}) {
               <span className="brand-mark">
                 OF<span>.</span>
               </span>
-              <span>
-                OMAR HUSSAIN FAHMI<small>DEVELOPER & SYSTEMS THINKER</small>
-              </span>
+              <span className="brand-name">OMAR HUSSAIN FAHMI</span>
             </Link>
             <nav aria-label="Primary" className="desktop-nav">
               {[
@@ -228,17 +273,19 @@ export default function App({ pages }: { pages?: ServerPages } = {}) {
             </nav>
             <div className="header-tools">
               <button
+                disabled={!interactive}
                 className="recruiter-toggle"
                 aria-pressed={recruiter}
                 onClick={toggleRecruiter}
               >
-                <span className="toggle-track">
+                <span className="toggle-track" aria-hidden="true">
                   <i />
                 </span>
-                Recruiter mode
+                <span className="toggle-text">Recruiter mode</span>
               </button>
               <button
                 className="icon-button"
+                disabled={!interactive}
                 aria-label="Open command palette"
                 onClick={(event) => {
                   event.currentTarget.focus({ preventScroll: true });
@@ -249,6 +296,7 @@ export default function App({ pages }: { pages?: ServerPages } = {}) {
               </button>
               <button
                 className="icon-button"
+                disabled={!interactive}
                 aria-label="Open terminal"
                 onClick={(event) => {
                   event.currentTarget.focus({ preventScroll: true });
@@ -257,46 +305,56 @@ export default function App({ pages }: { pages?: ServerPages } = {}) {
               >
                 <Terminal size={18} />
               </button>
-              <button className="icon-button" aria-label="Toggle theme" onClick={toggleTheme}>
+              <button
+                className="icon-button"
+                disabled={!interactive}
+                aria-label="Toggle theme"
+                onClick={toggleTheme}
+              >
                 {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
               </button>
               <button
                 className="icon-button"
+                disabled={!interactive}
                 aria-label={menu ? 'Close navigation' : 'Open navigation'}
                 aria-expanded={menu}
                 aria-controls="full-navigation"
                 ref={menuRef}
                 onClick={() => setMenu((v) => !v)}
               >
-                {menu ? <X size={20} /> : <Menu size={20} />}
+                {menu ? <X size={20} /> : <span className="menu-strokes" aria-hidden="true" />}
               </button>
             </div>
           </div>
           {menu && (
             <nav id="full-navigation" className="full-nav" aria-label="All sections">
-              {nav.map(([label, id]) => (
-                <Link
-                  onClick={() => setMenu(false)}
-                  key={label}
-                  to={id === 'blog' ? '/blog' : `/${id ? '#' + id : ''}`}
-                >
-                  {label}
-                </Link>
-              ))}
+              <div className="menu-links">
+                {nav.map(([label, id]) => (
+                  <Link
+                    onClick={() => setMenu(false)}
+                    key={label}
+                    to={id === 'blog' ? '/blog' : `/${id ? '#' + id : ''}`}
+                  >
+                    {label}
+                  </Link>
+                ))}
+              </div>
+              <button className="motion-toggle" onClick={toggleMotion}>
+                {paused ? <Play size={15} /> : <Pause size={15} />}
+                {paused ? 'Resume animations' : 'Pause animations'}
+              </button>
             </nav>
           )}
         </header>
-        {recruiter && (
-          <div className="recruiter-banner">
-            RECRUITER VIEW{' '}
-            <span>
-              Your 30-second introduction. Experience, projects, and a direct way to connect.
-            </span>
-            <a href={siteConfig.cv} download>
-              Download CV <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
-          </div>
-        )}
+        <div className="recruiter-banner">
+          RECRUITER VIEW{' '}
+          <span>
+            Your 30-second introduction. Experience, projects, and a direct way to connect.
+          </span>
+          <a href={siteConfig.cv} download>
+            Download CV <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        </div>
         <main id="main" tabIndex={-1}>
           <Suspense
             fallback={
@@ -310,7 +368,7 @@ export default function App({ pages }: { pages?: ServerPages } = {}) {
                 path="/"
                 element={
                   <>
-                    <Home recruiter={recruiter} />
+                    <Home recruiter={recruiter} paused={paused} />
                     <HomeSections recruiter={recruiter} />
                   </>
                 }
@@ -326,36 +384,41 @@ export default function App({ pages }: { pages?: ServerPages } = {}) {
           </Suspense>
         </main>
         <footer>
-          <div>
-            <Link className="brand-mark" to="/">
-              OF.
-            </Link>
-            <h2>{siteConfig.name}</h2>
-            <p>
-              {siteConfig.title}
-              <br />
-              {siteConfig.location}
-            </p>
+          <div className="footer-grid">
+            <div className="footer-person">
+              <Link className="brand-mark" to="/">
+                OF<span>.</span>
+              </Link>
+              <h2>{siteConfig.name}</h2>
+              <p>
+                {siteConfig.title}
+                <br />
+                {siteConfig.location}
+              </p>
+            </div>
+            <nav className="footer-group" aria-label="Explore the portfolio">
+              <h3>Explore</h3>
+              <Link to="/#projects">Selected work</Link>
+              <Link to="/#experience">Experience</Link>
+              <Link to="/#certifications">Learning</Link>
+            </nav>
+            <div className="footer-group">
+              <h3>Profiles</h3>
+              <ExternalLink href={siteConfig.github}>GitHub</ExternalLink>
+              <ExternalLink href={siteConfig.linkedin}>LinkedIn</ExternalLink>
+              <ExternalLink href={siteConfig.instagram}>Instagram</ExternalLink>
+            </div>
+            <div className="footer-group">
+              <h3>Get in touch</h3>
+              <ExternalLink href={siteConfig.whatsapp}>WhatsApp</ExternalLink>
+              <a href={siteConfig.phoneHref}>Call Omar</a>
+              <a href={`mailto:${siteConfig.email}`} className="text-link">
+                Email <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            </div>
           </div>
-          <nav className="footer-group" aria-label="Explore the portfolio">
-            <h3>Explore</h3>
-            <Link to="/#projects">Selected work</Link>
-            <Link to="/#experience">Experience</Link>
-            <Link to="/#certifications">Learning</Link>
-          </nav>
-          <div className="footer-group">
-            <h3>Profiles</h3>
-            <ExternalLink href={siteConfig.github}>GitHub</ExternalLink>
-            <ExternalLink href={siteConfig.linkedin}>LinkedIn</ExternalLink>
-            <ExternalLink href={siteConfig.instagram}>Instagram</ExternalLink>
-          </div>
-          <div className="footer-group">
-            <h3>Get in touch</h3>
-            <ExternalLink href={siteConfig.whatsapp}>WhatsApp</ExternalLink>
-            <a href={siteConfig.phoneHref}>Call Omar</a>
-            <a href={`mailto:${siteConfig.email}`} className="text-link">
-              Email <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
+          <div className="footer-word" aria-hidden="true" data-scroll="">
+            Omar Hussain Fahmi<span>.</span>
           </div>
           <div className="footer-legal">
             <Link to="/privacy">Privacy & cookies</Link>
@@ -365,6 +428,7 @@ export default function App({ pages }: { pages?: ServerPages } = {}) {
             <span>© {new Date().getFullYear()} Omar Hussain Fahmi</span>
             <span>Built with React + TypeScript</span>
             <button
+              disabled={!interactive}
               onClick={(event) => {
                 event.currentTarget.focus({ preventScroll: true });
                 setTool('palette');
@@ -374,7 +438,10 @@ export default function App({ pages }: { pages?: ServerPages } = {}) {
             </button>
           </div>
         </footer>
-        <nav className="mobile-contact" aria-label="Quick contact">
+        <nav
+          className={'mobile-contact' + (showContact || location.pathname !== '/' ? ' docked' : '')}
+          aria-label="Quick contact"
+        >
           <a href={`mailto:${siteConfig.email}`}>
             <Mail size={18} aria-hidden="true" /> Email Omar
           </a>
@@ -383,14 +450,16 @@ export default function App({ pages }: { pages?: ServerPages } = {}) {
           </a>
         </nav>
         <button
-          className="back-top icon-button"
+          className={'back-top icon-button' + (scrolled ? ' visible' : '')}
+          disabled={!scrolled}
           aria-label="Back to top"
           onClick={() =>
             window.scrollTo({
               top: 0,
-              behavior: matchMedia('(prefers-reduced-motion: reduce)').matches
-                ? 'instant'
-                : 'smooth',
+              behavior:
+                paused || recruiter || matchMedia('(prefers-reduced-motion: reduce)').matches
+                  ? 'instant'
+                  : 'smooth',
             })
           }
         >

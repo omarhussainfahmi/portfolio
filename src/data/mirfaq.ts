@@ -22,11 +22,13 @@ export const mirfaq: Project = {
     },
     {
       src: '/images/mirfaq-account-ar.webp',
+      previewLabel: 'Arabic account',
       alt: 'Arabic guest account overview with empty pet, appointment, order, and favorites summaries',
       caption: 'Arabic account overview in a guest browser session.',
     },
     {
       src: '/images/mirfaq-catalog.webp',
+      previewLabel: 'Shop',
       alt: 'English shop catalog with search, category filters, and four product cards',
       caption: 'English storefront catalog with search, filters, and sorting.',
     },

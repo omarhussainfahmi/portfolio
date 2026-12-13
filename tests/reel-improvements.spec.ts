@@ -10,11 +10,15 @@ test('palette keeps the selected command visible and handles empty results safel
   const search = page.getByRole('combobox', { name: 'Search commands' });
   await search.press('End');
   await expect(page.getByRole('option', { selected: true })).toHaveText('Terminal');
-  await expect.poll(() => page.getByRole('option', { selected: true }).evaluate((el) => {
-    const rect = el.getBoundingClientRect(),
-      parent = el.parentElement!.getBoundingClientRect();
-    return rect.top >= parent.top - 1 && rect.bottom <= parent.bottom + 1;
-  })).toBe(true);
+  await expect
+    .poll(() =>
+      page.getByRole('option', { selected: true }).evaluate((el) => {
+        const rect = el.getBoundingClientRect(),
+          parent = el.parentElement!.getBoundingClientRect();
+        return rect.top >= parent.top - 1 && rect.bottom <= parent.bottom + 1;
+      }),
+    )
+    .toBe(true);
   await search.press('Home');
   await expect(page.getByRole('option', { selected: true })).toHaveText('About');
   await search.fill('no-command-matches');
@@ -41,7 +45,10 @@ test('mobile disclosure closes on Escape, outside click and focus leaving the he
   await expect(nav).toHaveCount(0);
   await expect(button).toBeFocused();
   await button.click();
-  await page.locator('h1').click();
+  // The new menu covers the heading. Target the uncovered page gutter instead.
+  const bounds = await nav.boundingBox();
+  expect(bounds!.x).toBeGreaterThan(4);
+  await page.mouse.click(bounds!.x / 2, bounds!.y + 24);
   await expect(nav).toHaveCount(0);
   await button.click();
   await page.locator('.hero-actions a').first().focus();
@@ -82,18 +89,12 @@ test('corrupt cached GitHub data and malformed provider output fail without brea
   page.on('pageerror', (e) => errors.push(e.message));
   await page.addInitScript(() =>
     localStorage.setItem(
-      'omar-github-v1',
+      'omar-github-v2',
       JSON.stringify({ profile: {}, repos: [null], events: [], fetchedAt: Date.now() + 10000 }),
     ),
   );
-  await page.route('https://api.github.com/**', (route) =>
-    route.fulfill({
-      json: route.request().url().includes('/repos?')
-        ? [null]
-        : route.request().url().includes('/events/')
-          ? []
-          : { public_repos: 1 },
-    }),
+  await page.route('**/api/github', (route) =>
+    route.fulfill({ json: { profile: { public_repos: 1 }, repos: [null], events: [] } }),
   );
   await page.goto('/#github');
   await expect(page.locator('#github')).toContainText('unexpected response');

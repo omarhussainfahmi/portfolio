@@ -10,6 +10,7 @@ export default tseslint.config(
       'playwright-report/**',
       'test-results/**',
       '.sites-runtime/**',
+      '.wrangler/**',
       '.taste-skill/**',
       '.agents/**',
     ],

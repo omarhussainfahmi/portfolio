@@ -1,21 +1,33 @@
-# Deployment
+# Portfolio deployment
 
-Public website: https://omar-hussain-fahmi-portfolio.pages.dev/
+The [live portfolio](https://omar-hussain-fahmi-portfolio.pages.dev/) uses Cloudflare Pages Direct Upload. The GitHub workflow verifies reviewed source. Pushing a commit and releasing the website are separate operations.
 
-## Build and publish
+## Build
 
-Use Node.js 24 and run `npm ci`, `npm run lint`, `npm run build`, `npm test`, and `npm audit --audit-level=high`. For WebKit checks, install its browser and run `npx playwright test --browser=webkit`.
+1. Use Node.js 24. Install the locked dependencies with `npm ci` and install both browser engines with `npx playwright install chromium webkit`.
+2. On the owner’s machine, verify the current `public/OmarHussainCV.pdf` and `public/documents/next-chapter-documentation.docx`. They are ignored by Git. A public clone can run locally and uses existing absolute download links, but deploying a public clone on its own would remove the files from the live domain.
+3. Run `npm run check:publication`, `npm run lint`, `npm run build`, `npm run test:all` and `npm audit --audit-level=high`. The build type-checks the source, bundles the app, prerenders the routes and bundles the Worker. Use `npm run preview` to inspect the production output.
+4. Inspect the home page, project previews, galleries, case navigation, contact links, keyboard controls, phone layout and both themes. `node scripts/inspect-preview.mjs` captures a review set against the preview. Set `ENGINE=webkit` for WebKit and `PORTFOLIO_URL` for another origin. The output directory defaults to ignored `docs/qa/redesign/`.
 
-Upload only the contents of `dist/` to Cloudflare Pages. The build includes prerendered pages, a real 404 page, page metadata, social previews, a sitemap, and robots.txt. `public/_headers` contains the production security and cache headers. Vite preview does not apply these host-specific headers.
+The optional `VITE_SITE_URL` is the public HTTPS origin for canonical URLs and the sitemap. Keep credentials out of all `VITE_` settings. Cloudflare Web Analytics is configured on the host.
 
-Set `VITE_SITE_URL` only when changing the public HTTPS origin. No private API token belongs in that variable or any browser-visible setting. Cloudflare Web Analytics is configured in the hosting dashboard; it is injected by the host and not installed with a private credential in source.
+## What goes live
 
-## Personal downloads
+Upload the **contents of `dist/`** to the existing Pages project. A ZIP should have `index.html` at its root, next to `404.html`, `_headers`, `_routes.json` and `_worker.js`. Include all generated assets and the two owner downloads. Keep source code, local tooling, administrative records and environment files outside the deployment.
 
-The public repository intentionally omits the CV PDF and Next Chapter report. Their links point to the existing live portfolio, so a local clone still offers those downloads. An owner deployment may keep those files locally in `public/`; they are ignored by Git. When adapting the project, change the download URLs and use documents you are authorized to publish.
+The [advanced-mode Worker](https://developers.cloudflare.com/pages/functions/advanced-mode/) handles `/api/*`. [Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/) accepts the bundled module. No server-side secrets or external database bindings are required. The local Vite adapter handles the same requests. It does not apply the host’s headers.
 
-## Backups
+Use the **generated** `dist/_headers`. The build hashes the exact theme and layout bootstrap in the HTML and inserts its digest into the policy. Changing those files independently can block the preferences script. HTTPS is enforced on the hosted site. Use an HTTPS preview for browser tests against the deployed headers.
 
-The owner's Windows checkout has a release backup script. `npm run prepare-release` runs checks, build, tests and dependency audit, then updates the source and website ZIPs in the checkout's parent folder. Previous copies and SHA-256 manifests stay under ignored `backups/`.
+## Release checks
 
-An owner source backup can include local CV/report files and internal notes when present. Keep it private and never upload it as a website or GitHub source archive. Publish only reviewed Git-tracked source; deploy only `dist/`. Cloudflare's retained deployments can also be used for rollback.
+- Compare the deployed client file names with the built HTML. Check the home page, all four projects, all three case studies, Blog, Privacy, Terms and the 404 response for a missing route.
+- Check both downloads against the approved local files. Verify the social image, icons, sitemap, robots.txt and WebP and AVIF files.
+- `GET /api/github` returns public JSON with its original observation time when GitHub is available. Check that a second request can reuse the snapshot. A failed provider request should leave the project and profile links usable. A POST must return 405 and an unknown API route must return 404.
+- Inspect the live page for blocked scripts, hydration errors, missing images or broken contact links. Try saved Recruiter mode with a fresh navigation.
+
+## Backups and rollback
+
+On the owner’s Windows checkout, `npm run prepare-release` runs verification and regenerates the private source and deployment ZIPs in the parent directory. `npm run backup` refreshes them after a separately verified build. The ignored `backups/` folder holds prior copies and SHA-256 manifests.
+
+The source ZIP can contain private records and download files. Keep it local. The website ZIP contains the files to serve. A reviewed transfer can be made separately from `git archive` and the owner’s project handoff. To roll back a failed release, restore the last verified deployment in Pages or upload the previous website ZIP. Recheck assets, downloads and navigation after rollback.

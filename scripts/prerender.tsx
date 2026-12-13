@@ -1,10 +1,12 @@
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { resolve, dirname } from 'node:path';
-import { createServer, loadEnv } from 'vite';
+import { build, createServer, loadEnv } from 'vite';
 import { projects } from '../src/data/projects';
 import { articles } from '../src/data/blog';
 import { defaultOrigin, pageMetadata } from '../src/data/metadata';
 import { siteConfig } from '../src/data/siteConfig';
+import { modelImages, modelParts, modelSizes } from '../src/data/model';
 const origin = (
   process.env.VITE_SITE_URL ||
   loadEnv('production', process.cwd(), 'VITE_').VITE_SITE_URL ||
@@ -22,7 +24,7 @@ const routes = [
   ...articles.map((a) => `/blog/${a.slug}`),
 ];
 const fontFiles = (await readdir('dist/assets')).filter((name) =>
-  /^(inter-latin-400|poppins-latin-500)-normal-.*\.woff2$/.test(name),
+  /^(inter-latin-400|manrope-latin-700)-normal-.*\.woff2$/.test(name),
 );
 const fontPreloads = fontFiles
   .map(
@@ -30,9 +32,27 @@ const fontPreloads = fontFiles
       `<link rel="preload" href="/assets/${name}" as="font" type="font/woff2" crossorigin/>`,
   )
   .join('');
+// Load the base first. The other three plates are discovered in the picture elements.
+const partPreloads = modelParts
+  .filter((part) => part === 'foundation')
+  .map(
+    (part) =>
+      `<link rel="preload" as="image" type="image/avif" imagesrcset="${modelImages(part, 'avif')}" imagesizes="${modelSizes}" fetchpriority="high"/>`,
+  )
+  .join('');
+// Restore a saved theme before first paint without a parser-blocking network trip.
+// The production policy allows only the precise bootstrap emitted by this build.
+const bootstrap = (await readFile('public/theme.js', 'utf8')).replaceAll('\r\n', '\n').trim();
+const digest = createHash('sha256').update(bootstrap).digest('base64');
+const policy = await readFile('public/_headers', 'utf8');
+if (!policy.includes("script-src 'self'")) throw new Error('Missing script policy');
+await writeFile(
+  'dist/_headers',
+  policy.replace("script-src 'self'", `script-src 'self' 'sha256-${digest}'`),
+);
 const template = (await readFile('dist/index.html', 'utf8')).replace(
-  '<!--seo-->',
-  fontPreloads + '<!--seo-->',
+  '<script src="/theme.js"></script>',
+  `<script>${bootstrap}</script>`,
 );
 const escape = (text: string) =>
   text.replace(
@@ -53,8 +73,13 @@ try {
         ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: siteConfig.name, url: origin, jobTitle: siteConfig.title, email: siteConfig.email, sameAs: [siteConfig.github, siteConfig.linkedin], address: { '@type': 'PostalAddress', addressLocality: 'Jeddah', addressCountry: 'SA' }, alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of Jordan' }, knowsLanguage: ['Arabic', 'English'] }).replace(/</g, '\\u003c')}</script>`
         : '';
     const output = template
+      // Start painting the four parts before the already-prerendered home page hydrates.
+      .replace(
+        '<script type="module"',
+        path === '/' ? '<script type="module" fetchpriority="low"' : '<script type="module"',
+      )
       .replace(/<title>.*?<\/title>/, '')
-      .replace('<!--seo-->', tags + person)
+      .replace('<!--seo-->', (path === '/' ? partPreloads : '') + fontPreloads + tags + person)
       .replace('<div id="root">', `<div id="root" data-path="${path}">`)
       .replace('<!--app-->', await render(path));
     const file = resolve(
@@ -73,3 +98,14 @@ try {
 } finally {
   await vite.close();
 }
+// The Pages direct-upload package includes a self-contained Module Worker.
+await build({
+  configFile: false,
+  build: {
+    target: 'es2022',
+    emptyOutDir: false,
+    copyPublicDir: false,
+    sourcemap: false,
+    lib: { entry: resolve('server/entry.ts'), formats: ['es'], fileName: () => '_worker.js' },
+  },
+});

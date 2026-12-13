@@ -1,60 +1,125 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpen, Layers } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import type { Project } from '../data/projects';
-import { ExternalLink, Tags } from './ui';
+import { ExternalLink, Tags, useInteractive } from './ui';
 import ProjectVideo from './ProjectVideo';
-export default function ProjectCard({ project, index = 0 }: { project: Project; index?: number }) {
+import { PreviewImage } from './PreviewImage';
+
+function ScreenPreview({ project }: { project: Project }) {
+  const interactive = useInteractive();
+  const [selected, select] = useState(0);
+  const screens = [
+    { src: project.cardImage, previewLabel: 'Home', alt: project.title + ' homepage' },
+    ...project.gallery.filter((item) => item.previewLabel),
+  ];
+  const active = screens[selected];
   return (
-    <article className={project.cardImage ? 'project-card project-card-preview' : 'project-card'}>
+    <div className="project-art project-art-preview screen-preview">
+      <Link
+        to={'/projects/' + project.slug}
+        className="preview-link"
+        data-cover={selected === 0}
+        aria-label={'View ' + project.title + ' project'}
+      >
+        <span className="art-projection">
+          <PreviewImage
+            key={active.src}
+            src={active.src!}
+            sizes="(max-width:760px) 78vw, (max-width:1600px) 42vw, 660px"
+            loading="lazy"
+            alt={active.alt}
+          />
+        </span>
+        <ArrowUpRight size={21} strokeWidth={1.6} aria-hidden="true" />
+      </Link>
+      <div className="preview-selector" role="group" aria-label={project.title + ' screens'}>
+        {screens.map((screen, i) => (
+          <button
+            type="button"
+            disabled={!interactive}
+            key={screen.src}
+            aria-pressed={selected === i}
+            onClick={() => select(i)}
+          >
+            {screen.previewLabel}
+          </button>
+        ))}
+      </div>
+      <span className="sr-only" aria-live="polite">
+        {active.alt}
+      </span>
+    </div>
+  );
+}
+
+export default function ProjectCard({
+  project,
+  index = 0,
+  compact = false,
+}: {
+  project: Project;
+  index?: number;
+  compact?: boolean;
+}) {
+  return (
+    <article
+      data-scroll=""
+      data-project={project.id}
+      className={project.cardImage ? 'project-card project-card-preview' : 'project-card'}
+    >
       {project.videoEmbedUrl ? (
         <ProjectVideo project={project} />
-      ) : project.cardImage ? (
-        <Link
-          to={`/projects/${project.slug}`}
-          className="project-art project-art-preview"
-          aria-label={`View ${project.title} project`}
-        >
-          <img src={project.cardImage} alt="" loading="lazy" decoding="async" />
-        </Link>
+      ) : project.cardImage && !compact ? (
+        <ScreenPreview project={project} />
       ) : (
-        <Link to={`/projects/${project.slug}`} className={`project-art art-${project.id}`}>
-          <span className="project-index">PROJECT / 0{index + 1}</span>
-          {project.id === 'next-chapter' ? (
-            <BookOpen size={76} strokeWidth={1} />
-          ) : (
-            <Layers size={76} strokeWidth={1} />
-          )}
-          <span className="art-title">
-            {project.id === 'next-chapter' ? 'Next Chapter' : 'ASP.NET'}
-            <small>
-              {project.id === 'next-chapter'
-                ? 'DISCOVER YOUR NEXT READ'
-                : 'AN EXPLORATION IN LAYERS'}
-            </small>
+        <Link
+          to={'/projects/' + project.slug}
+          className={project.cardImage ? 'project-art project-art-preview' : 'project-art code-art'}
+          aria-label={'View ' + project.title + ' project'}
+        >
+          <span className="art-projection">
+            <PreviewImage
+              src={project.cardImage || '/art/code.webp'}
+              sizes="(max-width:760px) 72vw, (max-width:1600px) 34vw, 570px"
+              loading="lazy"
+            />
           </span>
-          <span className="art-caption">Project identity · conceptual visual</span>
+          <ArrowUpRight size={21} strokeWidth={1.6} aria-hidden="true" />
         </Link>
       )}
       <div className="project-body">
-        <div className="eyebrow">{project.category}</div>
+        <div className="project-category">
+          <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span> {project.category}
+        </div>
         <h3>
-          <Link to={`/projects/${project.slug}`}>{project.title}</Link>
+          <Link to={'/projects/' + project.slug}>
+            {project.id === 'asp-net-project' ? (
+              <>
+                ASP.NET Project<span> - Full Dummy Sample</span>
+              </>
+            ) : (
+              project.title
+            )}
+          </Link>
         </h3>
         <p>{project.description}</p>
         <Tags items={project.cardTechnologies ?? project.technologies.slice(0, 4)} />
         <div className="project-links">
-          <Link to={`/projects/${project.slug}`}>
-            View details <ArrowRight size={17} />
+          <Link className="project-link" to={'/projects/' + project.slug}>
+            View details <ArrowRight size={17} aria-hidden="true" />
           </Link>
           {!project.privateRepository && (
             <ExternalLink href={project.githubUrl}>GitHub</ExternalLink>
           )}
-          {project.liveUrl &&
-            (project.liveUnavailable ? (
-              <span className="demo-unavailable">Demo unavailable</span>
-            ) : (
-              <ExternalLink href={project.liveUrl}>Live demo</ExternalLink>
-            ))}
+          {project.liveUrl && !project.liveUnavailable && (
+            <ExternalLink href={project.liveUrl}>Live demo</ExternalLink>
+          )}
+          {project.caseStudy && project.privateRepository && (
+            <Link to={project.caseStudy}>
+              Case study <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          )}
         </div>
       </div>
     </article>
