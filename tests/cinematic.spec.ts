@@ -243,7 +243,17 @@ test('project preview selectors stay clear of all six real screens on phones and
         await expect(controls.nth(i)).toHaveAttribute('aria-pressed', 'true');
         const image = card.locator('img');
         await expect(image).toHaveAttribute('src', src);
-        await image.evaluate((el: HTMLImageElement) => el.decode());
+        // WebKit can replace a pending srcset candidate when the viewport changes.
+        // Require the final candidate to decode successfully and remain selected.
+        await expect(async () => {
+          await expect(image).toHaveAttribute('src', src);
+          const ready = await image.evaluate(async (el: HTMLImageElement) => {
+            const candidate = el.currentSrc;
+            await el.decode();
+            return el.naturalWidth > 0 && el.complete && el.currentSrc === candidate;
+          });
+          expect(ready).toBe(true);
+        }).toPass({ timeout: 5000, intervals: [100, 200, 500] });
         const frame = await image.boundingBox();
         const buttons = await selector.boundingBox();
         const panel = await card.locator('.project-art').boundingBox();

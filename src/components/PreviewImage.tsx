@@ -19,9 +19,8 @@ export function PreviewImage({
   const srcSet = size
     ? base + '-480.webp 480w, ' + base + '-800.webp 800w, ' + src + ' ' + size.width + 'w'
     : undefined;
-  // Lazy screenshots have an explicit aspect ratio. Use the actual slot when supported.
-  const slot = size && props.loading === 'lazy' ? `auto, ${sizes}` : sizes;
+  // Keep the declared slot stable while a selected preview is being decoded.
   return (
-    <img src={src} srcSet={srcSet} sizes={slot} alt={alt} {...size} decoding="async" {...props} />
+    <img src={src} srcSet={srcSet} sizes={sizes} alt={alt} {...size} decoding="async" {...props} />
   );
 }

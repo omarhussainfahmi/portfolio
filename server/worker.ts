@@ -204,7 +204,7 @@ export async function serveFeed(
   }
 }
 
-export function eventResponse(req: Request) {
+export async function eventResponse(req: Request) {
   const url = new URL(req.url);
   const match = url.pathname.match(
     /^\/api\/events\/(cv|mirfaq|next-chapter|stocklumo|asp-net-project)$/,
@@ -214,10 +214,27 @@ export function eventResponse(req: Request) {
     return new Response(null, { status: 405, headers: { ...headers, Allow: 'POST' } });
   if (
     req.headers.get('X-Portfolio-Event') !== '1' ||
-    req.body ||
+    (req.headers.has('content-length') && req.headers.get('content-length') !== '0') ||
     (req.headers.has('origin') && req.headers.get('origin') !== url.origin)
   )
     return fail(400, 'invalid_event');
+  // Pages can expose an empty stream for a zero-byte POST. Never buffer or log payloads.
+  if (req.body) {
+    const reader = req.body.getReader();
+    try {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        if (!value.byteLength) continue;
+        void reader.cancel().catch(() => {});
+        return fail(400, 'invalid_event');
+      }
+    } catch {
+      return fail(400, 'invalid_event');
+    } finally {
+      reader.releaseLock();
+    }
+  }
   if (req.headers.get('DNT') !== '1' && req.headers.get('Sec-GPC') !== '1') {
     // One fixed label per action for Cloudflare log aggregation. Never log the request.
     console.info('portfolio.event', match[1]);

@@ -24,7 +24,7 @@ export function setupLocalApi(server: ViteDevServer | PreviewServer) {
     }
     try {
       const response = path.startsWith('/api/events/')
-        ? eventResponse(
+        ? await eventResponse(
             new Request('http://' + req.headers.host + path, {
               method: req.method,
               headers: new Headers(
@@ -33,7 +33,8 @@ export function setupLocalApi(server: ViteDevServer | PreviewServer) {
                 ),
               ),
               body:
-                req.method === 'POST' && Number(req.headers['content-length']) > 0
+                req.method === 'POST' &&
+                (Number(req.headers['content-length']) > 0 || req.headers['transfer-encoding'])
                   ? 'invalid'
                   : undefined,
             }),

@@ -106,20 +106,23 @@ test('Arabic persists across all routes, including case details, with no mobile 
   await page.locator('.lang-choice').click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
-test('only approved events without a payload are accepted', () => {
-  const submit = (name: string, body?: string, origin = 'https://example.org') =>
-    eventResponse(
-      new Request('https://example.org/api/events/' + name, {
-        method: 'POST',
-        body,
-        headers: { origin, 'X-Portfolio-Event': '1' },
-      }),
+test('only approved events without a payload are accepted', async () => {
+  const submit = async (name: string, body?: BodyInit, origin = 'https://example.org') =>
+    (
+      await eventResponse(
+        new Request('https://example.org/api/events/' + name, {
+          method: 'POST',
+          body,
+          headers: { origin, 'X-Portfolio-Event': '1' },
+        }),
+      )
     ).status;
-  expect(submit('cv')).toBe(204);
-  expect(submit('mirfaq')).toBe(204);
-  expect(submit('cv', 'text')).toBe(400);
-  expect(submit('cv', undefined, 'https://example.net')).toBe(400);
-  expect(submit('other')).toBe(404);
+  expect(await submit('cv')).toBe(204);
+  expect(await submit('stocklumo', new Uint8Array(0))).toBe(204);
+  expect(await submit('mirfaq')).toBe(204);
+  expect(await submit('cv', 'text')).toBe(400);
+  expect(await submit('cv', undefined, 'https://example.net')).toBe(400);
+  expect(await submit('other')).toBe(404);
 });
 test('project and CV events are anonymous and honor privacy signals', async ({ page }) => {
   const calls: string[] = [];
