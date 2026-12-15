@@ -91,9 +91,9 @@ export const projects: Project[] = [
     slug: 'asp-net-project',
     title: 'ASP.NET Project - Full Dummy Sample',
     description:
-      'A person management sample that follows MVC requests from Razor views to the database.',
+      'An MVC learning project with a runnable validation flow and separate data-access exercises.',
     longDescription:
-      'A learning-oriented ASP.NET Core MVC sample organized into entities, service contracts, services, and repositories. The repository contains person-management functionality, country and product views, custom filters, and exception-handling components.',
+      'I built a .NET 8 learning sample to trace how Razor forms reach an MVC controller. The runnable site validates fictional input. Separate exercises explore service contracts, repositories and Entity Framework Core.',
     technologies: [
       'C#',
       'ASP.NET Core MVC',
@@ -103,11 +103,12 @@ export const projects: Project[] = [
       'SQL Server',
     ],
     category: 'Backend & MVC sample',
+    caseStudy: '/case-studies/asp-net-project',
     gallery: [],
     githubUrl: 'https://github.com/omarhussainfahmi/ASP.NET-project-Full-dummy-sample-',
     featured: true,
     features: [
-      'Person CRUD components',
+      'MVC form validation and a confirmation page',
       'Razor views and reusable Grid ViewComponent',
       'Service and repository layers',
       'Custom action, authorization, exception, resource, and result filters',
@@ -117,10 +118,10 @@ export const projects: Project[] = [
     status: 'Learning sample',
     technical: [
       'firstASPnet.csproj targets net8.0.',
-      'Program.cs configures Entity Framework with UseSqlServer.',
+      'The runnable demo needs no database. Separate Entity Framework exercises illustrate SQL Server data access.',
       'The README documents JWT-related components; end-to-end authentication behavior has not been verified.',
       'The UI uses Razor views with a wwwroot stylesheet.',
-      'A test project is present; its passing status and deployed behavior are not asserted.',
+      'Local test run at f0289bb on .NET 8 passed all 17 tests. The country service in the tests is a stand-in.',
     ],
     challenges: [
       {
@@ -214,7 +215,34 @@ export const caseSections = [
     'The report identifies dependence on one book source and the absence of native mobile apps and AI recommendations as limitations. Proposed improvements include more Arabic book sources, recommendations based on reading behavior, Android and iOS apps with offline support, dark mode and accessibility settings, and friend profiles with messaging. These are future plans. The usability evaluation also gives a practical starting point: improve consistency, validation messages, and guidance before adding more features.',
   ],
 ] as const;
+export const sampleSections = [
+  [
+    'The learning goal',
+    'I wanted a reviewer to be able to follow a request without configuring a database. I separated a runnable validation example from unfinished person management exercises and documented which routes work.',
+  ],
+  [
+    'From form to response',
+    'Razor renders a form for fictional project details. MVC binds the submitted fields to a model. An invalid submission returns the view with feedback. A valid submission reaches the thank-you page without sending mail or writing a record.',
+  ],
+  [
+    'Object design and dependency injection',
+    'The application registers MVC and configures services through the ASP.NET Core container. The exercises separate entities, transfer objects and interfaces. A service contract lets a test supply a stand-in instead of opening a database connection.',
+  ],
+  [
+    'Persistence boundary',
+    'The separate EF Core exercises model people and countries. A country can relate to many people. Repository interfaces separate queries from the service layer. The public form has no connection to those tables.',
+  ],
+  [
+    'Security and verification',
+    'The demo uses anti-forgery checks, HTTPS redirection and request limits. I kept unfinished CRUD endpoints out of the public flow. The test suite includes security regressions and a country service double. It cannot demonstrate a working production identity system.',
+  ],
+  [
+    'Performance and next steps',
+    'Response compression reduces transfer size for eligible responses. The validation path avoids database work entirely. I would next run integration tests against a disposable SQL Server database and measure paging with realistic record counts.',
+  ],
+] as const;
 export function getCaseSections(slug: string) {
+  if (slug === 'asp-net-project') return sampleSections;
   if (slug === mirfaq.slug) return mirfaqCaseSections;
   if (slug === stocklumo.slug) return stocklumoCaseSections;
   return slug === 'next-chapter' ? caseSections : [];

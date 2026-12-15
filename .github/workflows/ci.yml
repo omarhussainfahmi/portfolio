@@ -25,6 +25,13 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps ${{ matrix.browser }}
       - run: npx playwright test --browser=${{ matrix.browser }}
+      - name: Check median mobile performance and layout stability
+        if: matrix.browser == 'chromium'
+        env:
+          LIGHTHOUSE_MODULE: ${{ runner.temp }}/audit/node_modules/lighthouse/core/index.js
+        run: |
+          npm install --prefix "$RUNNER_TEMP/audit" --ignore-scripts --no-audit --no-fund lighthouse@13.5.0
+          node scripts/performance-budget.mjs
   secrets:
     runs-on: ubuntu-24.04
     steps:

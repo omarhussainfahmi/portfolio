@@ -8,7 +8,7 @@ export default function SiteInformation({ terms = false }: { terms?: boolean }) 
       <Link className="text-link" to="/">
         <ArrowLeft size={17} aria-hidden="true" /> Back to portfolio
       </Link>
-      <p className="eyebrow">Portfolio information / Updated 12 December 2026</p>
+      <p className="eyebrow">Portfolio information / Updated 16 December 2026</p>
       <h1>{terms ? 'Website terms' : 'Privacy & cookies'}</h1>
       {terms ? (
         <>
@@ -55,10 +55,11 @@ export default function SiteInformation({ terms = false }: { terms?: boolean }) 
           </p>
           <h2>Browser storage and cookies</h2>
           <p>
-            The portfolio remembers your theme, motion and recruiter-mode choices in local storage.
-            It also caches public GitHub results for a short period to reduce repeated requests.
-            These values stay in your browser; clearing this site's data in your browser settings
-            removes them. The portfolio does not set advertising cookies or use advertising pixels.
+            The portfolio remembers your language, theme, motion and recruiter-mode choices in local
+            storage. It also caches public GitHub results for a short period to reduce repeated
+            requests. These values stay in your browser; clearing this site's data in your browser
+            settings removes them. The portfolio does not set advertising cookies or use advertising
+            pixels.
           </p>
           <h2>Visitor analytics and hosting</h2>
           <p>
@@ -66,6 +67,13 @@ export default function SiteInformation({ terms = false }: { terms?: boolean }) 
             and protect it. Cloudflare Web Analytics measures page visits and loading performance
             without analytics cookies or cross-site visitor profiles. Analytics can be blocked by
             browser privacy tools, so counts may be incomplete.
+          </p>
+          <p>
+            The portfolio also sends a project name when you view a project or case study and a CV
+            event when you select a download. These events use no cookies, referrer, contact details
+            or visitor identifiers. They count actions, including repeat visits. A click does not
+            confirm a completed download. The event requests respect Do Not Track and Global Privacy
+            Control.
           </p>
           <ExternalLink className="text-link" href="https://www.cloudflare.com/privacypolicy/">
             Cloudflare privacy information

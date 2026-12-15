@@ -1,6 +1,9 @@
+import { changeLanguage, arabic } from './locale';
+import { openProject } from './navigation';
+import { recordEvent } from './events';
 import { Component, Suspense, lazy, startTransition, useEffect, useRef, useState } from 'react';
 import type { ReactNode, ComponentType } from 'react';
-import { Routes, Route, Link, useLocation, useNavigationType } from 'react-router-dom';
+import { Routes, Route, Link, useNavigate, useLocation, useNavigationType } from 'react-router-dom';
 import {
   Mail,
   Download,
@@ -10,7 +13,6 @@ import {
   Play,
   Moon,
   Sun,
-  Terminal,
   Search,
   X,
 } from 'lucide-react';
@@ -67,11 +69,22 @@ export default function App({ pages }: { pages?: ServerPages } = {}) {
   const BlogPage = pages?.Blog || Blog;
   const location = useLocation();
   const navigation = useNavigationType();
+  const navigate = useNavigate();
+  const previousPath = useRef('');
+  useEffect(() => {
+    const path = location.pathname.replace(/\/$/, '');
+    if (path === previousPath.current) return;
+    previousPath.current = path;
+    const route = path.match(
+      /^\/(projects|case-studies)\/(mirfaq|stocklumo|next-chapter|asp-net-project)$/,
+    );
+    if (route) recordEvent(route[2]);
+  }, [location.pathname]);
   const [interactive, setInteractive] = useState(false);
   const [menu, setMenu] = useState(false);
   const [theme, setTheme] = useState('dark');
   const [recruiter, setRecruiter] = useState(false);
-  const [tool, setTool] = useState<'palette' | 'terminal' | null>(null);
+  const [tool, setTool] = useState<'palette' | null>(null);
   const [active, setActive] = useState('');
   const [paused, setPaused] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -151,7 +164,15 @@ export default function App({ pages }: { pages?: ServerPages } = {}) {
       const contactVisible = Boolean(actions && actions.getBoundingClientRect().bottom < 70);
       const inMotion = !reduced.matches && !paused && !recruiter;
       if (inMotion) {
-        const visible = Array.from(document.querySelectorAll<HTMLElement>('[data-scroll]'))
+        const visible = Array.from(document.querySelectorAll<HTMLElement>('main > *,footer'))
+          .filter((el) => {
+            const rect = el.getBoundingClientRect();
+            return rect.bottom > -100 && rect.top < innerHeight + 100;
+          })
+          .flatMap((el) => [
+            ...(el.hasAttribute('data-scroll') ? [el] : []),
+            ...el.querySelectorAll<HTMLElement>('[data-scroll]'),
+          ])
           .map((element) => ({ element, rect: element.getBoundingClientRect() }))
           .filter(({ rect }) => rect.top < innerHeight + 100 && rect.bottom > -100);
         for (const { element, rect } of visible) {
@@ -246,7 +267,14 @@ export default function App({ pages }: { pages?: ServerPages } = {}) {
   return (
     <ErrorBoundary>
       <Seo />
-      <div className={recruiter ? 'app recruiter' : 'app'}>
+      <div
+        onClickCapture={(e) => {
+          const a = (e.target as Element).closest('a');
+          if (a?.href === siteConfig.cv) recordEvent('cv');
+          openProject(e, navigate);
+        }}
+        className={recruiter ? 'app recruiter' : 'app'}
+      >
         <a href="#main" className="skip-link">
           Skip to content
         </a>
@@ -295,15 +323,13 @@ export default function App({ pages }: { pages?: ServerPages } = {}) {
                 <Search size={18} />
               </button>
               <button
-                className="icon-button"
+                className="icon-button lang-choice"
                 disabled={!interactive}
-                aria-label="Open terminal"
-                onClick={(event) => {
-                  event.currentTarget.focus({ preventScroll: true });
-                  setTool('terminal');
-                }}
+                onClick={changeLanguage}
+                lang={arabic() ? 'en' : 'ar'}
+                aria-label={arabic() ? 'English' : 'العربية'}
               >
-                <Terminal size={18} />
+                {arabic() ? 'EN' : 'ع'}
               </button>
               <button
                 className="icon-button"
@@ -369,7 +395,9 @@ export default function App({ pages }: { pages?: ServerPages } = {}) {
                 element={
                   <>
                     <Home recruiter={recruiter} paused={paused} />
-                    <HomeSections recruiter={recruiter} />
+                    <Suspense fallback={null}>
+                      <HomeSections recruiter={recruiter} />
+                    </Suspense>
                   </>
                 }
               />
@@ -468,8 +496,6 @@ export default function App({ pages }: { pages?: ServerPages } = {}) {
         {tool && (
           <Suspense fallback={<div role="status">Opening tools…</div>}>
             <CommandCenter
-              mode={tool}
-              setMode={setTool}
               onClose={() => setTool(null)}
               toggleTheme={toggleTheme}
               toggleRecruiter={toggleRecruiter}

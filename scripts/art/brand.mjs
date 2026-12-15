@@ -17,21 +17,21 @@ for (const w of [192, 512])
     .toFile('public/icon-' + w + '.png');
 
 const data = async (path) => (await readFile(path)).toString('base64');
-const font = await data('node_modules/@fontsource/manrope/files/manrope-latin-700-normal.woff2');
-const text = await data('node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2');
+const font = await data('node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2');
+const text = await data('node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2');
 const image = await data('public/art/assembly.webp');
 const browser = await chromium.launch();
 try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
   await page.setContent(`<!doctype html><html lang="en"><head><style>
-  @font-face{font-family:Manrope;src:url('data:font/woff2;base64,${font}')}
-  @font-face{font-family:Inter;src:url('data:font/woff2;base64,${text}')}
+  @font-face{font-family:Manrope;font-weight:200 800;src:url('data:font/woff2;base64,${font}')}
+  @font-face{font-family:Inter;font-weight:100 900;src:url('data:font/woff2;base64,${text}')}
   *{box-sizing:border-box}
-  body{margin:0;background:#080910;color:#f7f7fc;font:22px Inter;overflow:hidden}
+  body{margin:0;background:#080910;color:#f7f7fc;font:500 22px Inter;overflow:hidden}
   main{position:relative;width:1200px;height:630px;padding:58px 68px;background:radial-gradient(ellipse 470px 500px at 76% 50%,#272559 0%,#0d0f20 65%,transparent)}
-  .brand{font:42px Manrope;letter-spacing:-.085em}
+  .brand{font:700 42px Manrope;letter-spacing:-.085em}
   span{color:#b0a2ff}
-  h1{font:88px/.99 Manrope;letter-spacing:-.063em;word-spacing:.06em;margin:89px 0 32px -4px}
+  h1{font:700 88px/.99 Manrope;letter-spacing:-.063em;word-spacing:.06em;margin:89px 0 32px -4px}
   p{color:#c6bdff;font-size:26px;letter-spacing:-.035em}
   footer{font-size:18px;color:#babbd0;position:absolute;left:68px;bottom:56px}
   img{position:absolute;width:596px;right:-2px;top:16px}

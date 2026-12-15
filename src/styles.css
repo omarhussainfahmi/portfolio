@@ -4,18 +4,18 @@
 @import './tools.css';
 
 @font-face {
-  font-family: Manrope;
+  font-family: Inter;
   font-style: normal;
-  font-weight: 600;
+  font-weight: 100 900;
   font-display: swap;
-  src: url('@fontsource/manrope/files/manrope-latin-600-normal.woff2') format('woff2');
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
 }
 @font-face {
   font-family: Manrope;
   font-style: normal;
-  font-weight: 700;
+  font-weight: 200 800;
   font-display: swap;
-  src: url('@fontsource/manrope/files/manrope-latin-700-normal.woff2') format('woff2');
+  src: url('@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2');
 }
 :root {
   color-scheme: dark;
@@ -138,13 +138,15 @@ a {
 a,
 button {
   transition:
-    color 0.25s,
-    background-color 0.25s,
+    background-color 0.2s,
     border-color 0.25s,
     box-shadow 0.25s,
     transform 0.34s var(--ease);
 }
 a:hover {
+  transition:
+    color 0.2s,
+    transform 0.34s var(--ease);
   color: var(--accent);
 }
 svg {
@@ -830,4 +832,230 @@ kbd {
   animation: none !important;
   transition: none !important;
   scroll-behavior: auto !important;
+}
+
+.brief {
+  display: none;
+}
+.recruiter .brief {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(25px, 5vw, 75px);
+  padding: 30px 0;
+  border-top: 1px solid var(--line);
+}
+.brief h2 {
+  font-size: 1.25rem;
+  margin-bottom: 12px;
+}
+.brief p {
+  color: var(--muted);
+  margin: 5px 0;
+  font-size: 0.94rem;
+}
+.brief a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-inline-end: 18px;
+}
+.brief a:hover {
+  text-decoration: underline;
+}
+.brief > div + div a {
+  display: grid;
+  grid-template-columns: minmax(98px, 1fr) 2.5fr auto;
+  gap: 8px;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--line);
+  margin: 0;
+}
+.brief a span {
+  color: var(--text);
+  font-weight: 400;
+}
+.milestones {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  padding: 0;
+  list-style: none;
+  position: relative;
+  margin: 0 0 48px;
+}
+.milestones li {
+  border-top: 1px solid var(--border);
+  position: relative;
+}
+.milestones li:before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  inset-inline-start: 0;
+  background: var(--mint);
+  border-radius: 50%;
+  width: 9px;
+  height: 9px;
+}
+.milestones a {
+  display: grid;
+  padding: 16px 12px 10px 0;
+  font-weight: 600;
+}
+.milestones small,
+.milestones a:hover {
+  color: var(--accent);
+}
+.milestones:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--mint), var(--accent));
+  transform-origin: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion='off']) .app:not(.recruiter) .milestones:before {
+    transform: scaleX(clamp(0, calc(var(--scene, 1) * 1.9), 1));
+  }
+  .changing-project .detail-page > .detail-hero {
+    animation: none;
+  }
+  ::view-transition-group(project-cover) {
+    animation-duration: 0.64s;
+    animation-timing-function: var(--ease);
+    overflow: clip;
+    border-radius: 18px;
+  }
+  ::view-transition-old(project-cover),
+  ::view-transition-new(project-cover) {
+    height: 100%;
+    object-fit: cover;
+    animation-duration: 0.54s;
+  }
+}
+@media (max-width: 850px) {
+  .recruiter .brief {
+    grid-template-columns: 1fr;
+  }
+  .milestones {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px 0;
+  }
+}
+@media (max-width: 760px) {
+  .milestones {
+    font-size: 0.83rem;
+  }
+  .milestones a {
+    padding-inline-end: 5px;
+  }
+  .brief > div + div a {
+    grid-template-columns: 1fr auto;
+  }
+  .brief > div + div a span {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  html:not(.recruiter) .app:not(.recruiter) :is(.section:not(#projects), .project-card, footer) {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto var(--reserved, 33rem);
+    overflow-clip-margin: 12px;
+  }
+  #skills,
+  #github {
+    --reserved: 65rem;
+  }
+  #experience,
+  #certifications {
+    --reserved: 100rem;
+  }
+  #about {
+    --reserved: 52rem;
+  }
+}
+
+.lang-choice {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.lang-choice[lang='en'] {
+  font-size: 0.85rem;
+}
+[dir='rtl'] {
+  --display: Tahoma, Arial, sans-serif;
+  font-family: Tahoma, Arial, sans-serif;
+}
+[dir='rtl'] :is(h1, h2, h3, h4, p, button, a, span, small, label, strong, li, div) {
+  letter-spacing: normal;
+}
+[dir='rtl'] :is(h1, h2, h3, .name-line, .role-line, .role-rotator) {
+  line-height: 1.4;
+}
+[dir='rtl']
+  :is(
+    .brand-mark,
+    .toggle-track,
+    .hero-panel,
+    .explorer-stage,
+    .image-stage,
+    kbd,
+    [href^='tel:'],
+    [href^='mailto:'],
+    .tags,
+    .sim-progress,
+    time
+  ) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+[dir='rtl'] :is(.lucide-arrow-right, .lucide-arrow-left):not(.flow-arrow) {
+  transform: scaleX(-1);
+}
+[dir='rtl']
+  :is(
+    .case-toc,
+    .section-heading,
+    .certificate-card,
+    .project-card,
+    .timeline-date,
+    .command-results button
+  ) {
+  text-align: start;
+}
+[dir='rtl'] .hero-copy h1 {
+  font-size: clamp(3.8rem, 6.4vw, 7rem);
+}
+[dir='rtl'] .recruiter .hero h1 {
+  font-size: clamp(2.2rem, 5vw, 5rem);
+}
+[dir='rtl'] .role-rotator {
+  min-height: 1.6em;
+}
+[dir='rtl'] .milestones:before {
+  transform-origin: right;
+}
+[dir='rtl'] .device-header button {
+  white-space: normal;
+}
+[dir='rtl'] .hero-meta {
+  flex-wrap: wrap;
+}
+@media (max-width: 760px) {
+  [dir='rtl'] .hero-copy h1 {
+    font-size: clamp(2.6rem, 12.5vw, 4.7rem);
+  }
+  [dir='rtl'] .hero-actions .button {
+    font-size: 0.84rem;
+    padding-inline: 10px;
+  }
+  [dir='rtl'] .header-tools button {
+    flex-shrink: 0;
+  }
+  [dir='rtl'] .role-rotator {
+    font-size: 0.94rem;
+  }
 }

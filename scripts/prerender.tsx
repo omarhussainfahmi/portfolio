@@ -1,4 +1,4 @@
-import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { resolve, dirname } from 'node:path';
 import { build, createServer, loadEnv } from 'vite';
@@ -24,12 +24,18 @@ const routes = [
   ...articles.map((a) => `/blog/${a.slug}`),
 ];
 const fontFiles = (await readdir('dist/assets')).filter((name) =>
-  /^(inter-latin-400|manrope-latin-700)-normal-.*\.woff2$/.test(name),
+  /^(inter|manrope)-latin-wght-normal-.*\.woff2$/.test(name),
 );
+for (const family of ['inter', 'manrope']) {
+  await copyFile(
+    resolve('node_modules/@fontsource-variable', family, 'LICENSE'),
+    resolve('dist', family + '-license.txt'),
+  );
+}
 const fontPreloads = fontFiles
   .map(
     (name) =>
-      `<link rel="preload" href="/assets/${name}" as="font" type="font/woff2" crossorigin/>`,
+      `<link rel="preload" href="/assets/${name}" as="font" type="font/woff2" crossorigin fetchpriority="low"/>`,
   )
   .join('');
 // Load the base first. The other three plates are discovered in the picture elements.

@@ -94,7 +94,7 @@ test('certificate filtering, modal focus and wireframe lightbox', async ({ page 
   await expect(page.getByRole('dialog').locator('img')).toBeVisible();
   await page.keyboard.press('Escape');
 });
-test('command palette keyboard navigation and terminal history', async ({ page }) => {
+test('command palette keyboard navigation without terminal', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Open command palette', exact: true }).click();
   await expect(page.getByRole('combobox')).toBeVisible();
@@ -104,28 +104,7 @@ test('command palette keyboard navigation and terminal history', async ({ page }
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/blog$/);
   await expect(page.getByText('Articles Coming Soon', { exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Open terminal' }).click();
-  const input = page.getByRole('textbox', { name: 'Terminal command' });
-  await input.fill('pro');
-  await input.press('Tab');
-  await expect(input).toHaveValue('projects');
-  await input.press('Enter');
-  await expect(page.getByRole('log')).toContainText('Next Chapter');
-  await input.press('ArrowUp');
-  await expect(input).toHaveValue('projects');
-  await input.fill('about');
-  await input.press('Enter');
-  await expect(page.getByRole('log')).toContainText('Computer Information Systems junior');
-  await page.getByRole('button', { name: 'Maximize terminal' }).click();
-  await expect(page.getByRole('dialog')).toHaveClass(/maximized/);
-  await page.getByRole('button', { name: 'Minimize terminal' }).click();
-  await page.getByRole('button', { name: 'Restore terminal', exact: true }).click();
-  await expect(page.getByRole('log')).toContainText('Computer Information Systems junior');
-  await input.fill('clear');
-  await input.press('Enter');
-  await expect(page.getByRole('log')).toBeEmpty();
-  await page.keyboard.press('Escape');
-  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(page.getByRole('button',{name:'Open terminal'})).toHaveCount(0);
 });
 test('GitHub fallback and external/contact links', async ({ page }) => {
   await page.goto('/#github');

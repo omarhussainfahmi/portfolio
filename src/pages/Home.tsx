@@ -6,7 +6,7 @@ import {
   Globe2,
   Github,
   Linkedin,
-  Terminal,
+  Code2,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
@@ -59,6 +59,37 @@ export default function Home({
           </div>
           {!recruiter && <Assembly paused={paused} />}
         </div>
+        <aside className="brief" aria-label="Technical summary">
+          <div>
+            <h2>Technical summary</h2>
+            <p>Jeddah · Open to GCC relocation and remote work</p>
+            <p>Junior full-stack development · SAP Fiori · ABAP Cloud</p>
+            <p>C# / ASP.NET Core · React · TypeScript · PHP · SQL Server · MySQL</p>
+            <Link to="/#education">BSc in Computer Information Systems</Link>
+            <Link to="/#certifications">SAP &amp; cloud training</Link>
+            <a href={'mailto:' + siteConfig.email}>Email Omar</a>
+            <a href={siteConfig.phoneHref}>Call Omar</a>
+          </div>
+          <div>
+            <h2>Engineering highlights</h2>
+            {projects.map((p, i) => (
+              <Link key={p.id} to={'/projects/' + p.slug + '#architecture'}>
+                <strong>{p.id === 'asp-net-project' ? 'ASP.NET' : p.title}</strong>
+                <span>
+                  {
+                    [
+                      'Shared market feed and stream recovery',
+                      'Bilingual booking and SQL transactions',
+                      'Team design and usability testing',
+                      'MVC validation and dependency injection',
+                    ][i]
+                  }
+                </span>
+                <ArrowUpRight size={16} />
+              </Link>
+            ))}
+          </div>
+        </aside>
         <div className="hero-rail">
           <Link className="scroll-cue" to="/#projects">
             <span>
@@ -148,7 +179,7 @@ function RotatingRole({ recruiter }: { recruiter: boolean }) {
   }, [recruiter]);
   return (
     <div className="role-line">
-      <Terminal size={25} aria-hidden="true" />
+      <Code2 size={25} aria-hidden="true" />
       <span className="role-rotator">
         {siteConfig.roles.map((label, index) => (
           <span

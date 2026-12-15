@@ -25,6 +25,7 @@ import GithubSection from '../components/GithubSection';
 import { PreviewImage } from '../components/PreviewImage';
 import { projects, getCaseSections } from '../data/projects';
 const studySubjects: Record<string, string> = {
+  'asp-net-project': 'Following an MVC request from form to response',
   stocklumo: 'How a single data feed serves multiple browsers',
   mirfaq: 'Designing a booking system in Arabic and English',
   'next-chapter': 'Turning book searches into personal reading lists',
@@ -123,6 +124,23 @@ export default function ExtendedHome() {
         </div>
       </Section>
       <Section id="experience" number="04" title="Experience & growth">
+        <ol className="milestones" data-scroll="">
+          {[
+            ['2021–25', 'CIS degree', '#education'],
+            ['2023', 'Mobile training', '#mobile-experience'],
+            ['2025', 'Next Chapter', '/projects/next-chapter'],
+            ['2026', 'SAP training', '#certifications'],
+            ['2026', 'Stocklumo', '/projects/stocklumo'],
+            ['2026', 'Mirfaq', '/projects/mirfaq'],
+          ].map(([year, title, path]) => (
+            <li key={title}>
+              <Link to={path}>
+                <small>{year}</small>
+                {title}
+              </Link>
+            </li>
+          ))}
+        </ol>
         <div className="timeline">
           {experience.map((job, i) => (
             <article
@@ -158,7 +176,11 @@ export default function ExtendedHome() {
               <Link key={project.id} to={project.caseStudy!} data-scroll="">
                 <span className="study-thumb">
                   <PreviewImage
-                    src={project.id === 'next-chapter' ? '/art/book.webp' : project.gallery[0].src}
+                    src={
+                      project.id === 'next-chapter'
+                        ? '/art/book.webp'
+                        : project.gallery[0]?.src || '/art/code.webp'
+                    }
                     sizes="(max-width:760px) 90px, 160px"
                     loading="lazy"
                   />

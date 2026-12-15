@@ -33,8 +33,7 @@ dialog::backdrop {
 .modal-inner {
   padding: clamp(20px, 3vw, 34px);
 }
-.modal-head,
-.terminal-titlebar {
+.modal-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -353,98 +352,6 @@ dialog::backdrop {
   font-size: 0.78rem !important;
   color: var(--soft);
 }
-.terminal-window {
-  width: min(770px, 94vw);
-  height: min(540px, 72vh);
-  border-radius: 18px;
-  resize: both;
-  min-width: min(310px, 85vw);
-  min-height: min(230px, 80vh);
-}
-.terminal-window[open] {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-.terminal-window.maximized {
-  width: calc(100% - 20px);
-  height: calc(100dvh - 20px);
-  max-width: none;
-  max-height: none;
-  resize: none;
-}
-.terminal-titlebar {
-  padding: 7px 12px 7px 20px;
-  border-bottom: 1px solid var(--line);
-  background: var(--raised);
-  cursor: move;
-  touch-action: none;
-}
-.terminal-titlebar > span,
-.terminal-titlebar > div {
-  display: flex;
-  align-items: center;
-  font-size: 0.84rem;
-}
-.terminal-titlebar > span {
-  gap: 9px;
-}
-.terminal-body {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-height: 0;
-  flex: 1;
-  padding: 24px;
-  overflow: auto;
-  font:
-    0.9rem/1.5 ui-monospace,
-    Consolas,
-    monospace;
-}
-.terminal-body .subtle {
-  font-size: 0.8rem;
-}
-.terminal-log {
-  flex: 1;
-  min-height: 110px;
-  overflow: auto;
-  overflow-wrap: anywhere;
-}
-.terminal-log p {
-  white-space: pre-wrap;
-  margin: 6px 0;
-}
-.terminal-log .terminal-prompt,
-.terminal-body label {
-  color: var(--mint);
-}
-.terminal-body form {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.terminal-body input {
-  flex: 1;
-  border: 0;
-  background: transparent;
-  padding: 6px 0;
-  caret-color: var(--mint);
-}
-.terminal-body input:focus-visible {
-  outline: none;
-  box-shadow: 0 1px var(--accent);
-}
-.terminal-minimized {
-  position: fixed;
-  bottom: 20px;
-  z-index: 90;
-  left: 20px;
-  box-shadow: var(--shadow);
-}
-.terminal-minimized.button.secondary {
-  background: var(--raised);
-}
 @media (max-width: 760px) {
   .modal.explorer {
     max-height: calc(100dvh - 20px);
@@ -493,24 +400,6 @@ dialog::backdrop {
   }
   .explorer-step {
     justify-content: center;
-  }
-  .terminal-titlebar {
-    padding: 5px 8px 5px 13px;
-    gap: 6px;
-  }
-  .terminal-titlebar > span {
-    font-size: 0.72rem;
-    gap: 6px;
-  }
-  .terminal-titlebar .icon-button {
-    width: 32px;
-  }
-  .terminal-body {
-    padding: 16px;
-    font-size: 1rem;
-  }
-  .terminal-minimized {
-    bottom: 80px;
   }
   .lightbox-actions {
     flex-wrap: wrap;

@@ -9,6 +9,12 @@ The portfolio serves prerendered pages and a read-only public GitHub feed. No pr
 - A successful snapshot can be reused for 15 minutes. If the provider fails, the edge cache can serve a previously validated result for up to six hours from the original fetch, with the observation time preserved. Browser storage is optional.
 - The build generates a content security policy hash for the layout and theme bootstrap. The LinkedIn walkthrough is opt-in. The optional map uses bundled land coordinates and does not request location access.
 
+## Project visits and CV clicks
+
+The browser posts an empty, credential-free request to a fixed path under `/api/events/`. It omits the referrer and skips the event when Global Privacy Control or Do Not Track is enabled. The Worker accepts only allowlisted labels and emits `portfolio.event` with that label. It never logs request bodies, client addresses or user identifiers in the application message. Hosting and request logs are subject to the hosting account’s settings.
+
+Filter Worker logs for that message and group by label to review activity within the available reporting window. Counts include repeat actions and may miss blocked requests. A CV click does not prove download completion. No visitor database or public reporting endpoint is included. Cloudflare Web Analytics remains separate.
+
 ## Keep secrets out of the browser
 
 - Never put private keys in React components, data files, HTML, public assets, or a `VITE_` environment variable. Values with that prefix are bundled for visitors to read.

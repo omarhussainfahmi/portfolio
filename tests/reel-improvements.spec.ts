@@ -9,7 +9,7 @@ test('palette keeps the selected command visible and handles empty results safel
   await opener.click();
   const search = page.getByRole('combobox', { name: 'Search commands' });
   await search.press('End');
-  await expect(page.getByRole('option', { selected: true })).toHaveText('Terminal');
+  await expect(page.getByRole('option', { selected: true })).toHaveText('Download CV');
   await expect
     .poll(() =>
       page.getByRole('option', { selected: true }).evaluate((el) => {

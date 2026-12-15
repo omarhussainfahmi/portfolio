@@ -10,6 +10,12 @@ Omar Hussain Fahmi supplied the public profile, work history, education, certifi
 - [The ASP.NET MVC sample](https://github.com/omarhussainfahmi/ASP.NET-project-Full-dummy-sample-) supplies the implementation details. The project page separates technical assessment and proposed improvements from existing features.
 - The Blog links to sections of the project case studies. Standalone articles appear only when supplied.
 
+## Responsive previews and evidence
+
+Stocklumo and Mirfaq use separate desktop, tablet and mobile browser captures. The ASP.NET previews come from the local sample. Next Chapter uses a clearly labeled reconstruction of the reading-list exercise because the original hosted demo is offline. The original gallery and team walkthrough remain available.
+
+The Stocklumo [release run](https://github.com/omarhussainfahmi/stocklumo/actions/runs/44383902755) documents four verification areas. Mirfaq figures come from the private 7 December release report. The Next Chapter figures come from the team evaluation and have no reported sample size. The ASP.NET result comes from running CRUDTests locally at f0289bb against .NET 8 with 17 successes. These are historical results for the named versions.
+
 ## Artwork
 
 The OF module, book and code keycaps are original Blender scenes in [scripts/art](../scripts/art). The four orthographic plates share a camera and lighting. Browsers animate their individual projections and use responsive AVIF or WebP assets. The book and keycaps are illustrations. The gallery uses the original project imagery.

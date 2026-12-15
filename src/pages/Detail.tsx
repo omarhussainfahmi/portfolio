@@ -1,3 +1,4 @@
+import Engineering from '../components/Engineering';
 import { PreviewImage } from '../components/PreviewImage';
 import { Link, useParams } from 'react-router-dom';
 import { useEffect, useRef, useState } from 'react';
@@ -89,7 +90,7 @@ function CaseStory({ slug }: { slug: string }) {
       root.scrollTop = Math.max(0, start - root.clientHeight * 0.33);
   }, [active]);
   return (
-    <div className="case-layout">
+    <div id="story" className="case-layout">
       <nav className="case-toc" aria-label="Case study contents">
         <span className="eyebrow">In this case study</span>
         <button
@@ -153,7 +154,7 @@ function TechnicalDetails({ project }: { project: Project }) {
             <p className="data-note">
               {project.documentationUrl
                 ? 'The original Next Chapter report and repository document the team’s graduation project.'
-                : 'These notes reflect the repository reviewed on 27 September 2026. They describe the code available at the time.'}
+                : 'These notes reflect the repository reviewed on 16 December 2026. They describe the code available at the time.'}
             </p>
           )}
         </section>
@@ -267,6 +268,7 @@ export default function Detail({ caseStudy = false }: { caseStudy?: boolean }) {
           )}
         </div>
       </header>
+      <Engineering project={project} />
       {caseStudy && project.documentationUrl && (
         <p className="data-note">
           Based on the team’s original graduation report. Download it for the full requirements,

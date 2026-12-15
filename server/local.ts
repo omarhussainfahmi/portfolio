@@ -1,5 +1,5 @@
 import type { PreviewServer, ViteDevServer } from 'vite';
-import { serveFeed } from './worker';
+import { eventResponse, serveFeed } from './worker';
 
 // Serve the same API in development and production preview, without a Cloudflare account.
 export function setupLocalApi(server: ViteDevServer | PreviewServer) {
@@ -23,12 +23,27 @@ export function setupLocalApi(server: ViteDevServer | PreviewServer) {
       return;
     }
     try {
-      const response = await serveFeed(
-        new Request('http://localhost' + path, { method: req.method }),
-        fetch,
-        cache,
-        context,
-      );
+      const response = path.startsWith('/api/events/')
+        ? eventResponse(
+            new Request('http://' + req.headers.host + path, {
+              method: req.method,
+              headers: new Headers(
+                Object.entries(req.headers).flatMap(([k, v]) =>
+                  typeof v === 'string' ? [[k, v] as [string, string]] : [],
+                ),
+              ),
+              body:
+                req.method === 'POST' && Number(req.headers['content-length']) > 0
+                  ? 'invalid'
+                  : undefined,
+            }),
+          )
+        : await serveFeed(
+            new Request('http://localhost' + path, { method: req.method }),
+            fetch,
+            cache,
+            context,
+          );
       res.statusCode = response.status;
       response.headers.forEach((v, k) => res.setHeader(k, v));
       res.end(await response.text());

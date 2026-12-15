@@ -44,7 +44,7 @@ export function pageMetadata(path: string) {
   return {
     title,
     description,
-    image: a?.image || '/og.png',
+    image: p ? '/social/' + p.slug + '/og.png' : a?.image || '/og.png',
     known,
     type: a ? 'article' : 'website',
     path: clean,

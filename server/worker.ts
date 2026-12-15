@@ -204,9 +204,30 @@ export async function serveFeed(
   }
 }
 
+export function eventResponse(req: Request) {
+  const url = new URL(req.url);
+  const match = url.pathname.match(
+    /^\/api\/events\/(cv|mirfaq|next-chapter|stocklumo|asp-net-project)$/,
+  );
+  if (!match || url.search) return fail(404, 'unknown_event');
+  if (req.method !== 'POST')
+    return new Response(null, { status: 405, headers: { ...headers, Allow: 'POST' } });
+  if (
+    req.headers.get('X-Portfolio-Event') !== '1' ||
+    req.body ||
+    (req.headers.has('origin') && req.headers.get('origin') !== url.origin)
+  )
+    return fail(400, 'invalid_event');
+  if (req.headers.get('DNT') !== '1' && req.headers.get('Sec-GPC') !== '1') {
+    // One fixed label per action for Cloudflare log aggregation. Never log the request.
+    console.info('portfolio.event', match[1]);
+  }
+  return new Response(null, { status: 204, headers: { ...headers, 'Cache-Control': 'no-store' } });
+}
 export default {
   async fetch(request: Request, env: Hosting, ctx: Context) {
     const path = new URL(request.url).pathname;
+    if (path.startsWith('/api/events/')) return eventResponse(request);
     if (!path.startsWith('/api/')) return env.ASSETS.fetch(request);
     const edge =
       typeof caches === 'undefined'

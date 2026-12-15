@@ -1,3 +1,4 @@
+import { t } from '../locale';
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { defaultOrigin, pageMetadata } from '../data/metadata';
@@ -5,6 +6,8 @@ export default function Seo() {
   const { pathname } = useLocation();
   useEffect(() => {
     const meta = pageMetadata(pathname);
+    meta.title = t(meta.title);
+    meta.description = t(meta.description);
     const origin = (import.meta.env.VITE_SITE_URL || defaultOrigin).replace(/\/$/, '');
     document.title = meta.title;
     const set = (key: string, value: string | undefined, property = false) => {

@@ -12,7 +12,7 @@ export const siteConfig = {
   cv: 'https://omar-hussain-fahmi-portfolio.pages.dev/OmarHussainCV.pdf?v=20260929',
   available: true,
   recruiterSummary:
-    'Computer Information Systems junior with skills in HTML, CSS, JavaScript, PHP, ASP.NET, SQL, and OOP, alongside SAP Fiori, ABAP Cloud, and UI/UX design. I build practical web applications that connect clear interfaces with reliable data handling.',
+    'I’m a Computer Information Systems graduate seeking a junior full-stack or SAP role. I work with C#, APIs, SQL, and OOP.',
   summary:
     'Computer Information Systems junior building practical solutions through full-stack development, SAP, and thoughtful user experiences.',
   about:

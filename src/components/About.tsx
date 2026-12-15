@@ -1,3 +1,4 @@
+import { arabic as inArabic } from '../locale';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronLeft, ChevronRight, LocateFixed } from 'lucide-react';
@@ -159,28 +160,30 @@ function Globe({ paused, arabic }: { paused: boolean; arabic: boolean }) {
 
 export default function About({ recruiter, paused }: { recruiter: boolean; paused: boolean }) {
   const interactive = useInteractive();
-  const [arabic, setArabic] = useState(false);
+  const [arabic, setArabic] = useState(inArabic);
   return (
     <div className="about-layout">
       <div className="about-copy">
-        <div className="language-switch" role="group" aria-label="About me language">
-          <button
-            disabled={!interactive}
-            lang="en"
-            aria-pressed={!arabic}
-            onClick={() => setArabic(false)}
-          >
-            English
-          </button>
-          <button
-            disabled={!interactive}
-            lang="ar"
-            aria-pressed={arabic}
-            onClick={() => setArabic(true)}
-          >
-            العربية
-          </button>
-        </div>
+        {!inArabic() && (
+          <div className="language-switch" role="group" aria-label="About me language">
+            <button
+              disabled={!interactive}
+              lang="en"
+              aria-pressed={!arabic}
+              onClick={() => setArabic(false)}
+            >
+              English
+            </button>
+            <button
+              disabled={!interactive}
+              lang="ar"
+              aria-pressed={arabic}
+              onClick={() => setArabic(true)}
+            >
+              العربية
+            </button>
+          </div>
+        )}
         <div lang={arabic ? 'ar' : 'en'} dir={arabic ? 'rtl' : 'ltr'} aria-live="polite">
           <h3>{arabic ? 'من جدة، بلغتين.' : 'From Jeddah, in two languages.'}</h3>
           <p>

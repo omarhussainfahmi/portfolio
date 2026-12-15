@@ -16,3 +16,8 @@
 /OmarHussainCV.pdf
   Content-Disposition: attachment; filename="OmarHussainCV.pdf"
   Cache-Control: public, max-age=3600
+
+/devices/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=3600
+/social/*
+  Cache-Control: public, max-age=86400
