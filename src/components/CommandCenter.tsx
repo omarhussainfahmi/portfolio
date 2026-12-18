@@ -10,6 +10,14 @@ interface Props {
   onClose: () => void;
   toggleTheme: () => void;
 }
+// Match Arabic names with or without vowel marks, shadda, and tatweel.
+function searchKey(value: string) {
+  return value
+    .normalize('NFC')
+    .replace(/\u0640|[\u064b-\u0652]|\u0670/gu, '')
+    .trim()
+    .toLowerCase();
+}
 const sections: Record<string, string> = {
   about: 'about',
   skills: 'skills',
@@ -54,8 +62,9 @@ export default function CommandCenter({ onClose, toggleTheme }: Props) {
       },
     },
   ];
-  const filtered = items.filter((i) =>
-    (i.name + ' ' + t(i.name)).toLowerCase().includes(query.toLowerCase()),
+  const term = searchKey(query);
+  const filtered = items.filter(
+    ({ name }) => searchKey(name).includes(term) || searchKey(t(name)).includes(term),
   );
   useEffect(() => {
     document

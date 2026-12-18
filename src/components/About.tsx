@@ -132,7 +132,7 @@ function Globe({ paused, arabic }: { paused: boolean; arabic: boolean }) {
           {arabic ? 'جدة' : 'Jeddah'}
         </span>
       </div>
-      <div className="globe-controls" role="group" aria-label="Explore the globe">
+      <div className="globe-controls" dir="ltr" role="group" aria-label="Explore the globe">
         <button
           className="icon-button"
           disabled={!ready}

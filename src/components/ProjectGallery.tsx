@@ -1,3 +1,4 @@
+import { arabic } from '../locale';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronLeft, ChevronRight, Expand, ZoomIn, ZoomOut } from 'lucide-react';
 import { ExternalLink, Modal, SafeImage, useInteractive } from './ui';
@@ -32,7 +33,7 @@ export default function ProjectGallery({ project }: { project: Project }) {
       if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target === stage.current) return;
       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
         e.preventDefault();
-        const delta = e.key === 'ArrowLeft' ? -1 : 1;
+        const delta = e.key === (arabic() ? 'ArrowLeft' : 'ArrowRight') ? 1 : -1;
         setIndex((i) => (i === null ? null : (i + delta + length) % length));
       }
     }
@@ -101,7 +102,8 @@ export default function ProjectGallery({ project }: { project: Project }) {
               if (!start || length < 2 || e.touches.length) return;
               const dx = e.changedTouches[0].clientX - start.x;
               const dy = e.changedTouches[0].clientY - start.y;
-              if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.7) move(dx < 0 ? 1 : -1);
+              if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.7)
+                move((arabic() ? dx > 0 : dx < 0) ? 1 : -1);
             }}
           >
             <div
@@ -179,7 +181,7 @@ export default function ProjectGallery({ project }: { project: Project }) {
                 >
                   <ChevronLeft size={21} />
                 </button>
-                <span>
+                <span dir="ltr">
                   {index + 1} / {length}
                 </span>
                 <button className="icon-button" onClick={() => move(1)} aria-label="Next image">

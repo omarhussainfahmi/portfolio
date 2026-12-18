@@ -127,7 +127,13 @@ function Explorer({ close }: { close: () => void }) {
             role="group"
             aria-label="Software layers"
             onKeyDown={(event) => {
-              const offset = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 2, ArrowUp: -2 }[event.key];
+              const forward = arabic() ? -1 : 1;
+              const offset = {
+                ArrowRight: forward,
+                ArrowLeft: -forward,
+                ArrowDown: 2,
+                ArrowUp: -2,
+              }[event.key];
               if (!offset) return;
               event.preventDefault();
               const buttons = Array.from(event.currentTarget.querySelectorAll('button'));
@@ -159,7 +165,7 @@ function Explorer({ close }: { close: () => void }) {
             <button className="icon-button" aria-label="Previous layer" onClick={() => step(-1)}>
               <ChevronLeft size={20} />
             </button>
-            <span>0{index + 1} / 04</span>
+            <span dir="ltr">0{index + 1} / 04</span>
             <button className="icon-button" aria-label="Next layer" onClick={() => step(1)}>
               <ChevronRight size={20} />
             </button>
