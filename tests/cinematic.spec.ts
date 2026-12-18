@@ -281,7 +281,8 @@ test('About supports both languages and the globe responds without location acce
   await about.getByRole('button', { name: 'العربية' }).click();
   await expect(bio).toHaveAttribute('lang', 'ar');
   await expect(bio).toHaveAttribute('dir', 'rtl');
-  await expect(bio).toContainText('نظم معلومات');
+  await expect(bio).toContainText('مطوّر ويب متكامل مبتدئ');
+  await expect(bio).toContainText('نظم المعلومات الحاسوبية');
   await expect(pin).toHaveText('جدة');
   const marker = () => pin.evaluate((node) => parseFloat(node.style.left));
   await expect.poll(marker).toBeCloseTo(50, 0);

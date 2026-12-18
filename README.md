@@ -4,7 +4,7 @@
 
 ![Omar Hussain Fahmi, full-stack development and SAP, alongside a four-layer OF module](public/og.png)
 
-I’m a Computer Information Systems graduate based in Jeddah. This portfolio shows how I approach interfaces, APIs, databases and testing. Open **Explode view** to separate the four layers of the OF model. Each layer leads to an implementation decision in a project.
+I’m a junior full-stack developer based in Jeddah with a degree in Computer Information Systems. This portfolio shows how I approach interfaces, APIs, databases and testing. Open **Explode view** to separate the four layers of the OF model. Each layer leads to an implementation decision in a project.
 
 **Recruiter mode** brings my preferred roles, availability, education, technical focus and contact options together with a direct link to the engineering decisions in each project. Switch between [English](https://omar-hussain-fahmi-portfolio.pages.dev/?lang=en) and [العربية](https://omar-hussain-fahmi-portfolio.pages.dev/?lang=ar) in either mode.
 

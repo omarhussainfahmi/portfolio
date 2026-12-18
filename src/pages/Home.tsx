@@ -63,12 +63,16 @@ export default function Home({
           <div>
             <h2>Technical summary</h2>
             <p>Jeddah · Open to GCC relocation and remote work</p>
-            <p>Junior full-stack development · SAP Fiori · ABAP Cloud</p>
-            <p>C# / ASP.NET Core · React · TypeScript · PHP · SQL Server · MySQL</p>
-            <Link to="/#education">BSc in Computer Information Systems</Link>
-            <Link to="/#certifications">SAP &amp; cloud training</Link>
-            <a href={'mailto:' + siteConfig.email}>Email Omar</a>
-            <a href={siteConfig.phoneHref}>Call Omar</a>
+            <p>Junior Full-Stack Developer · SAP Fiori · ABAP Cloud</p>
+            <p className="brief-stack">
+              <bdi dir="ltr">C# / ASP.NET Core · React · TypeScript · PHP · SQL Server · MySQL</bdi>
+            </p>
+            <div className="brief-links">
+              <Link to="/#education">BSc in Computer Information Systems</Link>
+              <Link to="/#certifications">SAP &amp; cloud training</Link>
+              <a href={'mailto:' + siteConfig.email}>Email Omar</a>
+              <a href={siteConfig.phoneHref}>Call Omar</a>
+            </div>
           </div>
           <div>
             <h2>Engineering highlights</h2>

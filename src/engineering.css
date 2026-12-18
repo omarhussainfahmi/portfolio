@@ -15,8 +15,7 @@
   padding: 10px 0;
 }
 .jump-nav a,
-.lab button,
-.brief a {
+.lab button {
   font-size: 0.875rem;
   font-weight: 600;
   min-height: 44px;

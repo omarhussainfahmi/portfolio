@@ -12,11 +12,11 @@ export const siteConfig = {
   cv: 'https://omar-hussain-fahmi-portfolio.pages.dev/OmarHussainCV.pdf?v=20260929',
   available: true,
   recruiterSummary:
-    'I’m a Computer Information Systems graduate seeking a junior full-stack or SAP role. I work with C#, APIs, SQL, and OOP.',
+    'I’m a junior developer looking for a full-stack or SAP role. I work with C#, APIs, SQL, and OOP.',
   summary:
-    'Computer Information Systems junior building practical solutions through full-stack development, SAP, and thoughtful user experiences.',
+    'Junior full-stack developer in Jeddah with a background in Computer Information Systems. Explore my web applications, SAP work and engineering case studies.',
   about:
-    'I’m a Computer Information Systems graduate based in Jeddah. I started with games and Flutter, then moved into UI/UX, full-stack development and SAP. Today I’m especially interested in how an interface handles the tricky parts of a system, like a delayed stock quote or a last-minute change to a booking.',
+    'I’m a junior full-stack developer based in Jeddah with a degree in Computer Information Systems. I started with games and Flutter, then moved into UI/UX, full-stack development and SAP. Today I’m especially interested in how an interface handles the tricky parts of a system, like a delayed stock quote or a last-minute change to a booking.',
   roles: [
     'Full-Stack Developer',
     'SAP Fiori Developer',

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronLeft, ChevronRight, Layers3, RotateCcw } from 'lucide-react';
+import { arabic } from '../locale';
 import { Modal, useInteractive } from './ui';
 import { modelImages, modelSizes } from '../data/model';
 
@@ -108,7 +109,7 @@ function Explorer({ close }: { close: () => void }) {
               max="100"
               step="1"
               value={gap}
-              aria-valuetext={gap + ' percent'}
+              aria-valuetext={arabic() ? gap + ' بالمئة' : gap + ' percent'}
               onChange={(event) => setGap(event.currentTarget.valueAsNumber)}
             />
             <button

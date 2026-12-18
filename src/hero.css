@@ -457,16 +457,28 @@ html.recruiter .city-scene {
 .recruiter .hero-stage {
   display: block;
   min-height: 0;
-  padding: 64px 0 46px;
+  padding: clamp(32px, 3vw, 48px) 0 32px;
 }
 .recruiter .hero-copy {
   max-width: 1000px;
 }
 .recruiter .hero h1 {
-  font-size: clamp(2.65rem, 6vw, 6rem);
+  font-size: clamp(2.65rem, 5vw, 5rem);
 }
 .recruiter .name-line {
   display: inline;
+}
+.recruiter .availability {
+  margin-block-end: 16px;
+}
+.recruiter .role-line {
+  margin-block: 18px 10px;
+}
+.recruiter .role-rotator span:not(.role-active) {
+  display: none;
+}
+.recruiter .hero-actions {
+  margin-top: 22px;
 }
 .recruiter .hero-description {
   max-width: 76ch;

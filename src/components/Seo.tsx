@@ -1,4 +1,4 @@
-import { t } from '../locale';
+import { arabic, t } from '../locale';
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { defaultOrigin, pageMetadata } from '../data/metadata';
@@ -27,8 +27,16 @@ export default function Seo() {
     };
     set('description', meta.description);
     set('robots', meta.known ? 'index,follow' : 'noindex,follow');
-    set('og:site_name', 'Omar Hussain Fahmi Portfolio', true);
-    set('og:image:alt', 'Omar Hussain Fahmi - developer portfolio', true);
+    set(
+      'og:site_name',
+      arabic() ? 'ملف أعمال عمر حسين فهمي' : 'Omar Hussain Fahmi Portfolio',
+      true,
+    );
+    set(
+      'og:image:alt',
+      arabic() ? 'عمر حسين فهمي – ملف أعمال مطوّر' : 'Omar Hussain Fahmi - developer portfolio',
+      true,
+    );
     set('og:title', meta.title, true);
     set('og:description', meta.description, true);
     set('og:type', meta.type, true);

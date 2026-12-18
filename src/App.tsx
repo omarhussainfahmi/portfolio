@@ -108,14 +108,6 @@ export default function App({ pages }: { pages?: ServerPages } = {}) {
     setMenu(false);
     if (location.hash) {
       const id = location.hash.slice(1);
-      if (['github', 'case-studies', 'tech-stack', 'testimonials', 'blog'].includes(id)) {
-        setRecruiter(false);
-        try {
-          localStorage.setItem('recruiter', 'false');
-        } catch {
-          /* optional preference */
-        }
-      }
       const smooth =
         navigation === 'PUSH' &&
         !matchMedia('(prefers-reduced-motion: reduce)').matches &&
@@ -255,15 +247,27 @@ export default function App({ pages }: { pages?: ServerPages } = {}) {
       /* optional preference */
     }
   };
-  const toggleRecruiter = () =>
-    setRecruiter((v) => {
-      try {
-        localStorage.setItem('recruiter', String(!v));
-      } catch {
-        /* storage is optional */
+  const toggleRecruiter = () => {
+    const next = !recruiter;
+    setMenu(false);
+    setRecruiter(next);
+    try {
+      localStorage.setItem('recruiter', String(next));
+    } catch {
+      /* storage is optional */
+    }
+    // Always show the summary on activation, even from a deep link.
+    if (next || location.pathname === '/') {
+      if (location.pathname !== '/' || location.hash) {
+        navigate(
+          { pathname: '/', search: location.search },
+          { replace: location.pathname === '/' },
+        );
+      } else {
+        window.scrollTo({ top: 0, behavior: 'instant' });
       }
-      return !v;
-    });
+    }
+  };
   return (
     <ErrorBoundary>
       <Seo />
@@ -303,6 +307,7 @@ export default function App({ pages }: { pages?: ServerPages } = {}) {
               <button
                 disabled={!interactive}
                 className="recruiter-toggle"
+                title="Recruiter mode"
                 aria-pressed={recruiter}
                 onClick={toggleRecruiter}
               >
@@ -373,7 +378,7 @@ export default function App({ pages }: { pages?: ServerPages } = {}) {
           )}
         </header>
         <div className="recruiter-banner">
-          RECRUITER VIEW{' '}
+          {location.pathname === '/' ? 'RECRUITER VIEW' : <Link to="/">Recruiter overview</Link>}{' '}
           <span>
             Your 30-second introduction. Experience, projects, and a direct way to connect.
           </span>
