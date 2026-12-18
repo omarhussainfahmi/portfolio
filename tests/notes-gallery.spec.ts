@@ -17,7 +17,17 @@ for (const lang of ['en', 'ar']) {
       await expect(page.locator('.lang-choice')).toBeEnabled();
       const poster = page.locator('[data-project="next-chapter"] .video-launch img');
       await expect(poster).toHaveAttribute('src', '/images/next-chapter-cover.webp');
-      await poster.scrollIntoViewIfNeeded();
+      await expect(page.locator('.video-launch')).toBeEnabled();
+      await page.evaluate(() => document.fonts.ready);
+      // Hydration can move a lazy image out of view on narrow screens.
+      await expect
+        .poll(() =>
+          poster.evaluate((img: HTMLImageElement) => {
+            img.scrollIntoView({ block: 'center', behavior: 'instant' });
+            return img.naturalWidth;
+          }),
+        )
+        .toBeGreaterThan(0);
       await poster.evaluate((image: HTMLImageElement) => image.decode());
       const frame = await poster.boundingBox();
       const button = await page.locator('.video-launch').boundingBox();
