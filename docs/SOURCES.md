@@ -6,9 +6,9 @@ Omar Hussain Fahmi supplied the public profile, work history, education, certifi
 
 - [Stocklumo](https://github.com/omarhussainfahmi/stocklumo) contains the public implementation, tests, workflow and history. The portfolio uses Omar’s 13 screenshots. The dark home page is the cover.
 - [Mirfaq’s public showcase](https://mirfaq-by-omar.vercel.app/en/showcase) demonstrates bilingual commerce and care workflows with fictional data. Its source is private. The gallery starts with sign-in and the Arabic guest account overview.
-- [Next Chapter](https://github.com/qus0i/Graduation-project) is a team project. Its low-fidelity homepage wireframe comes from the repository. The [team walkthrough](https://lnkd.in/p/evh-tuQV) loads from LinkedIn only when requested. The project report and CV are separate owner downloads.
+- [Next Chapter](https://github.com/qus0i/Graduation-project) is a team project. The library welcome screen is the project cover. The gallery presents 11 screenshots supplied by Omar, followed by the original homepage wireframe from the repository. The [team walkthrough](https://lnkd.in/p/evh-tuQV) loads from LinkedIn only when requested. The project report and CV are separate owner downloads.
 - [The ASP.NET MVC sample](https://github.com/omarhussainfahmi/ASP.NET-project-Full-dummy-sample-) supplies the implementation details. The project page separates technical assessment and proposed improvements from existing features.
-- The Blog links to sections of the project case studies. Standalone articles appear only when supplied.
+- Engineering Notes at `/blog` links to sections of the project case studies. Standalone articles appear only when supplied.
 
 ## Project evidence
 

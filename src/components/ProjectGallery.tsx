@@ -83,7 +83,7 @@ export default function ProjectGallery({ project }: { project: Project }) {
       </section>
       {current && index !== null && (
         <Modal
-          title={project.cardImage ? 'Project screenshot' : 'Project wireframe'}
+          title={current.kind === 'wireframe' ? 'Project wireframe' : 'Project screenshot'}
           onClose={() => setIndex(null)}
           className="lightbox"
         >
@@ -111,7 +111,7 @@ export default function ProjectGallery({ project }: { project: Project }) {
               className="image-stage"
               id="image-stage"
               data-zoomed={zoomed}
-              data-tall={!project.cardImage}
+              data-tall={current.kind === 'wireframe'}
               tabIndex={zoomed ? 0 : undefined}
               role="group"
               aria-label={

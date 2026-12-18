@@ -35,13 +35,11 @@ export default function ProjectVideo({ project }: { project: Project }) {
           onClick={() => setLoaded(true)}
           aria-describedby={description}
         >
-          <span className="art-projection">
-            <PreviewImage
-              src="/art/book.webp"
-              sizes="(max-width:760px) 49vw, (max-width:1600px) 22vw, 360px"
-              loading="lazy"
-            />
-          </span>
+          <PreviewImage
+            src={project.image || '/art/book.webp'}
+            sizes="(max-width:760px) 92vw, (max-width:1440px) 46vw, 620px"
+            loading="lazy"
+          />
           <span className="sr-only">{project.title} in action </span>
           <span className="video-play">
             <Play size={15} fill="currentColor" aria-hidden="true" />

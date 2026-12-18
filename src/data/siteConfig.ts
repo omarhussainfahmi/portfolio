@@ -32,7 +32,7 @@ export const nav = [
   ['Case Studies', 'case-studies'],
   ['Certifications', 'certifications'],
   ['GitHub', 'github'],
-  ['Blog', 'blog'],
+  ['Engineering Notes', 'blog'],
   ['Contact', 'contact'],
 ] as const;
 export const education = {

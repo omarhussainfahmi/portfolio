@@ -2,6 +2,7 @@ import { mirfaq, mirfaqCaseSections } from './mirfaq';
 import { stocklumo, stocklumoCaseSections } from './stocklumo';
 
 export interface GalleryImage {
+  kind?: 'screenshot' | 'wireframe';
   src: string;
   previewLabel?: string;
   alt: string;
@@ -52,9 +53,66 @@ export const projects: Project[] = [
     dates: 'Feb 2025 - Jun 2025',
     technologies: ['PHP', 'JavaScript', 'MySQL', 'Google Books API', 'Bootstrap 5', 'HTML', 'CSS'],
     category: 'Full-stack web application',
-    image: '/images/next-chapter-wireframe.webp',
+    image: '/images/next-chapter-cover.webp',
     gallery: [
       {
+        src: '/images/next-chapter-welcome.webp',
+        alt: 'Open book beside the sign-up and sign-in buttons',
+        caption: 'Readers can create an account or sign in from the landing page.',
+      },
+      {
+        src: '/images/next-chapter-features.webp',
+        alt: 'Four cards introducing Next Chapter’s features',
+        caption:
+          'Readers can discover books by genre or through other readers and organize them in a digital library.',
+      },
+      {
+        src: '/images/next-chapter-sign-in.webp',
+        alt: 'Email and password fields on the left page of an open book',
+        caption: 'The sign-in form and registration prompt sit on facing pages.',
+      },
+      {
+        src: '/images/next-chapter-interests.webp',
+        alt: 'Topic picker with three interests selected',
+        caption: 'New readers can choose up to six topics to personalize their recommendations.',
+      },
+      {
+        src: '/images/next-chapter-home.webp',
+        alt: 'Next Chapter welcome screen with a desk lamp and bookshelves',
+        caption: 'The reader’s home page links to personalized recommendations.',
+      },
+      {
+        src: '/images/next-chapter-genres.webp',
+        alt: 'Six genre tiles including science, fiction and art',
+        caption: 'Readers can browse by subject without knowing a book’s title.',
+      },
+      {
+        src: '/images/next-chapter-recommendations.webp',
+        alt: 'Four recommended book covers with author names and star ratings',
+        caption: 'Readers can compare suggested titles and ratings side by side.',
+      },
+      {
+        src: '/images/next-chapter-reviews.webp',
+        alt: 'A reader’s review beside the cover of Watching Game of Thrones',
+        caption: 'Community reviews pair a reader’s comment with the book’s details.',
+      },
+      {
+        src: '/images/next-chapter-search.webp',
+        alt: 'Book search field over a handwritten page',
+        caption: 'Readers can search the Google Books catalog directly.',
+      },
+      {
+        src: '/images/next-chapter-profile.webp',
+        alt: 'Reader profile with five reading list totals',
+        caption: 'The profile shows how many books are on each of the five lists.',
+      },
+      {
+        src: '/images/next-chapter-book.webp',
+        alt: 'Oliver Twist cover, publication details, ratings and reading list controls',
+        caption: 'Readers can preview a book, mark it as a favorite or add it to a reading list.',
+      },
+      {
+        kind: 'wireframe',
         src: '/images/next-chapter-wireframe.webp',
         alt: 'Next Chapter homepage wireframe from the project repository',
         caption:

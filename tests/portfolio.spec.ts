@@ -20,7 +20,7 @@ test('routes, metadata, local assets and truthful empty states', async ({ page, 
     ['/projects/next-chapter', 'Next Chapter'],
     ['/projects/asp-net-project', 'ASP.NET Project'],
     ['/case-studies/next-chapter', 'Behind the build.'],
-    ['/blog', 'Things worth'],
+    ['/blog', 'Engineering Notes'],
     ['/projects/missing', 'Let’s get you back.'],
     ['/blog/missing', 'Let’s get you back.'],
     ['/not-a-page', 'Let’s get you back.'],
@@ -84,7 +84,7 @@ test('certificate filtering, modal focus and wireframe lightbox', async ({ page 
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(page.locator('.certificate-card')).toBeFocused();
   await page.goto('/projects/next-chapter');
-  await page.getByRole('button', { name: /Enlarge/ }).click();
+  await page.getByRole('button', { name: /Enlarge: Next Chapter homepage wireframe/ }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await expect(page.getByRole('dialog').locator('img')).toBeVisible();
   await page.keyboard.press('Escape');
@@ -98,8 +98,8 @@ test('command palette keyboard navigation without terminal', async ({ page }) =>
   await page.getByRole('combobox').fill('blog');
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/blog$/);
-  await expect(page.getByText('Articles Coming Soon', { exact: true })).toBeVisible();
-  await expect(page.getByRole('button',{name:'Open terminal'})).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Engineering Notes', level: 1 })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Open terminal' })).toHaveCount(0);
 });
 test('GitHub fallback and external/contact links', async ({ page }) => {
   await page.goto('/#github');

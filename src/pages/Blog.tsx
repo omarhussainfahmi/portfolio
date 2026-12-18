@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowUpRight, BookOpen } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { articles, readingTime, studyNotes } from '../data/blog';
 import { Tags } from '../components/ui';
 import { NotFound } from '../App';
@@ -48,12 +48,7 @@ export default function Blog() {
         <ArrowLeft size={18} /> Back to portfolio
       </Link>
       <header className="detail-hero">
-        <p className="eyebrow">NOTES / LEARNING / IDEAS</p>
-        <h1>
-          Things worth
-          <br />
-          writing down.
-        </h1>
+        <h1>Engineering Notes</h1>
         <p>
           {articles.length
             ? 'Development, SAP, and lessons from the work.'
@@ -108,9 +103,7 @@ export default function Blog() {
               </Link>
             ))}
           </div>
-          <div className="blog-empty">
-            <BookOpen size={20} aria-hidden="true" />
-            <h2>Articles Coming Soon</h2>
+          <div className="notes-footer">
             <Link className="text-link" to="/#projects">
               View projects <ArrowUpRight size={17} aria-hidden="true" />
             </Link>

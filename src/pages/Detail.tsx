@@ -11,7 +11,7 @@ import ProjectVideo from '../components/ProjectVideo';
 import { NotFound } from '../App';
 
 function cover(project: Project) {
-  return project.cardImage || (project.id === 'next-chapter' ? '/art/book.webp' : '/art/code.webp');
+  return project.cardImage || project.image || '/art/code.webp';
 }
 
 function ProjectCover({ project }: { project: Project }) {

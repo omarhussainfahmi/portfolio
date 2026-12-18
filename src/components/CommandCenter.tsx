@@ -49,7 +49,7 @@ export default function CommandCenter({ onClose, toggleTheme }: Props) {
       run: () => navigate(`/projects/${slug}`),
     })),
     { name: 'GitHub', run: () => navigate('/#github') },
-    { name: 'Blog', run: () => navigate('/blog') },
+    { name: 'Engineering Notes', alias: 'Blog', run: () => navigate('/blog') },
     { name: 'Toggle Theme', run: toggleTheme },
     {
       name: 'Download CV',
@@ -63,9 +63,12 @@ export default function CommandCenter({ onClose, toggleTheme }: Props) {
     },
   ];
   const term = searchKey(query);
-  const filtered = items.filter(
-    ({ name }) => searchKey(name).includes(term) || searchKey(t(name)).includes(term),
-  );
+  const filtered = items.filter((item) => {
+    const labels = 'alias' in item ? [item.name, item.alias] : [item.name];
+    return labels.some(
+      (label) => searchKey(label).includes(term) || searchKey(t(label)).includes(term),
+    );
+  });
   useEffect(() => {
     document
       .getElementById(`command-${index}`)

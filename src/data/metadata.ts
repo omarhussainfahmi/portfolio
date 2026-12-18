@@ -30,7 +30,7 @@ export function pageMetadata(path: string) {
         : a
           ? `${a.title} | ${siteConfig.name}`
           : clean === '/blog'
-            ? `Articles | ${siteConfig.name}`
+            ? `Engineering Notes | ${siteConfig.name}`
             : `Page not found | ${siteConfig.name}`;
   const description =
     policy?.description ||

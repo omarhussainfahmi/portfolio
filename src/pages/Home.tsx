@@ -36,8 +36,7 @@ export default function Home({ paused = false }: { paused?: boolean }) {
             </h1>
             <RotatingRole paused={paused} />
             <p className="hero-description">
-              I build web applications and SAP solutions, from the interface people use to the
-              systems behind it.
+              I’m a junior full-stack developer in Jeddah. I build web applications and SAP solutions.
             </p>
             <div className="hero-actions">
               <Link to="/#projects" className="button primary">

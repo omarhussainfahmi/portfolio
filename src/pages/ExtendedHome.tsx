@@ -174,11 +174,11 @@ export default function ExtendedHome() {
             .filter((p) => p.caseStudy)
             .map((project) => (
               <Link key={project.id} to={project.caseStudy!} data-scroll="">
-                <span className="study-thumb">
+                <span className="study-thumb" data-project={project.id}>
                   <PreviewImage
                     src={
-                      project.id === 'next-chapter'
-                        ? '/art/book.webp'
+                      project.videoEmbedUrl && project.image
+                        ? project.image
                         : project.gallery[0]?.src || '/art/code.webp'
                     }
                     sizes="(max-width:760px) 90px, 160px"

@@ -91,6 +91,18 @@
   position: relative;
   --tint: #9887ff;
 }
+@media (min-width: 761px) {
+  /* Match the adjacent card to the poster and its localized caption. */
+  .project-card:not(.project-card-preview) {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+  .project-card .code-art {
+    aspect-ratio: auto;
+  }
+}
 .project-card-preview {
   grid-column: 1/-1;
   display: grid;
@@ -178,8 +190,7 @@
     0 0 0 1px #d5ecf333,
     0 22px 58px -4px #04091b82;
 }
-.project-art:hover .art-projection img,
-.video-launch:hover .art-projection img {
+.project-art:hover .art-projection img {
   transform: scale(1.045);
 }
 .project-art > svg,
@@ -287,31 +298,28 @@
 [data-project='mirfaq'] .preview-selector {
   color: #1e140c;
 }
-.code-art .art-projection,
-.video-launch .art-projection {
+.code-art .art-projection {
   width: 76%;
   position: absolute;
 }
-.video-launch .art-projection {
-  width: 52%;
-  top: 5%;
-  left: 24%;
-}
-.code-art img,
-.video-launch img {
+.code-art img {
   filter: drop-shadow(0 18px 16px #0005);
 }
 .video-showcase {
-  background:
-    radial-gradient(ellipse 84% 120% at 51% 124%, #428c78b3, transparent 94%),
-    linear-gradient(-33deg, #132c2e, #12231f);
+  aspect-ratio: auto;
+  border-radius: 2% / 3.5%;
+  background: #1e130e;
   color: white;
+}
+.video-launch img {
+  width: 100%;
+  height: auto;
 }
 .video-launch {
   display: grid;
   place-items: center;
   width: 100%;
-  height: 100%;
+  min-width: 0;
   position: relative;
   background: none;
   overflow: hidden;
@@ -320,11 +328,11 @@
 .video-play {
   position: absolute;
   z-index: 2;
-  bottom: 19%;
+  bottom: 7%;
   padding: 10px 17px;
   border-radius: 30px;
   border: 1px solid #ffffff40;
-  background: #0b171dcd;
+  background: #190e08ed;
   backdrop-filter: blur(12px);
   font-size: 0.82rem;
   line-height: 1.32;
@@ -334,24 +342,21 @@
   font-weight: 500;
 }
 .video-launch:hover .video-play {
-  background: #10201d;
+  background: #492b16;
 }
 .video-launch:focus-visible {
   outline-offset: -6px;
   border-radius: inherit;
 }
 .video-showcase iframe {
-  position: absolute;
   border: 0;
-  inset: 0 0 44px;
   width: 100%;
-  height: calc(100% - 44px);
+  height: auto;
+  aspect-ratio: 16 / 9;
   background: var(--surface);
   color-scheme: light;
 }
 .video-caption {
-  position: absolute;
-  bottom: 0;
   width: 100%;
   padding: 14px 19px;
   display: flex;
@@ -834,7 +839,11 @@ html:not([dir='rtl']) .about-copy [lang='ar'] .text-link svg {
   object-fit: cover;
   transition: transform 0.65s var(--ease);
 }
-.study-index a:last-child .study-thumb img {
+.study-thumb[data-project='next-chapter'] {
+  aspect-ratio: 1580 / 751;
+  border-radius: 2% / 4%;
+}
+.study-thumb[data-project='asp-net-project'] img {
   height: 100%;
   max-height: 100px;
   object-fit: contain;
@@ -1126,7 +1135,6 @@ html:not([dir='rtl']) .about-copy [lang='ar'] .text-link svg {
   }
   .video-play {
     font-size: 0.75rem;
-    bottom: 22%;
   }
   .video-caption {
     padding: 12px;
@@ -1235,8 +1243,7 @@ html:not([dir='rtl']) .about-copy [lang='ar'] .text-link svg {
   .project-art-preview {
     aspect-ratio: 1.57;
   }
-  .project-art,
-  .video-showcase {
+  .project-art {
     aspect-ratio: 1.58;
   }
   .screen-preview {
@@ -1257,10 +1264,6 @@ html:not([dir='rtl']) .about-copy [lang='ar'] .text-link svg {
   }
   .code-art .art-projection {
     width: 88%;
-  }
-  .video-launch .art-projection {
-    width: 61%;
-    left: 19.5%;
   }
   .project-body,
   .project-card-preview .project-body {

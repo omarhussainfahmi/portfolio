@@ -153,8 +153,8 @@
   box-shadow: none;
   filter: drop-shadow(0 18px 16px #0006);
 }
-[data-project='next-chapter'] .concept-cover {
-  background: radial-gradient(ellipse at center bottom, #3d6c64, #112527);
+[data-project='next-chapter'] .detail-cover {
+  background: radial-gradient(ellipse at center bottom, #8c5524, #24150e);
 }
 [data-project='asp-net-project'] .concept-cover .art-projection {
   width: 93%;
@@ -189,14 +189,6 @@
 }
 .detail-video p {
   max-width: 44ch;
-}
-.detail-video .video-showcase {
-  aspect-ratio: 1.45;
-}
-.detail-video .video-launch .art-projection {
-  width: 62%;
-  left: 19%;
-  top: 6%;
 }
 .evidence-links,
 .feature-list {
@@ -357,6 +349,11 @@
   border: 1px solid var(--line);
   cursor: zoom-in;
 }
+[data-project='next-chapter'] .project-gallery figure button {
+  aspect-ratio: 2.09;
+  border-radius: 2% / 4%;
+  background: #0d0906;
+}
 .project-gallery figure button:hover {
   border-color: var(--accent);
 }
@@ -458,7 +455,11 @@
   object-fit: cover;
   transition: scale 0.7s var(--ease);
 }
-.related-projects a > span:is([data-project='next-chapter'], [data-project='asp-net-project']) img {
+.related-projects a > span[data-project='next-chapter'] {
+  aspect-ratio: 1580 / 751;
+  border-radius: 2% / 4%;
+}
+.related-projects a > span[data-project='asp-net-project'] img {
   width: 60%;
   object-fit: contain;
 }
@@ -537,23 +538,9 @@
 .study-notes .text-link {
   margin-top: 4px;
 }
-.blog-empty {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  align-items: center;
+.notes-footer {
   border-top: 1px solid var(--line);
   padding-top: 34px;
-}
-.blog-empty > svg {
-  color: var(--accent);
-  stroke-width: 1.5;
-}
-.blog-empty h2 {
-  font: 500 1rem/1.46 var(--display);
-  margin-right: auto;
-  color: var(--muted);
-  letter-spacing: -0.015em;
 }
 .empty-page .button {
   margin: 16px 16px 0 0;
@@ -727,10 +714,7 @@
     border-radius: 9px;
     aspect-ratio: 1.4;
   }
-  .related-projects
-    a
-    > span:is([data-project='next-chapter'], [data-project='asp-net-project'])
-    img {
+  .related-projects a > span[data-project='asp-net-project'] img {
     width: 83%;
   }
   .policy-page h1,
