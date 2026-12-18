@@ -18,6 +18,6 @@ The ten Instagram references were reviewed previously through public captions, o
 
 No personal content, contact details, downloads, project claims, analytics preferences or production audience changed. No fake records or metrics were added. Existing publication checks continue excluding private documents and internal records from GitHub, while the owner's existing live downloads remain in the website build.
 
-Requirements: preserve all current routes and recruiter mode, keep keyboard selection visible, avoid full-tree updates for individual progress pixels, validate optional cached data safely, preserve server-free operation, and maintain both themes and mobile layouts. Test fixtures are isolated from production content.
+Requirements: preserve all current routes, keep keyboard selection visible, avoid full-tree updates for individual progress pixels, validate optional cached data safely, preserve server-free operation, and maintain both themes and mobile layouts. Test fixtures are isolated from production content.
 
 Verification results and deployment status are recorded in the README. Existing dated Lighthouse results remain dated observations; this work does not claim a new two-second load guarantee or certification on every phone.

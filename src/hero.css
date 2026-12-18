@@ -440,59 +440,6 @@
     animation: appear 0.7s 0.15s var(--ease) backwards;
   }
 }
-.recruiter-summary,
-.recruiter .standard-summary,
-html.recruiter .hero-panel,
-html.recruiter .city-scene {
-  display: none;
-}
-.recruiter .recruiter-summary {
-  display: inline;
-}
-.recruiter .hero {
-  margin-top: 0;
-  padding: 0;
-  background: none;
-}
-.recruiter .hero-stage {
-  display: block;
-  min-height: 0;
-  padding: clamp(32px, 3vw, 48px) 0 32px;
-}
-.recruiter .hero-copy {
-  max-width: 1000px;
-}
-.recruiter .hero h1 {
-  font-size: clamp(2.65rem, 5vw, 5rem);
-}
-.recruiter .name-line {
-  display: inline;
-}
-.recruiter .availability {
-  margin-block-end: 16px;
-}
-.recruiter .role-line {
-  margin-block: 18px 10px;
-}
-.recruiter .role-rotator span:not(.role-active) {
-  display: none;
-}
-.recruiter .hero-actions {
-  margin-top: 22px;
-}
-.recruiter .hero-description {
-  max-width: 76ch;
-}
-.recruiter .hero-rail {
-  min-height: 70px;
-}
-.recruiter .scroll-cue,
-.recruiter .hero::before {
-  display: none;
-}
-.recruiter .hero-meta {
-  flex-direction: row;
-}
 @media (max-height: 760px) and (min-width: 941px) {
   .hero-stage {
     min-height: calc(100svh - var(--bar) - 74px);
@@ -651,19 +598,6 @@ html.recruiter .city-scene {
   }
   .hero-meta a {
     padding: 10px 0;
-  }
-  .recruiter .hero-stage {
-    padding: 32px 0 26px;
-  }
-  .recruiter .hero-description {
-    font-size: 0.88rem;
-    line-height: 1.55;
-  }
-  .recruiter .name-line {
-    display: block;
-  }
-  .recruiter .hero h1 {
-    font-size: min(12.2vw, 63px);
   }
 }
 @media (max-width: 389px) {

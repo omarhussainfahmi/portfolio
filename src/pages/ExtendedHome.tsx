@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -48,14 +48,8 @@ const skillExamples: Record<string, { label: string; to: string }> = {
   },
   Other: { label: 'Explore the project repositories', to: '/#github' },
 };
-export default function ExtendedHome({ recruiter = false }: { recruiter?: boolean }) {
-  const { hash } = useLocation();
+export default function ExtendedHome() {
   const interactive = useInteractive();
-  // Reveal a requested section without dropping the saved recruiter preference.
-  // The server never receives URL fragments. Match its markup during hydration.
-  const collapse = (id: string) => !interactive || hash !== '#' + id;
-  const compact = (id: string) => recruiter && collapse(id);
-  const learning = compact('case-studies') ? 5 : 6;
   const [tech, setTech] = useState('All');
   const [category, setCategory] = useState('All');
   const [certificate, setCertificate] = useState<Certificate | null>(null);
@@ -84,10 +78,7 @@ export default function ExtendedHome({ recruiter = false }: { recruiter?: boolea
             );
           })}
         </div>
-        <div
-          id="tech-stack"
-          className={collapse('tech-stack') ? 'tech-stack advanced-section' : 'tech-stack'}
-        >
+        <div id="tech-stack" className="tech-stack">
           <h3>Technologies I work with</h3>
           <div className="filters" role="group" aria-label="Technology categories">
             {['All', ...Object.keys(techStack)].map((t) => (
@@ -177,12 +168,7 @@ export default function ExtendedHome({ recruiter = false }: { recruiter?: boolea
           ))}
         </div>
       </Section>
-      <Section
-        id="case-studies"
-        number="05"
-        title="Behind the build"
-        className={collapse('case-studies') ? 'advanced-section' : ''}
-      >
+      <Section id="case-studies" number="05" title="Behind the build">
         <div className="study-index">
           {projects
             .filter((p) => p.caseStudy)
@@ -209,7 +195,7 @@ export default function ExtendedHome({ recruiter = false }: { recruiter?: boolea
             ))}
         </div>
       </Section>
-      <Section id="certifications" number={`0${learning}`} title="Learning">
+      <Section id="certifications" number="06" title="Learning">
         <div className="filters" role="group" aria-label="Certificate categories">
           {['All', ...new Set(certificates.map((c) => c.category))].map((c) => (
             <button
@@ -251,7 +237,7 @@ export default function ExtendedHome({ recruiter = false }: { recruiter?: boolea
         </div>
         {shown.length === 0 && <p role="status">No selected certifications in this category.</p>}
       </Section>
-      <Section id="education" number={`0${learning + 1}`} title="The foundation">
+      <Section id="education" number="07" title="The foundation">
         <article className="education-card">
           <GraduationCap size={38} />
           <div>
@@ -264,19 +250,10 @@ export default function ExtendedHome({ recruiter = false }: { recruiter?: boolea
           <span className="education-languages">Arabic / English</span>
         </article>
       </Section>
-      <Section
-        id="github"
-        number={`0${learning + 2}`}
-        title="On GitHub"
-        className={collapse('github') ? 'advanced-section' : ''}
-      >
+      <Section id="github" number="08" title="On GitHub">
         <GithubSection />
       </Section>
-      <Section
-        id="contact"
-        number={`0${learning + (compact('github') ? 2 : 3)}`}
-        title="Let’s build something useful."
-      >
+      <Section id="contact" number="09" title="Let’s build something useful.">
         <div className="contact-layout">
           <div>
             <p className="contact-lead">

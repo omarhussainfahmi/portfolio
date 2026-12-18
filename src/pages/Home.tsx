@@ -17,13 +17,7 @@ import Assembly from '../components/Assembly';
 import About from '../components/About';
 import { Section } from '../components/ui';
 
-export default function Home({
-  recruiter = false,
-  paused = false,
-}: {
-  recruiter?: boolean;
-  paused?: boolean;
-}) {
+export default function Home({ paused = false }: { paused?: boolean }) {
   return (
     <>
       <section className="hero" id="home">
@@ -40,13 +34,10 @@ export default function Home({
                 Fahmi<span className="name-stop">.</span>
               </span>
             </h1>
-            <RotatingRole recruiter={recruiter || paused} />
+            <RotatingRole paused={paused} />
             <p className="hero-description">
-              <span className="standard-summary">
-                I build web applications and SAP solutions, from the interface people use to the
-                systems behind it.
-              </span>
-              <span className="recruiter-summary">{siteConfig.recruiterSummary}</span>
+              I build web applications and SAP solutions, from the interface people use to the
+              systems behind it.
             </p>
             <div className="hero-actions">
               <Link to="/#projects" className="button primary">
@@ -57,43 +48,8 @@ export default function Home({
               </a>
             </div>
           </div>
-          {!recruiter && <Assembly paused={paused} />}
+          <Assembly paused={paused} />
         </div>
-        <aside className="brief" aria-label="Technical summary">
-          <div>
-            <h2>Technical summary</h2>
-            <p>Jeddah · Open to GCC relocation and remote work</p>
-            <p>Junior Full-Stack Developer · SAP Fiori · ABAP Cloud</p>
-            <p className="brief-stack">
-              <bdi dir="ltr">C# / ASP.NET Core · React · TypeScript · PHP · SQL Server · MySQL</bdi>
-            </p>
-            <div className="brief-links">
-              <Link to="/#education">BSc in Computer Information Systems</Link>
-              <Link to="/#certifications">SAP &amp; cloud training</Link>
-              <a href={'mailto:' + siteConfig.email}>Email Omar</a>
-              <a href={siteConfig.phoneHref}>Call Omar</a>
-            </div>
-          </div>
-          <div>
-            <h2>Engineering highlights</h2>
-            {projects.map((p, i) => (
-              <Link key={p.id} to={'/projects/' + p.slug + '#architecture'}>
-                <strong>{p.id === 'asp-net-project' ? 'ASP.NET' : p.title}</strong>
-                <span>
-                  {
-                    [
-                      'Shared market feed and stream recovery',
-                      'Bilingual booking and SQL transactions',
-                      'Team design and usability testing',
-                      'MVC validation and dependency injection',
-                    ][i]
-                  }
-                </span>
-                <ArrowUpRight size={16} />
-              </Link>
-            ))}
-          </div>
-        </aside>
         <div className="hero-rail">
           <Link className="scroll-cue" to="/#projects">
             <span>
@@ -129,12 +85,12 @@ export default function Home({
       <Section id="projects" number="01" title="Selected work">
         <div className="project-grid">
           {projects.map((p, i) => (
-            <ProjectCard key={p.id} project={p} index={i} compact={recruiter} />
+            <ProjectCard key={p.id} project={p} index={i} />
           ))}
         </div>
       </Section>
       <Section id="about" number="02" title="A little about me">
-        <About recruiter={recruiter} paused={paused} />
+        <About paused={paused} />
       </Section>
     </>
   );
@@ -156,14 +112,14 @@ function LocalClock() {
   return <time dateTime={time || undefined}>{time}</time>;
 }
 
-function RotatingRole({ recruiter }: { recruiter: boolean }) {
+function RotatingRole({ paused }: { paused: boolean }) {
   const [role, setRole] = useState(0);
   useEffect(() => {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     let timer: number | undefined;
     const update = () => {
       clearInterval(timer);
-      if (recruiter || reduced.matches || document.hidden) {
+      if (paused || reduced.matches || document.hidden) {
         if (!document.hidden) setRole(0);
         return;
       }
@@ -180,7 +136,7 @@ function RotatingRole({ recruiter }: { recruiter: boolean }) {
       reduced.removeEventListener('change', update);
       document.removeEventListener('visibilitychange', update);
     };
-  }, [recruiter]);
+  }, [paused]);
   return (
     <div className="role-line">
       <Code2 size={25} aria-hidden="true" />

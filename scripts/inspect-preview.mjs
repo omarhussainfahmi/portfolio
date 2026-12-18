@@ -108,10 +108,8 @@ try {
   await capture('footer');
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
   await page.locator('h1').waitFor();
-  await page.getByRole('button', { name: 'Recruiter mode', exact: true }).click();
-  await page.locator('.recruiter').waitFor();
-  await capture('recruiter');
-  await page.getByRole('button', { name: 'Recruiter mode', exact: true }).click();
+  await page.locator('.technical-summary').scrollIntoViewIfNeeded();
+  await capture('technical-summary');
   await page.setViewportSize({ width: 768, height: 1024 });
   await capture('tablet');
   await page.setViewportSize({ width: 390, height: 844 });

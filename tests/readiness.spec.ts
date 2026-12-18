@@ -4,9 +4,9 @@ for (const width of [390, 1440]) {
   test(`visible control text matches accessible labels at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
-    for (const recruiter of [false, true]) {
-      if (recruiter)
-        await page.getByRole('button', { name: 'Recruiter mode', exact: true }).click();
+    for (const lang of ['en', 'ar']) {
+      await page.goto('/?lang=' + lang);
+      await expect(page.locator('html')).toHaveAttribute('lang', lang);
       const result = await new AxeBuilder({ page })
         .withRules(['label-content-name-mismatch'])
         .analyze();
@@ -19,9 +19,9 @@ for (const width of [320, 375, 390, 430]) {
     await page.setViewportSize({ width, height: 640 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
-    for (const recruiter of [false, true]) {
-      if (recruiter)
-        await page.getByRole('button', { name: 'Recruiter mode', exact: true }).click();
+    for (const lang of ['en', 'ar']) {
+      await page.goto('/?lang=' + lang);
+      await expect(page.locator('html')).toHaveAttribute('lang', lang);
       const cta = await page.locator('.hero-actions .primary').boundingBox();
       expect(cta!.y + cta!.height).toBeLessThan(575);
       await expect(page.locator('.mobile-contact')).toBeVisible();

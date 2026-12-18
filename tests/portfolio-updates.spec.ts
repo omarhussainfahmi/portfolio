@@ -23,12 +23,8 @@ test.beforeEach(async ({ page }) => {
   );
 });
 
-test('all ten certifications remain available in recruiter mode and after filtering', async ({
-  page,
-}) => {
+test('all ten certifications remain available after filtering and refresh', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.certificate-card')).toHaveCount(10);
-  await page.getByRole('button', { name: 'Recruiter mode', exact: true }).click();
   await expect(page.locator('.certificate-card')).toHaveCount(10);
   await page.locator('#certifications').getByRole('button', { name: 'Cloud', exact: true }).click();
   await expect(page.locator('.certificate-card')).toHaveCount(1);
@@ -36,10 +32,6 @@ test('all ten certifications remain available in recruiter mode and after filter
   await page.locator('#certifications').getByRole('button', { name: 'All', exact: true }).click();
   await expect(page.locator('.certificate-card')).toHaveCount(10);
   await page.reload();
-  await expect(page.getByRole('button', { name: 'Recruiter mode', exact: true })).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  );
   await expect(page.locator('.certificate-card')).toHaveCount(10);
 });
 

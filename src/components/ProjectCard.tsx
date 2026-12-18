@@ -6,6 +6,13 @@ import { ExternalLink, Tags, useInteractive } from './ui';
 import ProjectVideo from './ProjectVideo';
 import { PreviewImage } from './PreviewImage';
 
+const highlights: Record<string, string> = {
+  stocklumo: 'Shared market feed and stream recovery',
+  mirfaq: 'Bilingual booking and SQL transactions',
+  'next-chapter': 'Team design and usability testing',
+  'asp-net-project': 'MVC validation and dependency injection',
+};
+
 function ScreenPreview({ project }: { project: Project }) {
   const interactive = useInteractive();
   const [selected, select] = useState(0);
@@ -53,15 +60,7 @@ function ScreenPreview({ project }: { project: Project }) {
   );
 }
 
-export default function ProjectCard({
-  project,
-  index = 0,
-  compact = false,
-}: {
-  project: Project;
-  index?: number;
-  compact?: boolean;
-}) {
+export default function ProjectCard({ project, index = 0 }: { project: Project; index?: number }) {
   return (
     <article
       data-scroll=""
@@ -70,17 +69,17 @@ export default function ProjectCard({
     >
       {project.videoEmbedUrl ? (
         <ProjectVideo project={project} />
-      ) : project.cardImage && !compact ? (
+      ) : project.cardImage ? (
         <ScreenPreview project={project} />
       ) : (
         <Link
           to={'/projects/' + project.slug}
-          className={project.cardImage ? 'project-art project-art-preview' : 'project-art code-art'}
+          className="project-art code-art"
           aria-label={'View ' + project.title + ' project'}
         >
           <span className="art-projection">
             <PreviewImage
-              src={project.cardImage || '/art/code.webp'}
+              src="/art/code.webp"
               sizes="(max-width:760px) 72vw, (max-width:1600px) 34vw, 570px"
               loading="lazy"
             />
@@ -105,6 +104,10 @@ export default function ProjectCard({
         </h3>
         <p>{project.description}</p>
         <Tags items={project.cardTechnologies ?? project.technologies.slice(0, 4)} />
+        <Link className="engineering-link" to={'/projects/' + project.slug + '#engineering'}>
+          <span>{highlights[project.id]}</span>
+          <ArrowRight size={16} aria-hidden="true" />
+        </Link>
         <div className="project-links">
           <Link className="project-link" to={'/projects/' + project.slug}>
             View details <ArrowRight size={17} aria-hidden="true" />

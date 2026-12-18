@@ -59,7 +59,7 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean
   }
 }
 export interface ServerPages {
-  ExtendedHome: ComponentType<{ recruiter: boolean }>;
+  ExtendedHome: ComponentType;
   Detail: ComponentType<{ caseStudy?: boolean }>;
   Blog: ComponentType;
 }
@@ -83,7 +83,6 @@ export default function App({ pages }: { pages?: ServerPages } = {}) {
   const [interactive, setInteractive] = useState(false);
   const [menu, setMenu] = useState(false);
   const [theme, setTheme] = useState('dark');
-  const [recruiter, setRecruiter] = useState(false);
   const [tool, setTool] = useState<'palette' | null>(null);
   const [active, setActive] = useState('');
   const [paused, setPaused] = useState(false);
@@ -97,13 +96,8 @@ export default function App({ pages }: { pages?: ServerPages } = {}) {
       setInteractive(true);
       setTheme(document.documentElement.dataset.theme || 'dark');
       setPaused(document.documentElement.dataset.motion === 'off');
-      setRecruiter(document.documentElement.classList.contains('recruiter'));
     });
   }, []);
-  useEffect(() => {
-    // Once React has applied the same view to .app, it owns subsequent switches.
-    if (recruiter) document.documentElement.classList.remove('recruiter');
-  }, [recruiter]);
   useEffect(() => {
     setMenu(false);
     if (location.hash) {
@@ -111,8 +105,7 @@ export default function App({ pages }: { pages?: ServerPages } = {}) {
       const smooth =
         navigation === 'PUSH' &&
         !matchMedia('(prefers-reduced-motion: reduce)').matches &&
-        document.documentElement.dataset.motion !== 'off' &&
-        !document.querySelector('.app.recruiter');
+        document.documentElement.dataset.motion !== 'off';
       const scroll = () => {
         const target = document.getElementById(id);
         if (!target || target.getClientRects().length === 0) return false;
@@ -154,7 +147,7 @@ export default function App({ pages }: { pages?: ServerPages } = {}) {
         .at(-1);
       const actions = document.querySelector('.hero-actions');
       const contactVisible = Boolean(actions && actions.getBoundingClientRect().bottom < 70);
-      const inMotion = !reduced.matches && !paused && !recruiter;
+      const inMotion = !reduced.matches && !paused;
       if (inMotion) {
         const visible = Array.from(document.querySelectorAll<HTMLElement>('main > *,footer'))
           .filter((el) => {
@@ -206,7 +199,7 @@ export default function App({ pages }: { pages?: ServerPages } = {}) {
       window.removeEventListener('resize', onScroll);
       window.removeEventListener('keydown', key);
     };
-  }, [location.pathname, recruiter, paused]);
+  }, [location.pathname, paused]);
   useEffect(() => {
     if (!menu) return;
     const outside = (event: Event) => {
@@ -247,27 +240,6 @@ export default function App({ pages }: { pages?: ServerPages } = {}) {
       /* optional preference */
     }
   };
-  const toggleRecruiter = () => {
-    const next = !recruiter;
-    setMenu(false);
-    setRecruiter(next);
-    try {
-      localStorage.setItem('recruiter', String(next));
-    } catch {
-      /* storage is optional */
-    }
-    // Always show the summary on activation, even from a deep link.
-    if (next || location.pathname === '/') {
-      if (location.pathname !== '/' || location.hash) {
-        navigate(
-          { pathname: '/', search: location.search },
-          { replace: location.pathname === '/' },
-        );
-      } else {
-        window.scrollTo({ top: 0, behavior: 'instant' });
-      }
-    }
-  };
   return (
     <ErrorBoundary>
       <Seo />
@@ -277,7 +249,7 @@ export default function App({ pages }: { pages?: ServerPages } = {}) {
           if (a?.href === siteConfig.cv) recordEvent('cv');
           openProject(e, navigate);
         }}
-        className={recruiter ? 'app recruiter' : 'app'}
+        className="app"
       >
         <a href="#main" className="skip-link">
           Skip to content
@@ -304,18 +276,6 @@ export default function App({ pages }: { pages?: ServerPages } = {}) {
               ))}
             </nav>
             <div className="header-tools">
-              <button
-                disabled={!interactive}
-                className="recruiter-toggle"
-                title="Recruiter mode"
-                aria-pressed={recruiter}
-                onClick={toggleRecruiter}
-              >
-                <span className="toggle-track" aria-hidden="true">
-                  <i />
-                </span>
-                <span className="toggle-text">Recruiter mode</span>
-              </button>
               <button
                 className="icon-button"
                 disabled={!interactive}
@@ -377,15 +337,6 @@ export default function App({ pages }: { pages?: ServerPages } = {}) {
             </nav>
           )}
         </header>
-        <div className="recruiter-banner">
-          {location.pathname === '/' ? 'RECRUITER VIEW' : <Link to="/">Recruiter overview</Link>}{' '}
-          <span>
-            Your 30-second introduction. Experience, projects, and a direct way to connect.
-          </span>
-          <a href={siteConfig.cv} download>
-            Download CV <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
-        </div>
         <main id="main" tabIndex={-1}>
           <Suspense
             fallback={
@@ -399,9 +350,9 @@ export default function App({ pages }: { pages?: ServerPages } = {}) {
                 path="/"
                 element={
                   <>
-                    <Home recruiter={recruiter} paused={paused} />
+                    <Home paused={paused} />
                     <Suspense fallback={null}>
-                      <HomeSections recruiter={recruiter} />
+                      <HomeSections />
                     </Suspense>
                   </>
                 }
@@ -490,7 +441,7 @@ export default function App({ pages }: { pages?: ServerPages } = {}) {
             window.scrollTo({
               top: 0,
               behavior:
-                paused || recruiter || matchMedia('(prefers-reduced-motion: reduce)').matches
+                paused || matchMedia('(prefers-reduced-motion: reduce)').matches
                   ? 'instant'
                   : 'smooth',
             })
@@ -500,11 +451,7 @@ export default function App({ pages }: { pages?: ServerPages } = {}) {
         </button>
         {tool && (
           <Suspense fallback={<div role="status">Opening tools…</div>}>
-            <CommandCenter
-              onClose={() => setTool(null)}
-              toggleTheme={toggleTheme}
-              toggleRecruiter={toggleRecruiter}
-            />
+            <CommandCenter onClose={() => setTool(null)} toggleTheme={toggleTheme} />
           </Suspense>
         )}
       </div>

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-test('Stocklumo is featured in both views and leads reviewers to the case study', async ({
+test('Stocklumo is featured on mobile and leads reviewers to the case study', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -13,7 +13,6 @@ test('Stocklumo is featured in both views and leads reviewers to the case study'
     'href',
     'https://stocklumo.onrender.com/',
   );
-  await page.getByRole('button', { name: 'Recruiter mode', exact: true }).click();
   await card.getByRole('link', { name: 'View details' }).click();
   await expect(page).toHaveURL(/\/projects\/stocklumo\/?$/);
   await expect(page.locator('.project-gallery figure')).toHaveCount(13);

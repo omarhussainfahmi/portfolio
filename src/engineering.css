@@ -1,9 +1,4 @@
-.jump-nav,
-.device-header,
-.device-header > div,
-.simulation button,
-.flow button > span,
-.book-result {
+.jump-nav {
   display: flex;
   align-items: center;
   gap: 0.55rem;
@@ -14,8 +9,7 @@
   gap: 0 clamp(18px, 3.6vw, 58px);
   padding: 10px 0;
 }
-.jump-nav a,
-.lab button {
+.jump-nav a {
   font-size: 0.875rem;
   font-weight: 600;
   min-height: 44px;
@@ -23,8 +17,7 @@
   align-items: center;
   gap: 0.45rem;
 }
-.jump-nav a:hover,
-.brief a:hover {
+.jump-nav a:hover {
   color: var(--accent);
   text-decoration: underline;
 }
@@ -53,196 +46,13 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: clamp(22px, 6vw, 100px);
-  padding-block: clamp(25px, 4vw, 56px);
+  padding-top: clamp(25px, 4vw, 56px);
 }
-.lab-pair:first-of-type > div + div h3,
-.simulation [role='status'] {
+.lab-pair > div + div h3 {
   color: var(--mint);
-}
-.lab button {
-  padding: 9px 16px;
-  border-radius: 9px;
-  border: 1px solid var(--border);
-  justify-content: center;
-  transition:
-    background 0.2s,
-    border-color 0.2s;
-}
-.lab button:hover,
-.lab button[aria-pressed='true'] {
-  background: var(--shine);
-  border-color: var(--accent);
-  color: var(--accent);
-}
-#architecture,
-#devices {
-  padding-top: clamp(28px, 4vw, 56px);
-  border-top: 1px solid var(--line);
-}
-.flow {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 36px;
-  margin-top: 1.4rem;
-}
-.flow button {
-  display: grid;
-  position: relative;
-  text-align: start;
-  justify-content: stretch;
-  padding: clamp(14px, 2vw, 27px);
-  font-size: 1rem;
-  background: var(--surface);
-  gap: 22px;
-}
-.flow button > span,
-.device-header,
-.book-result {
-  justify-content: space-between;
-}
-.flow small {
-  font-variant-numeric: tabular-nums;
-  color: var(--muted);
-}
-.flow-arrow {
-  position: absolute;
-  inset-inline-end: -28px;
-  top: calc(50% - 9px);
-  color: var(--accent);
-}
-#flow-detail {
-  margin: 18px 0 0;
-  padding-inline-start: 18px;
-  border-inline-start: 2px solid var(--accent);
-  min-height: 3.6em;
-  max-width: 85ch;
-}
-#flow-detail strong {
-  color: var(--text);
-  margin-inline-end: 8px;
-}
-#demo {
-  align-items: center;
-}
-.simulation {
-  padding: clamp(18px, 3vw, 38px);
-  background: linear-gradient(128deg, var(--shine), transparent), var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-}
-.simulation h3 {
-  margin: 14px 0 20px;
-}
-.simulation label {
-  font-size: 0.9rem;
-}
-.simulation input {
-  display: block;
-  background: var(--bg);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  width: 100%;
-  padding: 12px;
-  font: inherit;
-  margin: 7px 0;
-}
-.simulation button:not(.restart) {
-  background: var(--accent);
-  color: var(--accent-ink);
-}
-.simulation button.restart {
-  border-color: transparent;
-  padding-inline: 10px;
-}
-.simulation p {
-  min-height: 3.5em;
-}
-.sim-progress {
-  display: flex;
-  gap: 5px;
-}
-.sim-progress i {
-  height: 4px;
-  border-radius: 2px;
-  background: var(--border);
-  flex: 1;
-}
-.sim-progress [data-on='true'] {
-  background: var(--mint);
-}
-.book-result {
-  padding-block: 7px;
-  border-bottom: 1px solid var(--line);
-}
-#devices p {
-  font-size: 0.925rem;
-  margin: 10px 0 22px;
-}
-.device-stage {
-  display: grid;
-  place-items: center;
-  background: radial-gradient(ellipse at center, var(--solid), var(--surface));
-  border-radius: 16px;
-  height: clamp(360px, 48vw, 590px);
-  padding: clamp(12px, 3vw, 36px);
-  cursor: zoom-in;
-  grid-template-rows: minmax(0, 1fr);
-  grid-template-columns: minmax(0, 1fr);
-}
-.device-stage img {
-  width: auto;
-  height: auto;
-  max-height: 100%;
-  max-width: 100%;
-  box-shadow: var(--shadow);
-  border-radius: 8px;
-  animation: arrive 0.42s var(--ease);
 }
 @media (max-width: 820px) {
   .lab-pair {
     grid-template-columns: 1fr;
-  }
-  .flow {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-  .flow button {
-    display: flex;
-    justify-content: flex-start;
-    gap: 14px;
-    padding: 12px;
-  }
-  .flow button > span {
-    gap: 14px;
-  }
-  .flow-arrow {
-    top: auto;
-    bottom: -17px;
-    inset-inline-end: 22px;
-    transform: rotate(90deg);
-  }
-  .device-header > div {
-    width: 100%;
-    gap: 5px;
-  }
-  .device-header button {
-    flex: 1;
-    padding: 8px 4px;
-    font-size: 0.8rem;
-  }
-  .device-stage:has(img[src$='-0.webp']) {
-    height: auto;
-    min-height: 160px;
-  }
-}
-@media (max-width: 370px) {
-  .device-header button svg {
-    display: none;
-  }
-}
-@media (min-width: 821px) {
-  [dir='rtl'] .flow-arrow {
-    transform: rotate(180deg);
   }
 }

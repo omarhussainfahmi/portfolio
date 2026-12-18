@@ -158,7 +158,7 @@ function Globe({ paused, arabic }: { paused: boolean; arabic: boolean }) {
   );
 }
 
-export default function About({ recruiter, paused }: { recruiter: boolean; paused: boolean }) {
+export default function About({ paused }: { paused: boolean }) {
   const interactive = useInteractive();
   const [arabic, setArabic] = useState(inArabic);
   return (
@@ -198,9 +198,38 @@ export default function About({ recruiter, paused }: { recruiter: boolean; pause
             {arabic ? 'كيف صمّمت تجربة مِرفق باللغتين' : 'See how I design for both'}{' '}
             <ArrowRight size={18} aria-hidden="true" />
           </Link>
+          <section className="technical-summary" aria-labelledby="technical-title">
+            <h4 id="technical-title">{arabic ? 'ملخص تقني' : 'Technical summary'}</h4>
+            <p>
+              {arabic
+                ? 'مطوّر ويب متكامل مبتدئ · SAP Fiori · ABAP Cloud'
+                : 'Junior Full-Stack Developer · SAP Fiori · ABAP Cloud'}
+            </p>
+            <p>
+              <bdi dir="ltr">
+                C# · ASP.NET Core · REST APIs · OOP · React · TypeScript · PHP · SQL Server · MySQL
+              </bdi>
+            </p>
+            <p>
+              {arabic
+                ? 'جدة · متاح للانتقال داخل الخليج وللعمل عن بُعد'
+                : 'Jeddah · Open to GCC relocation and remote work'}
+            </p>
+            <div className="summary-links">
+              <Link to="/#education">
+                {arabic
+                  ? 'بكالوريوس نظم المعلومات الحاسوبية'
+                  : 'BSc in Computer Information Systems'}
+              </Link>
+              <Link to="/#certifications">
+                {arabic ? 'تدريب SAP والحوسبة السحابية' : 'SAP & cloud training'}
+              </Link>
+              <Link to="/#contact">{arabic ? 'تواصل معي' : 'Contact me'}</Link>
+            </div>
+          </section>
         </div>
       </div>
-      {!recruiter && <Globe paused={paused} arabic={arabic} />}
+      <Globe paused={paused} arabic={arabic} />
     </div>
   );
 }

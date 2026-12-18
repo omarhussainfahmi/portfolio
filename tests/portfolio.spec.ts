@@ -58,18 +58,13 @@ test('routes, metadata, local assets and truthful empty states', async ({ page, 
     expect((await request.get(path)).ok()).toBeTruthy();
   expect(errors).toEqual([]);
 });
-test('theme persists, recruiter mode transforms and mobile menu navigates', async ({ page }) => {
+test('theme persists and mobile menu navigates', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Toggle theme', exact: true }).click();
   const theme = await page.locator('html').getAttribute('data-theme');
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', theme!);
-  await page.getByRole('button', { name: 'Recruiter mode', exact: true }).click();
-  await expect(page.locator('.recruiter-banner')).toBeVisible();
-  await expect(page.locator('.hero-panel')).toBeHidden();
-  await page.reload();
-  await expect(page.locator('.recruiter-banner')).toBeVisible();
-  await page.getByRole('button', { name: 'Recruiter mode', exact: true }).click();
+  await expect(page.locator('.hero-panel')).toBeVisible();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole('button', { name: 'Open navigation' }).click();
   await page

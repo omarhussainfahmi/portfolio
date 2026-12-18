@@ -6,9 +6,9 @@
 
 I’m a junior full-stack developer based in Jeddah with a degree in Computer Information Systems. This portfolio shows how I approach interfaces, APIs, databases and testing. Open **Explode view** to separate the four layers of the OF model. Each layer leads to an implementation decision in a project.
 
-**Recruiter mode** brings my preferred roles, availability, education, technical focus and contact options together with a direct link to the engineering decisions in each project. Switch between [English](https://omar-hussain-fahmi-portfolio.pages.dev/?lang=en) and [العربية](https://omar-hussain-fahmi-portfolio.pages.dev/?lang=ar) in either mode.
+[About](https://omar-hussain-fahmi-portfolio.pages.dev/#about) summarizes my technical background, preferred roles and availability. Each project card links to my role and the testing evidence. The portfolio is available in [English](https://omar-hussain-fahmi-portfolio.pages.dev/?lang=en) and [العربية](https://omar-hussain-fahmi-portfolio.pages.dev/?lang=ar).
 
-Try each example with fictional data. Step through an out-of-order market update, test a competing appointment hold, filter a reading list or validate an MVC form. Each project pairs the example with an interactive architecture diagram, device previews and a case study. The demonstrations run in the browser and never submit orders, bookings or personal information.
+The four case studies explain how I handled competing bookings, out-of-order market updates, book discovery and MVC form validation. Project pages link to the original materials and available live demos.
 
 ## Projects
 
@@ -51,7 +51,7 @@ npm run test:all
 npm audit --audit-level=high
 ```
 
-The [tests](tests/) cover the API, privacy boundaries, static HTML, responsive layouts, keyboard focus, theme and recruiter preferences, motion controls, galleries and accessibility with axe-core. GitHub Actions also runs a redacted Gitleaks history scan. To check staged files locally, install Gitleaks and run `git config core.hooksPath .githooks`.
+The [tests](tests/) cover the API, privacy boundaries, static HTML, responsive layouts, keyboard focus, language and theme preferences, motion controls, galleries and accessibility with axe-core. GitHub Actions also runs a redacted Gitleaks history scan. To check staged files locally, install Gitleaks and run `git config core.hooksPath .githooks`.
 
 ## Maintaining the portfolio
 

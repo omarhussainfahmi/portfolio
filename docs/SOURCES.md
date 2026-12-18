@@ -10,9 +10,9 @@ Omar Hussain Fahmi supplied the public profile, work history, education, certifi
 - [The ASP.NET MVC sample](https://github.com/omarhussainfahmi/ASP.NET-project-Full-dummy-sample-) supplies the implementation details. The project page separates technical assessment and proposed improvements from existing features.
 - The Blog links to sections of the project case studies. Standalone articles appear only when supplied.
 
-## Responsive previews and evidence
+## Project evidence
 
-Stocklumo and Mirfaq use separate desktop, tablet and mobile browser captures. The ASP.NET previews come from the local sample. Next Chapter uses a clearly labeled reconstruction of the reading-list exercise because the original hosted demo is offline. The original gallery and team walkthrough remain available.
+The original Next Chapter walkthrough remains available even though its hosted demo is offline.
 
 The Stocklumo [release run](https://github.com/omarhussainfahmi/stocklumo/actions/runs/44383902755) documents four verification areas. Mirfaq figures come from the private 7 December release report. The Next Chapter figures come from the team evaluation and have no reported sample size. The ASP.NET result comes from running CRUDTests locally at f0289bb against .NET 8 with 17 successes. These are historical results for the named versions.
 

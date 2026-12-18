@@ -55,11 +55,10 @@ export default function SiteInformation({ terms = false }: { terms?: boolean }) 
           </p>
           <h2>Browser storage and cookies</h2>
           <p>
-            The portfolio remembers your language, theme, motion and recruiter-mode choices in local
-            storage. It also caches public GitHub results for a short period to reduce repeated
-            requests. These values stay in your browser; clearing this site's data in your browser
-            settings removes them. The portfolio does not set advertising cookies or use advertising
-            pixels.
+            The portfolio remembers your language, theme and motion choices in local storage. It
+            also caches public GitHub results for a short period to reduce repeated requests. These
+            values stay in your browser; clearing this site's data in your browser settings removes
+            them. The portfolio does not set advertising cookies or use advertising pixels.
           </p>
           <h2>Visitor analytics and hosting</h2>
           <p>

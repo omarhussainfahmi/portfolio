@@ -111,12 +111,11 @@ test('gallery preserves selected Mirfaq images, wraps with keys and returns focu
   await expect(first).toBeFocused();
 });
 
-test('recruiter mode preserves the full project list, tags and contact routes', async ({
-  page,
-}) => {
+test('both languages preserve the full project list, tags and contact routes', async ({ page }) => {
   await page.goto('/');
-  for (const recruiter of [false, true]) {
-    if (recruiter) await page.getByRole('button', { name: 'Recruiter mode' }).click();
+  for (const lang of ['en', 'ar']) {
+    await page.goto('/?lang=' + lang);
+    await expect(page.locator('html')).toHaveAttribute('lang', lang);
     const cards = page.locator('#projects .project-card');
     await expect(cards).toHaveCount(4);
     await expect(cards.nth(1).locator('img')).toHaveAttribute('src', '/images/mirfaq-home.webp');
@@ -301,8 +300,7 @@ test('About supports both languages and the globe responds without location acce
   await about.getByRole('button', { name: 'English' }).click();
   await expect(bio).toHaveAttribute('dir', 'ltr');
   await expect(bio).toContainText('Arabic and English');
-  await page.getByRole('button', { name: 'Recruiter mode', exact: true }).click();
-  await expect(globe).toHaveCount(0);
+  await expect(globe).toBeVisible();
   await expect(bio).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
@@ -418,7 +416,7 @@ test('zoom allows inspection and pan, then resets when the screenshot changes', 
   await expect(dialog).toHaveCount(0);
 });
 
-test('a saved recruiter layout is ready before the app loads, even on a slow return visit', async ({
+test('obsolete mode preferences cannot change the layout on slow return visits', async ({
   page,
 }) => {
   test.setTimeout(55000);
@@ -440,9 +438,9 @@ test('a saved recruiter layout is ready before the app loads, even on a slow ret
       );
     let before: number[];
     try {
-      await expect(page.locator('html')).toHaveClass(/recruiter/);
-      await expect(page.locator('.recruiter-banner')).toBeVisible();
-      await expect(page.locator('.hero-panel')).toBeHidden();
+      await expect(page.locator('html')).not.toHaveClass(/recruiter/);
+      await expect(page.locator('.recruiter-banner')).toHaveCount(0);
+      await expect(page.locator('.hero-panel')).toBeVisible();
       await page.locator('#projects').waitFor();
       // In WebKit fonts.ready waits for deferred scripts too. Only wait on the actual faces.
       await page.evaluate(async () => {
@@ -461,13 +459,11 @@ test('a saved recruiter layout is ready before the app loads, even on a slow ret
       release();
     }
     await page.waitForLoadState('load');
-    const toggle = page.getByRole('button', { name: 'Recruiter mode', exact: true });
-    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.hero-panel')).toBeEnabled();
     await expect(page.locator('html')).not.toHaveClass(/recruiter/);
     const after = await position();
     after.forEach((y, i) => expect(Math.abs(y - before[i])).toBeLessThan(2));
-    await toggle.click();
-    await expect(page.locator('.hero-panel')).toBeVisible();
+    await expect(page.locator('.technical-summary')).toBeVisible();
     await page.unroute(/assets\/index-.*?\.js$/);
   }
 });

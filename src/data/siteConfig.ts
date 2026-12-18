@@ -11,8 +11,6 @@ export const siteConfig = {
   whatsapp: 'https://wa.me/966500411051',
   cv: 'https://omar-hussain-fahmi-portfolio.pages.dev/OmarHussainCV.pdf?v=20260929',
   available: true,
-  recruiterSummary:
-    'I’m a junior developer looking for a full-stack or SAP role. I work with C#, APIs, SQL, and OOP.',
   summary:
     'Junior full-stack developer in Jeddah with a background in Computer Information Systems. Explore my web applications, SAP work and engineering case studies.',
   about:

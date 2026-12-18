@@ -9,7 +9,6 @@ import { Modal } from './ui';
 interface Props {
   onClose: () => void;
   toggleTheme: () => void;
-  toggleRecruiter: () => void;
 }
 const sections: Record<string, string> = {
   about: 'about',
@@ -23,7 +22,7 @@ const sections: Record<string, string> = {
   'tech-stack': 'tech-stack',
   sap: 'skills',
 };
-export default function CommandCenter({ onClose, toggleTheme, toggleRecruiter }: Props) {
+export default function CommandCenter({ onClose, toggleTheme }: Props) {
   const [query, setQuery] = useState('');
   const [index, setIndex] = useState(0);
   const navigate = useNavigate();
@@ -43,7 +42,6 @@ export default function CommandCenter({ onClose, toggleTheme, toggleRecruiter }:
     })),
     { name: 'GitHub', run: () => navigate('/#github') },
     { name: 'Blog', run: () => navigate('/blog') },
-    { name: 'Recruiter Mode', run: toggleRecruiter },
     { name: 'Toggle Theme', run: toggleTheme },
     {
       name: 'Download CV',

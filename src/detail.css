@@ -119,24 +119,17 @@
   transition: transform 0.78s var(--ease);
 }
 @media (prefers-reduced-motion: no-preference) {
-  html:not([data-motion='off']) .app:not(.recruiter) .detail-cover[data-scroll] .art-projection {
+  html:not([data-motion='off']) .app .detail-cover[data-scroll] .art-projection {
     transform: perspective(910px) translate(-5%, calc(7% + (var(--scene, 0.5) - 0.5) * 25%))
       rotate(-3deg);
   }
-  html:not([data-motion='off'])
-    .app:not(.recruiter)
-    .detail-cover:hover
-    .screen-stack
-    img:first-child {
+  html:not([data-motion='off']) .app .detail-cover:hover .screen-stack img:first-child {
     transform: translate(12%, -25%) rotate(13deg);
   }
-  html:not([data-motion='off']) .app:not(.recruiter) .detail-cover:hover .screen-stack img + img {
+  html:not([data-motion='off']) .app .detail-cover:hover .screen-stack img + img {
     transform: translate(5%, -11%) rotate(5deg);
   }
-  html:not([data-motion='off'])
-    .app:not(.recruiter)
-    .detail-cover[data-scroll]:hover
-    .art-projection {
+  html:not([data-motion='off']) .app .detail-cover[data-scroll]:hover .art-projection {
     transform: translate(-9%, 17%) rotate(-7deg);
   }
 }

@@ -17,14 +17,7 @@ export function openProject(e: MouseEvent, navigate: NavigateFunction) {
   const link = (e.target as Element).closest<HTMLAnchorElement>(
     'a[href^="/projects/"],a[href^="/case-studies/"]',
   );
-  if (
-    !link ||
-    link.target ||
-    link.hash ||
-    link.closest('.recruiter') ||
-    link.pathname === location.pathname
-  )
-    return;
+  if (!link || link.target || link.hash || link.pathname === location.pathname) return;
   const origin = link.closest('.project-card,.detail-hero,.study-index>a,.related-projects a');
   const art =
     origin?.querySelector<HTMLElement>(
