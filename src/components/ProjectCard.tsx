@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import type { Project } from '../data/projects';
 import { ExternalLink, Tags, useInteractive } from './ui';
-import ProjectVideo from './ProjectVideo';
+import { arabic } from '../locale';
 import { PreviewImage } from './PreviewImage';
 
 const highlights: Record<string, string> = {
@@ -67,19 +67,17 @@ export default function ProjectCard({ project, index = 0 }: { project: Project; 
       data-project={project.id}
       className={project.cardImage ? 'project-card project-card-preview' : 'project-card'}
     >
-      {project.videoEmbedUrl ? (
-        <ProjectVideo project={project} />
-      ) : project.cardImage ? (
+      {project.cardImage ? (
         <ScreenPreview project={project} />
       ) : (
         <Link
           to={'/projects/' + project.slug}
-          className="project-art code-art"
+          className={project.image ? 'project-art project-screenshot' : 'project-art code-art'}
           aria-label={'View ' + project.title + ' project'}
         >
           <span className="art-projection">
             <PreviewImage
-              src="/art/code.webp"
+              src={project.image || '/art/code.webp'}
               sizes="(max-width:760px) 72vw, (max-width:1600px) 34vw, 570px"
               loading="lazy"
             />
@@ -116,7 +114,11 @@ export default function ProjectCard({ project, index = 0 }: { project: Project; 
             <ExternalLink href={project.githubUrl}>GitHub</ExternalLink>
           )}
           {project.liveUrl && !project.liveUnavailable && (
-            <ExternalLink href={project.liveUrl}>Live demo</ExternalLink>
+            <ExternalLink
+              href={arabic() && project.liveUrlAr ? project.liveUrlAr : project.liveUrl}
+            >
+              {project.liveLabel ?? 'Live demo'}
+            </ExternalLink>
           )}
           {project.caseStudy && project.privateRepository && (
             <Link to={project.caseStudy}>

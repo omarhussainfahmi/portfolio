@@ -94,19 +94,19 @@ test('gallery preserves selected Mirfaq images, wraps with keys and returns focu
 }) => {
   await page.goto('/projects/mirfaq/');
   const images = page.locator('.project-gallery figure img');
-  await expect(images).toHaveCount(7);
-  await expect(images.nth(0)).toHaveAttribute('src', '/images/mirfaq-sign-in.webp');
-  await expect(images.nth(1)).toHaveAttribute('src', '/images/mirfaq-account-ar.webp');
+  await expect(images).toHaveCount(26);
+  await expect(images.nth(0)).toHaveAttribute('src', '/images/mirfaq-home.webp');
+  await expect(images.nth(1)).toHaveAttribute('src', '/images/mirfaq-dark-ar.webp');
   await page.getByRole('link', { name: 'View gallery' }).click();
-  const first = page.getByRole('button', { name: /Enlarge: English sign-in/ });
+  const first = page.getByRole('button', { name: /Enlarge: Storefront and clinic/ });
   await first.click();
   const dialog = page.getByRole('dialog');
   await page.keyboard.press('ArrowLeft');
-  await expect(dialog.locator('img')).toHaveAttribute('src', '/images/mirfaq-branches-ar.webp');
+  await expect(dialog.locator('img')).toHaveAttribute('src', '/images/mirfaq-vet-ar.webp');
   await page.keyboard.press('ArrowRight');
   await dialog.getByRole('button', { name: 'Next image' }).click();
-  await expect(dialog.locator('img')).toHaveAttribute('src', '/images/mirfaq-account-ar.webp');
-  await expect(dialog.getByRole('link')).toHaveAttribute('href', '/images/mirfaq-account-ar.webp');
+  await expect(dialog.locator('img')).toHaveAttribute('src', '/images/mirfaq-dark-ar.webp');
+  await expect(dialog.getByRole('link')).toHaveAttribute('href', '/images/mirfaq-dark-ar.webp');
   await page.keyboard.press('Escape');
   await expect(first).toBeFocused();
 });
@@ -399,7 +399,7 @@ test('zoom allows inspection and pan, then resets when the screenshot changes', 
     .toBeGreaterThan(2);
   await page.keyboard.press('ArrowRight');
   await expect.poll(() => stage.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
-  await expect(stage.locator('img')).toHaveAttribute('src', '/images/mirfaq-sign-in.webp');
+  await expect(stage.locator('img')).toHaveAttribute('src', '/images/mirfaq-home.webp');
   const box = await stage.boundingBox();
   await page.mouse.move(box!.x + 240, box!.y + 130);
   await page.mouse.down();
@@ -408,7 +408,7 @@ test('zoom allows inspection and pan, then resets when the screenshot changes', 
   await expect.poll(() => stage.evaluate((el) => el.scrollLeft)).toBeGreaterThan(150);
   await dialog.getByRole('button', { name: 'Next image' }).click();
   await expect(stage).toHaveAttribute('data-zoomed', 'false');
-  await expect(stage.locator('img')).toHaveAttribute('src', '/images/mirfaq-account-ar.webp');
+  await expect(stage.locator('img')).toHaveAttribute('src', '/images/mirfaq-dark-ar.webp');
   await zoom.click();
   await dialog.getByRole('button', { name: 'Fit image' }).click();
   await expect.poll(() => stage.evaluate((el) => el.scrollLeft)).toBe(0);

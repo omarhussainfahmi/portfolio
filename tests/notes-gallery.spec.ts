@@ -15,9 +15,9 @@ for (const lang of ['en', 'ar']) {
         rtl ? 'مبتدئ' : 'junior full-stack developer',
       );
       await expect(page.locator('.lang-choice')).toBeEnabled();
-      const poster = page.locator('[data-project="next-chapter"] .video-launch img');
+      const poster = page.locator('[data-project="next-chapter"] .project-screenshot img');
       await expect(poster).toHaveAttribute('src', '/images/next-chapter-cover.webp');
-      await expect(page.locator('.video-launch')).toBeEnabled();
+      await expect(page.locator('.project-screenshot')).toHaveAttribute('href', /projects\/next-chapter/);
       await page.evaluate(() => document.fonts.ready);
       // Hydration can move a lazy image out of view on narrow screens.
       await expect
@@ -30,7 +30,7 @@ for (const lang of ['en', 'ar']) {
         .toBeGreaterThan(0);
       await poster.evaluate((image: HTMLImageElement) => image.decode());
       const frame = await poster.boundingBox();
-      const button = await page.locator('.video-launch').boundingBox();
+      const button = await page.locator('.project-screenshot').boundingBox();
       expect(Math.abs(frame!.width - button!.width)).toBeLessThan(1);
       expect(Math.abs(frame!.height - (frame!.width * 751) / 1580)).toBeLessThan(1);
       await page.keyboard.press('Control+k');

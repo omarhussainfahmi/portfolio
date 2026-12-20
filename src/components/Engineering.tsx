@@ -6,9 +6,9 @@ import '../engineering.css';
 const plans: Record<string, { role: string; metric: string; proof: string }> = {
   mirfaq: {
     role: 'I built the bilingual shop, booking API and SQL workflows. The hardest part was keeping one appointment available to just one customer.',
-    metric: '48 browser tests passed',
+    metric: '84 browser tests passed',
     proof:
-      '7 December release report · 19 SQL API test groups and 38 provider checks. A restore drill compared 12 tables.',
+      'The December release also passed 12 visual checks and all seven CI checks.',
   },
   stocklumo: {
     role: 'I built a shared quote stream and research tools so several browsers can follow a stock without each opening a provider connection.',

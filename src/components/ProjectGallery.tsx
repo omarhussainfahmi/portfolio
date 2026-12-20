@@ -75,8 +75,11 @@ export default function ProjectGallery({ project }: { project: Project }) {
         {project.galleryInvite && project.liveUrl && !project.liveUnavailable && (
           <div className="gallery-invite">
             <p>{project.galleryInvite}</p>
-            <ExternalLink className="button primary" href={project.liveUrl}>
-              Visit {project.title}
+            <ExternalLink
+              className="button primary"
+              href={arabic() && project.liveUrlAr ? project.liveUrlAr : project.liveUrl}
+            >
+              {project.liveLabel ?? 'Visit ' + project.title}
             </ExternalLink>
           </div>
         )}

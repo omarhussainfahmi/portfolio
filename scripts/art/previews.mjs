@@ -4,6 +4,7 @@ import sharp from 'sharp';
 
 const dimensions = {};
 const sources = [
+  'images/next-chapter-cover',
   'art/book',
   'art/code',
   'images/stocklumo-home-dark',
@@ -11,9 +12,8 @@ const sources = [
   'images/stocklumo-watchlist',
   'images/stocklumo-stock-spotlight',
   'images/mirfaq-home',
-  'images/mirfaq-account-ar',
-  'images/mirfaq-catalog',
-  'images/mirfaq-sign-in',
+  'images/mirfaq-dark-ar',
+  'images/mirfaq-walking',
 ];
 await mkdir('public/previews', { recursive: true });
 for (const path of sources) {

@@ -97,28 +97,20 @@ test('seven supplied credential links appear in their correct certificate dialog
   }
 });
 
-test('video showcase loads official LinkedIn embed only on request on all relevant pages', async ({
-  page,
-}) => {
-  await page.route('https://www.linkedin.com/embed/**', (route) =>
-    route.fulfill({
-      contentType: 'text/html',
-      body: '<html><body>LinkedIn player fixture</body></html>',
-    }),
-  );
-  for (const url of ['/', '/projects/next-chapter', '/case-studies/next-chapter']) {
+test('Next Chapter offers a local walkthrough only on the project page', async ({ page }) => {
+  const requests: string[] = [];
+  page.on('request', (r) => {
+    if (r.url().endsWith('.mp4') || r.url().includes('linkedin.com/embed')) requests.push(r.url());
+  });
+  for (const url of ['/case-studies/next-chapter/', '/']) {
     await page.goto(url);
-    await expect(page.locator('.video-showcase iframe')).toHaveCount(0);
-    await page
-      .getByRole('button', { name: /Next Chapter in action.*Watch the website walkthrough/ })
-      .click();
-    await expect(page.locator('.video-showcase iframe')).toHaveAttribute(
-      'src',
-      'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7346077985780723713',
-    );
-    await expect(page.getByRole('link', { name: /Watch on LinkedIn/ })).toHaveAttribute(
-      'href',
-      'https://lnkd.in/p/evh-tuQV',
-    );
+    await expect(page.locator('video,iframe,a[href*="lnkd.in"],a[href$=".mp4"]')).toHaveCount(0);
   }
+  await page.locator('[data-project="next-chapter"] .project-screenshot').click();
+  await page.locator('a[href$="#walkthrough"]').click();
+  const video = page.locator('#walkthrough video[controls]');
+  await expect(video).toBeVisible();
+  await expect(video).toHaveAttribute('src', '/documents/next-chapter.mp4');
+  await expect(video).toHaveAttribute('preload', 'none');
+  expect(requests).toEqual([]);
 });

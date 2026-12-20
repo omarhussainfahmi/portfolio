@@ -7,7 +7,7 @@ import { projects, getCaseSections } from '../data/projects';
 import type { Project } from '../data/projects';
 import { Tags, ExternalLink, useInteractive } from '../components/ui';
 import ProjectGallery from '../components/ProjectGallery';
-import ProjectVideo from '../components/ProjectVideo';
+import { arabic } from '../locale';
 import { NotFound } from '../App';
 
 function cover(project: Project) {
@@ -234,9 +234,9 @@ export default function Detail({ caseStudy = false }: { caseStudy?: boolean }) {
           {project.liveUrl && !project.liveUnavailable && (
             <ExternalLink
               className={'button ' + (caseStudy ? 'primary' : 'secondary')}
-              href={project.liveUrl}
+              href={arabic() && project.liveUrlAr ? project.liveUrlAr : project.liveUrl}
             >
-              Live demo
+              {project.liveLabel ?? 'Live demo'}
             </ExternalLink>
           )}
           {project.privateRepository ? (
@@ -251,10 +251,10 @@ export default function Detail({ caseStudy = false }: { caseStudy?: boolean }) {
               GitHub repository
             </ExternalLink>
           )}
-          {project.videoUrl && (
-            <ExternalLink className="button secondary" href={project.videoUrl}>
-              LinkedIn video
-            </ExternalLink>
+          {!caseStudy && project.videoUrl && (
+            <Link className="button secondary" to="#walkthrough">
+              Watch walkthrough
+            </Link>
           )}
           {project.documentationUrl && (
             <a className="button secondary" href={project.documentationUrl} download>
@@ -275,25 +275,27 @@ export default function Detail({ caseStudy = false }: { caseStudy?: boolean }) {
           diagrams, evaluation, and user manual.
         </p>
       )}
-      {project.videoEmbedUrl && (
+      {!caseStudy && project.videoUrl && (
         <section id="walkthrough" className="detail-video">
           <div>
             <h2>See Next Chapter in action</h2>
-            <p>
-              Watch our team’s walkthrough of the book discovery platform. The video loads from
-              LinkedIn when you select play.
-            </p>
+            <p>Watch our team’s walkthrough of the book discovery platform.</p>
           </div>
-          <ProjectVideo project={project} />
+          <video
+            controls
+            playsInline
+            preload="none"
+            poster={project.image}
+            src={project.videoUrl}
+            aria-label="Next Chapter walkthrough"
+          >
+            <a href={project.videoUrl}>Watch walkthrough</a>
+          </video>
         </section>
       )}
       {project.evidence && (
         <section className="evidence-section">
-          <h2>
-            {project.privateRepository
-              ? 'Explore the interactive showcase'
-              : 'Explore the work on GitHub'}
-          </h2>
+          <h2>{project.privateRepository ? 'Demo access' : 'Explore the work on GitHub'}</h2>
           <ul className="evidence-links">
             {project.evidence.map(({ label, url }) => (
               <li key={url}>

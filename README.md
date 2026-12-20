@@ -15,7 +15,7 @@ The four case studies explain how I handled competing bookings, out-of-order mar
 | Project | What to look for |
 | --- | --- |
 | [Stocklumo](https://omar-hussain-fahmi-portfolio.pages.dev/case-studies/stocklumo/) | How one market feed serves multiple browsers, how the app handles late quotes and how I tested recovery. Includes links to source, release checks and commit history. |
-| [Mirfaq](https://omar-hussain-fahmi-portfolio.pages.dev/case-studies/mirfaq/) | Arabic and English layouts, competing appointment requests, SQL transactions, access controls and recovery testing. The public demo supports browsing. The source remains private. |
+| [Mirfaq](https://omar-hussain-fahmi-portfolio.pages.dev/case-studies/mirfaq/) | Arabic and English layouts, competing appointment requests, SQL transactions, access controls and recovery testing. The protected demo supports simulated checkout. A separate public showcase supports browsing. The source remains private. |
 | [Next Chapter](https://omar-hussain-fahmi-portfolio.pages.dev/case-studies/next-chapter/) | A university team project connecting Google Books to MySQL reading lists. Includes my responsibilities, a project report and an optional walkthrough. |
 | [ASP.NET MVC sample](https://omar-hussain-fahmi-portfolio.pages.dev/case-studies/asp-net-project/) | How Razor posts a form to an MVC controller. The study separates the runnable validation flow from dependency injection and persistence exercises. |
 
@@ -24,7 +24,7 @@ The four case studies explain how I handled competing bookings, out-of-order mar
 - **Interface.** React 19, TypeScript, React Router and CSS. The home page uses four independently animated Blender renders, a draggable globe centered on Jeddah and interactive project previews. The gallery supports keyboard navigation, swiping, zoom and pan. Pause animations from the menu or use the operating system’s reduced-motion preference.
 - **Delivery.** Vite builds the client. [The prerenderer](scripts/prerender.tsx) writes HTML, page metadata, a sitemap, robots.txt, a 404 page and a hash for the initial preferences script. Most of the site can be read before React starts.
 - **Public data.** A [Cloudflare Pages Worker](server/worker.ts) serves `GET /api/github`. It requests one public account, validates the data and returns a small set of fields. The browser starts the request near the GitHub section. The site reuses a snapshot for 15 minutes and can show a time-stamped copy during an outage for up to six hours. Project and profile links stay available independently.
-- **Access.** Search with Ctrl/⌘ + K or use the navigation menu. All project screenshots and fonts are self-hosted. The LinkedIn player loads only on request.
+- **Access.** Search with Ctrl/⌘ + K or use the navigation menu. All project screenshots and fonts are self-hosted. The Next Chapter walkthrough is self-hosted on its project page.
 
 ## Local development
 

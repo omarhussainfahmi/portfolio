@@ -5,8 +5,8 @@ Omar Hussain Fahmi supplied the public profile, work history, education, certifi
 ## Project evidence
 
 - [Stocklumo](https://github.com/omarhussainfahmi/stocklumo) contains the public implementation, tests, workflow and history. The portfolio uses Omar’s 13 screenshots. The dark home page is the cover.
-- [Mirfaq’s public showcase](https://mirfaq-by-omar.vercel.app/en/showcase) demonstrates bilingual commerce and care workflows with fictional data. Its source is private. The gallery starts with sign-in and the Arabic guest account overview.
-- [Next Chapter](https://github.com/qus0i/Graduation-project) is a team project. The library welcome screen is the project cover. The gallery presents 11 screenshots supplied by Omar, followed by the original homepage wireframe from the repository. The [team walkthrough](https://lnkd.in/p/evh-tuQV) loads from LinkedIn only when requested. The project report and CV are separate owner downloads.
+- [Mirfaq’s public showcase](https://mirfaq-by-omar.vercel.app/en/showcase) demonstrates bilingual commerce and care workflows with fictional data. Its source is private. The [protected customer demo](https://mirfaq-coast.vercel.app/en) requires Vercel access and uses simulated payments. Omar supplied all 26 Coastal screenshots.
+- [Next Chapter](https://github.com/qus0i/Graduation-project) is a team project. The library welcome screen is the project cover. The gallery presents 11 screenshots supplied by Omar, followed by the original homepage wireframe from the repository. The portfolio serves the team walkthrough from the owner-supplied MP4 in public/documents, outside GitHub. The project report and CV are separate owner downloads.
 - [The ASP.NET MVC sample](https://github.com/omarhussainfahmi/ASP.NET-project-Full-dummy-sample-) supplies the implementation details. The project page separates technical assessment and proposed improvements from existing features.
 - Engineering Notes at `/blog` links to sections of the project case studies. Standalone articles appear only when supplied.
 
@@ -14,7 +14,7 @@ Omar Hussain Fahmi supplied the public profile, work history, education, certifi
 
 The original Next Chapter walkthrough remains available even though its hosted demo is offline.
 
-The Stocklumo [release run](https://github.com/omarhussainfahmi/stocklumo/actions/runs/44383902755) documents four verification areas. Mirfaq figures come from the private 7 December release report. The Next Chapter figures come from the team evaluation and have no reported sample size. The ASP.NET result comes from running CRUDTests locally at f0289bb against .NET 8 with 17 successes. These are historical results for the named versions.
+The Stocklumo [release run](https://github.com/omarhussainfahmi/stocklumo/actions/runs/44383902755) documents four verification areas. Mirfaq figures come from the private December Coastal and customer release reports and the 20 December verification run. The Next Chapter figures come from the team evaluation and have no reported sample size. The ASP.NET result comes from running CRUDTests locally at f0289bb against .NET 8 with 17 successes. These are historical results for the named versions.
 
 ## Artwork
 

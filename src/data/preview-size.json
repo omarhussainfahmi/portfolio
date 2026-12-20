@@ -28,19 +28,15 @@
     "height": 418
   },
   "/images/mirfaq-home.webp": {
-    "width": 1440,
-    "height": 950
+    "width": 1901,
+    "height": 953
   },
-  "/images/mirfaq-account-ar.webp": {
-    "width": 1915,
-    "height": 958
+  "/images/mirfaq-dark-ar.webp": {
+    "width": 1899,
+    "height": 920
   },
-  "/images/mirfaq-catalog.webp": {
-    "width": 1912,
-    "height": 925
-  },
-  "/images/mirfaq-sign-in.webp": {
-    "width": 1917,
-    "height": 816
+  "/images/mirfaq-walking.webp": {
+    "width": 1901,
+    "height": 929
   }
 }

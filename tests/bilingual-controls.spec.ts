@@ -41,14 +41,14 @@ for (const lang of ['ar', 'en']) {
         rtl ? 'matrix(-1, 0, 0, 1, 0, 0)' : 'none',
       );
       await page.keyboard.press(rtl ? 'ArrowLeft' : 'ArrowRight');
-      await expect(photo).toHaveAttribute('src', '/images/mirfaq-account-ar.webp');
+      await expect(photo).toHaveAttribute('src', '/images/mirfaq-dark-ar.webp');
       await page.keyboard.press(rtl ? 'ArrowRight' : 'ArrowLeft');
-      await expect(photo).toHaveAttribute('src', '/images/mirfaq-sign-in.webp');
+      await expect(photo).toHaveAttribute('src', '/images/mirfaq-home.webp');
       const stage = page.locator('#image-stage');
       const touch = (clientX: number) => [{ clientX, clientY: 110, identifier: 1 }];
       await stage.dispatchEvent('touchstart', { touches: touch(rtl ? 40 : 180) });
       await stage.dispatchEvent('touchend', { touches: [], changedTouches: touch(rtl ? 180 : 40) });
-      await expect(photo).toHaveAttribute('src', '/images/mirfaq-account-ar.webp');
+      await expect(photo).toHaveAttribute('src', '/images/mirfaq-dark-ar.webp');
       await page.keyboard.press('Escape');
       await expect(page.locator('dialog')).toHaveCount(0);
     },

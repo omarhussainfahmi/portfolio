@@ -14,7 +14,7 @@ foreach ($backup in @(@{Path=$sourcePath;Name='source'}, @{Path=$websitePath;Nam
 Compress-Archive -Path (Join-Path $projectRoot 'dist/*') -DestinationPath $websitePath -Force
 $temporaryZip = Join-Path ([System.IO.Path]::GetTempPath()) ('portfolio-source-' + [guid]::NewGuid().ToString('N') + '.zip')
 $files = @(git -C $projectRoot ls-files --cached --others --exclude-standard)
-$files += @('public/OmarHussainCV.pdf', 'public/documents/next-chapter-documentation.docx', '.openai/hosting.json', 'docs/READINESS-AUDIT.md', 'docs/VERIFICATION.md')
+$files += @('public/OmarHussainCV.pdf', 'public/documents/next-chapter-documentation.docx', 'public/documents/next-chapter.mp4', '.openai/hosting.json', 'docs/READINESS-AUDIT.md', 'docs/VERIFICATION.md')
 foreach ($privateDirectory in @('docs/internal', 'docs/qa')) {
   $privatePath = Join-Path $projectRoot $privateDirectory
   if (Test-Path -LiteralPath $privatePath) { $files += Get-ChildItem -LiteralPath $privatePath -Recurse -File | ForEach-Object { [System.IO.Path]::GetRelativePath($projectRoot, $_.FullName) } }

@@ -21,7 +21,7 @@ export function openProject(e: MouseEvent, navigate: NavigateFunction) {
   const origin = link.closest('.project-card,.detail-hero,.study-index>a,.related-projects a');
   const art =
     origin?.querySelector<HTMLElement>(
-      '.project-art,.video-showcase,.detail-cover,.study-thumb,[data-project]',
+      '.project-art,.detail-cover,.study-thumb,[data-project]',
     ) || origin?.querySelector<HTMLElement>('img');
   if (!art) return;
   e.preventDefault();

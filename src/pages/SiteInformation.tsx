@@ -77,16 +77,14 @@ export default function SiteInformation({ terms = false }: { terms?: boolean }) 
           <ExternalLink className="text-link" href="https://www.cloudflare.com/privacypolicy/">
             Cloudflare privacy information
           </ExternalLink>
-          <h2>GitHub and optional LinkedIn videos</h2>
+          <h2>GitHub and video playback</h2>
           <p>
             When you reach the GitHub section, this site requests a summary of Omar’s public
             activity from a Cloudflare Pages Function. It fetches public data from GitHub without
             forwarding your cookies or contact details. The browser reuses a public summary for 15
             minutes. If GitHub is unavailable, the server can show its last successful update for up
-            to six hours, with the original timestamp. LinkedIn's embedded player is loaded only
-            after you choose the video button. Loading it connects your browser to LinkedIn, which
-            may use cookies and process information under its own policy. You can browse the
-            portfolio without loading that player.
+            to six hours, with the original timestamp. The Next Chapter walkthrough plays directly
+            from this site.
           </p>
           <div className="policy-related">
             <ExternalLink
@@ -94,12 +92,6 @@ export default function SiteInformation({ terms = false }: { terms?: boolean }) 
               href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
             >
               GitHub privacy information
-            </ExternalLink>
-            <ExternalLink
-              className="text-link"
-              href="https://www.linkedin.com/legal/privacy-policy"
-            >
-              LinkedIn privacy information
             </ExternalLink>
           </div>
           <h2>Your choices and questions</h2>

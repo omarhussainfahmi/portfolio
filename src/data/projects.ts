@@ -27,7 +27,8 @@ export interface Project {
   githubUrl: string;
   privateRepository?: boolean;
   videoUrl?: string;
-  videoEmbedUrl?: string;
+  liveLabel?: string;
+  liveUrlAr?: string;
   documentationUrl?: string;
   featured: boolean;
   caseStudy?: string;
@@ -122,8 +123,7 @@ export const projects: Project[] = [
     liveUrl: 'https://nextchapter-53bl2.ondigitalocean.app',
     liveUnavailable: true,
     githubUrl: 'https://github.com/qus0i/Graduation-project',
-    videoUrl: 'https://lnkd.in/p/evh-tuQV',
-    videoEmbedUrl: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7346077985780723713',
+    videoUrl: '/documents/next-chapter.mp4',
     documentationUrl:
       'https://omar-hussain-fahmi-portfolio.pages.dev/documents/next-chapter-documentation.docx',
     featured: true,
