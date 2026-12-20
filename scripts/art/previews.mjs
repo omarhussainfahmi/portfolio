@@ -11,7 +11,7 @@ const sources = [
   'images/stocklumo-market-overview',
   'images/stocklumo-watchlist',
   'images/stocklumo-stock-spotlight',
-  'images/mirfaq-home',
+  'images/mirfaq-coastal-home',
   'images/mirfaq-dark-ar',
   'images/mirfaq-walking',
 ];

@@ -95,7 +95,7 @@ test('gallery preserves selected Mirfaq images, wraps with keys and returns focu
   await page.goto('/projects/mirfaq/');
   const images = page.locator('.project-gallery figure img');
   await expect(images).toHaveCount(26);
-  await expect(images.nth(0)).toHaveAttribute('src', '/images/mirfaq-home.webp');
+  await expect(images.nth(0)).toHaveAttribute('src', '/images/mirfaq-coastal-home.webp');
   await expect(images.nth(1)).toHaveAttribute('src', '/images/mirfaq-dark-ar.webp');
   await page.getByRole('link', { name: 'View gallery' }).click();
   const first = page.getByRole('button', { name: /Enlarge: Storefront and clinic/ });
@@ -118,7 +118,7 @@ test('both languages preserve the full project list, tags and contact routes', a
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
     const cards = page.locator('#projects .project-card');
     await expect(cards).toHaveCount(4);
-    await expect(cards.nth(1).locator('img')).toHaveAttribute('src', '/images/mirfaq-home.webp');
+    await expect(cards.nth(1).locator('img')).toHaveAttribute('src', '/images/mirfaq-coastal-home.webp');
     await expect(cards.nth(1).locator('a[href*="github.com"]')).toHaveCount(0);
     await expect(cards.nth(2).locator('.tags span')).toHaveText([
       'HTML',
@@ -399,7 +399,7 @@ test('zoom allows inspection and pan, then resets when the screenshot changes', 
     .toBeGreaterThan(2);
   await page.keyboard.press('ArrowRight');
   await expect.poll(() => stage.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
-  await expect(stage.locator('img')).toHaveAttribute('src', '/images/mirfaq-home.webp');
+  await expect(stage.locator('img')).toHaveAttribute('src', '/images/mirfaq-coastal-home.webp');
   const box = await stage.boundingBox();
   await page.mouse.move(box!.x + 240, box!.y + 130);
   await page.mouse.down();

@@ -32,6 +32,21 @@ for (const lang of ['ar', 'en']) {
       await expect(page.getByRole('option')).toHaveCount(1);
       await q.press('Enter');
       await expect(page).toHaveURL(/projects\/mirfaq$/);
+      const live = 'https://mirfaq-by-omar.vercel.app/' + lang;
+      await expect(page.locator('#gallery a[href^="https://mirfaq-"]')).toHaveAttribute(
+        'href',
+        live,
+      );
+      await expect(
+        page
+          .locator('a[href*="vercel.app"]')
+          .evaluateAll((links) => links.map((link) => link.getAttribute('href'))),
+      ).resolves.toEqual([
+        live,
+        'https://mirfaq-by-omar.vercel.app/en',
+        'https://mirfaq-by-omar.vercel.app/ar',
+        live,
+      ]);
       await page.locator('#gallery figure button').first().click();
       const photo = page.locator('dialog img'),
         actions = page.locator('.lightbox-actions');
@@ -43,7 +58,7 @@ for (const lang of ['ar', 'en']) {
       await page.keyboard.press(rtl ? 'ArrowLeft' : 'ArrowRight');
       await expect(photo).toHaveAttribute('src', '/images/mirfaq-dark-ar.webp');
       await page.keyboard.press(rtl ? 'ArrowRight' : 'ArrowLeft');
-      await expect(photo).toHaveAttribute('src', '/images/mirfaq-home.webp');
+      await expect(photo).toHaveAttribute('src', '/images/mirfaq-coastal-home.webp');
       const stage = page.locator('#image-stage');
       const touch = (clientX: number) => [{ clientX, clientY: 110, identifier: 1 }];
       await stage.dispatchEvent('touchstart', { touches: touch(rtl ? 40 : 180) });

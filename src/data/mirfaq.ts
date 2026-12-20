@@ -9,7 +9,7 @@ export const mirfaq: Project = {
     'A bilingual pet store and clinic where customers can check branch stock, book care and manage visits in Jeddah.',
   longDescription:
     'I built Mirfaq around two Jeddah branches. Customers can check which branch has a carrier in stock, book a vet visit and keep reminders for each pet. The same platform supports a shop, a clinic or both in Arabic and English.',
-  status: 'Protected demo · Simulated payments',
+  status: 'Public website · Browse only',
   technologies: [
     'Next.js',
     'TypeScript',
@@ -20,11 +20,11 @@ export const mirfaq: Project = {
     'Playwright',
   ],
   cardTechnologies: ['Next.js', 'TypeScript', 'ASP.NET Core 10', 'SQL Server'],
-  image: '/images/mirfaq-home.webp',
-  cardImage: '/images/mirfaq-home.webp',
+  image: '/images/mirfaq-coastal-home.webp',
+  cardImage: '/images/mirfaq-coastal-home.webp',
   gallery: [
     {
-      src: '/images/mirfaq-home.webp',
+      src: '/images/mirfaq-coastal-home.webp',
       alt: 'Storefront and clinic booking on the Jeddah beachfront',
       caption: 'Storefront and clinic booking on the Jeddah beachfront',
     },
@@ -51,12 +51,12 @@ export const mirfaq: Project = {
       caption: 'Shop by pet and browse featured products',
     },
     {
-      src: '/images/mirfaq-catalog.webp',
+      src: '/images/mirfaq-coastal-catalog.webp',
       alt: 'Search, filters and sorting for 16 products',
       caption: 'Search, filters and sorting for 16 products',
     },
     {
-      src: '/images/mirfaq-catalog-grid.webp',
+      src: '/images/mirfaq-coastal-catalog-grid.webp',
       alt: 'Product prices, favorites and quick add buttons',
       caption: 'Product prices, favorites and quick add buttons',
     },
@@ -106,12 +106,12 @@ export const mirfaq: Project = {
       caption: 'Opening hours and services at both Jeddah branches',
     },
     {
-      src: '/images/mirfaq-sign-in.webp',
+      src: '/images/mirfaq-coastal-sign-in.webp',
       alt: 'Google, email and demo sign-in options',
       caption: 'Google, email and demo sign-in options',
     },
     {
-      src: '/images/mirfaq-account-ar.webp',
+      src: '/images/mirfaq-coastal-account-ar.webp',
       alt: 'Arabic account overview with a saved shopping bag',
       caption: 'Arabic account overview with a saved shopping bag',
     },
@@ -157,10 +157,10 @@ export const mirfaq: Project = {
     },
   ],
   galleryInvite:
-    'These screenshots show the latest demo. Vercel access is required. Use fictional details only. The public showcase above is open for browsing.',
-  liveUrl: 'https://mirfaq-coast.vercel.app/en',
-  liveUrlAr: 'https://mirfaq-coast.vercel.app/ar',
-  liveLabel: 'Protected demo',
+    'The gallery shows the Coastal redesign. The public website uses the earlier layout and lets you browse the shop, clinic and branches.',
+  liveUrl: 'https://mirfaq-by-omar.vercel.app/en',
+  liveUrlAr: 'https://mirfaq-by-omar.vercel.app/ar',
+  liveLabel: 'Live website',
   githubUrl: 'https://github.com/omarhussainfahmi/mirfaq',
   privateRepository: true,
   featured: true,
@@ -175,13 +175,11 @@ export const mirfaq: Project = {
   technical: [
     'Next.js serves the storefront on Vercel. The ASP.NET Core API on MonsterASP checks branch stock, prices and appointment holds in SQL Server.',
     'Firebase supports email and Google sign-in. The API verifies identity before opening a session.',
-    'The protected demo supports customer bookings and simulated checkout. Staff tools stay restricted. The public showcase is browse-only.',
+    'The public website uses fictional data. The full application supports bookings and simulated checkout. Administrators sign in with a second factor.',
   ],
   evidence: [
-    { label: 'Protected demo in English', url: 'https://mirfaq-coast.vercel.app/en' },
-    { label: 'Protected demo in Arabic', url: 'https://mirfaq-coast.vercel.app/ar' },
-    { label: 'Public showcase in English', url: 'https://mirfaq-by-omar.vercel.app/en/showcase' },
-    { label: 'Public showcase in Arabic', url: 'https://mirfaq-by-omar.vercel.app/ar/showcase' },
+    { label: 'Live website in English', url: 'https://mirfaq-by-omar.vercel.app/en' },
+    { label: 'Live website in Arabic', url: 'https://mirfaq-by-omar.vercel.app/ar' },
   ],
 };
 
@@ -204,7 +202,7 @@ export const mirfaqCaseSections = [
   ],
   [
     'Pet owner portal and staff operations',
-    'Owners can add pets, change appointments and track reminders and orders. In the full application, staff can handle reception, inventory, fulfillment and refunds. Role and branch checks protect records. I kept those tools separate from the customer demo.',
+    'Owners can add pets, change appointments and track reminders and orders. Staff dashboards cover reception, inventory, fulfillment and refunds. The API checks roles and branch access. I verified that unauthorized visitors could not open staff tools.',
   ],
   [
     'Security and integration boundaries',
@@ -212,7 +210,7 @@ export const mirfaqCaseSections = [
   ],
   [
     'Phase 3: Reliability and recovery',
-    'The December release passed 84 browser journeys and 12 visual checks. An isolated run also covered 21 API tests and 38 integration checks. I tested competing requests for stock and appointments, then restored a database backup and checked that an owner could retrieve an order and an appointment.',
+    'Before the staff update, 84 browser journeys and 12 visual checks passed. I also tested competing requests for stock and appointments. For the staff release, I checked 12 bilingual authentication forms, verified administrator two-factor sign-in and restored an encrypted database backup.',
   ],
   [
     'Bilingual design and accessibility',
@@ -224,7 +222,7 @@ export const mirfaqCaseSections = [
   ],
   [
     'Development history and what reviewers can try',
-    'The gallery follows the protected Coastal release from the storefront to an appointment and its reminder. Reviewers with Vercel access can try the customer flow using fictional details. Payments are simulated. The earlier public showcase lets anyone browse business profiles in either language. Source code and staff tools remain private.',
+    'The live website opens directly in Arabic or English. Visitors can browse products, compare care services and check branch hours without signing in. The gallery shows the newer Coastal interface, including account and booking screens. Checkout in the full application uses simulated payments.',
   ],
   [
     'What remains before a merchant launch',

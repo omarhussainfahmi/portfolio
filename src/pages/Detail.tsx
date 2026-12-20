@@ -295,7 +295,7 @@ export default function Detail({ caseStudy = false }: { caseStudy?: boolean }) {
       )}
       {project.evidence && (
         <section className="evidence-section">
-          <h2>{project.privateRepository ? 'Demo access' : 'Explore the work on GitHub'}</h2>
+          <h2>{project.privateRepository ? 'Explore Mirfaq' : 'Explore the work on GitHub'}</h2>
           <ul className="evidence-links">
             {project.evidence.map(({ label, url }) => (
               <li key={url}>

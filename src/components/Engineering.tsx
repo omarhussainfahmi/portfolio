@@ -8,7 +8,7 @@ const plans: Record<string, { role: string; metric: string; proof: string }> = {
     role: 'I built the bilingual shop, booking API and SQL workflows. The hardest part was keeping one appointment available to just one customer.',
     metric: '84 browser tests passed',
     proof:
-      'The December release also passed 12 visual checks and all seven CI checks.',
+      'Before the staff update, 12 visual checks also passed. The staff release verified two-factor sign-in and database recovery.',
   },
   stocklumo: {
     role: 'I built a shared quote stream and research tools so several browsers can follow a stock without each opening a provider connection.',

@@ -22,6 +22,7 @@ Use the **generated** `dist/_headers`. The build hashes the exact theme and layo
 ## Release checks
 
 - Compare the deployed client file names with the built HTML. Check the home page, all four projects, all three case studies, Engineering Notes, Privacy, Terms and the 404 response for a missing route.
+- Verify that Mirfaq links on the homepage, project and case study open the public storefront directly in the matching language. Keep only Coastal screenshots in the gallery. Keep owner archives, staff addresses and access instructions outside the site.
 - Check video playback and seeking. Check both downloads against the approved local files. Verify the social image, icons, sitemap, robots.txt and WebP and AVIF files.
 - `GET /api/github` returns public JSON with its original observation time when GitHub is available. Check that a second request can reuse the snapshot. A failed provider request should leave the project and profile links usable. A POST must return 405 and an unknown API route must return 404.
 - Inspect the live page for blocked scripts, hydration errors, missing images or broken contact links. Check the About summary and project engineering links in both languages.

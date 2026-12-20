@@ -11,7 +11,7 @@ try {
   ).toString('base64');
   for (const [slug, name, caption, asset, accent] of [
     ['stocklumo', 'Stocklumo', 'Streaming market data', 'images/stocklumo-home-dark', '#67e7bb'],
-    ['mirfaq', 'Mirfaq', 'Bilingual commerce & booking', 'images/mirfaq-home', '#97d4ff'],
+    ['mirfaq', 'Mirfaq', 'Bilingual commerce & booking', 'images/mirfaq-coastal-home', '#97d4ff'],
     ['next-chapter', 'Next Chapter', 'Book discovery & reading lists', 'images/next-chapter-cover', '#f1b691'],
     ['asp-net-project', 'ASP.NET', 'MVC validation & service design', 'art/code', '#b0a2ff'],
   ]) {
