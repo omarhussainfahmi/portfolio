@@ -241,9 +241,63 @@ export async function eventResponse(req: Request) {
   }
   return new Response(null, { status: 204, headers: { ...headers, 'Cache-Control': 'no-store' } });
 }
+// Pages can return the entire MP4 for a media player's two-byte probe.
+async function walkthrough(request: Request, env: Hosting) {
+  const asset = await env.ASSETS.fetch(request);
+  if (asset.status !== 200 || !asset.headers.get('content-type')?.startsWith('video/mp4'))
+    return asset;
+  const headers = new Headers(asset.headers);
+  headers.set('Accept-Ranges', 'bytes');
+  const size = Number(headers.get('Content-Length'));
+  const range = /^bytes=([0-9]*)-([0-9]*)$/i.exec(request.headers.get('Range') ?? '');
+  const validator = request.headers.get('If-Range');
+  if (
+    !asset.body ||
+    !size ||
+    !range ||
+    (!range[1] && !range[2]) ||
+    (validator && validator !== headers.get('etag') && validator !== headers.get('last-modified'))
+  )
+    return new Response(asset.body, { headers });
+  const start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+  const end = range[1] && range[2] ? Math.min(size - 1, Number(range[2])) : size - 1;
+  if (start > end) {
+    void asset.body.cancel();
+    return new Response(null, { status: 416, headers: { 'Content-Range': 'bytes */' + size } });
+  }
+  headers.set('Content-Range', 'bytes ' + start + '-' + end + '/' + size);
+  headers.set('Content-Length', String(end - start + 1));
+  headers.set('Cache-Control', 'private, no-store');
+  const reader = asset.body.getReader();
+  let offset = 0;
+  const body = new ReadableStream<Uint8Array>({
+    async pull(controller) {
+      while (offset <= end) {
+        const { done, value } = await reader.read();
+        if (done) throw new Error('Incomplete video');
+        const base = offset;
+        offset += value.byteLength;
+        if (offset <= start) continue;
+        controller.enqueue(value.subarray(Math.max(start - base, 0), end - base + 1));
+        if (offset > end) {
+          controller.close();
+          void reader.cancel();
+        }
+        return;
+      }
+    },
+    cancel: () => reader.cancel(),
+  });
+  return new Response(body, { status: 206, headers });
+}
 export default {
   async fetch(request: Request, env: Hosting, ctx: Context) {
     const path = new URL(request.url).pathname;
+    if (
+      path === '/documents/next-chapter.mp4' &&
+      (request.method === 'GET' || request.method === 'HEAD')
+    )
+      return walkthrough(request, env);
     if (path.startsWith('/api/events/')) return eventResponse(request);
     if (!path.startsWith('/api/')) return env.ASSETS.fetch(request);
     const edge =

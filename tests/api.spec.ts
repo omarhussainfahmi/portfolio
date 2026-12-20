@@ -101,9 +101,9 @@ test('provider outages are bounded, sanitized and retryable', async () => {
   }
 });
 
-test('worker only handles the API namespace and forwards asset requests', async ({ request }) => {
+test('worker handles the API and walkthrough and forwards other assets', async ({ request }) => {
   const routes = JSON.parse(await readFile('dist/_routes.json', 'utf8'));
-  expect(routes.include).toEqual(['/api/*']);
+  expect(routes.include).toEqual(['/api/*', '/documents/next-chapter.mp4']);
   expect(await readFile('dist/_worker.js', 'utf8')).toContain('ASSETS');
   const env = { ASSETS: { fetch: async (req: Request) => new Response(req.url) } };
   const ctx = { waitUntil: () => {} };
@@ -202,4 +202,33 @@ test('a cold provider rate limit is briefly shared, then real data can recover',
   expect((await serveFeed(new Request(url), working, cache, ctx)).status).toBe(200);
   expect((await serveFeed(new Request(url), offline, cache, ctx)).status).toBe(200);
   expect(calls).toBe(3);
+});
+
+test('walkthrough supports playback probes, seeks, suffixes and invalid ranges', async () => {
+  const env = {
+    ASSETS: {
+      fetch: async () =>
+        new Response('0123456789', {
+          headers: { 'Content-Type': 'video/mp4', 'Content-Length': '10' },
+        }),
+    },
+  };
+  for (const [range, status, content, body] of [
+    ['bytes=0-1', 206, 'bytes 0-1/10', '01'],
+    ['bytes=3-', 206, 'bytes 3-9/10', '3456789'],
+    ['bytes=-2', 206, 'bytes 8-9/10', '89'],
+    ['bytes=10-', 416, 'bytes */10', ''],
+    ['', 200, null, '0123456789'],
+  ] as const) {
+    const res = await worker.fetch(
+      new Request('https://portfolio.example/documents/next-chapter.mp4', {
+        headers: { Range: range },
+      }),
+      env,
+      { waitUntil: () => {} },
+    );
+    expect(res.status).toBe(status);
+    expect(res.headers.get('content-range')).toBe(content);
+    expect(await res.text()).toBe(body);
+  }
 });
