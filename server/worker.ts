@@ -241,6 +241,10 @@ export async function eventResponse(req: Request) {
   }
   return new Response(null, { status: 204, headers: { ...headers, 'Cache-Control': 'no-store' } });
 }
+// Pages can omit Content-Length from the asset binding. Use the size of this build's MP4.
+declare const __WALKTHROUGH_SIZE__: number;
+const videoSize = typeof __WALKTHROUGH_SIZE__ === 'number' ? __WALKTHROUGH_SIZE__ : 0;
+
 // Pages can return the entire MP4 for a media player's two-byte probe.
 async function walkthrough(request: Request, env: Hosting) {
   const asset = await env.ASSETS.fetch(request);
@@ -248,7 +252,7 @@ async function walkthrough(request: Request, env: Hosting) {
     return asset;
   const headers = new Headers(asset.headers);
   headers.set('Accept-Ranges', 'bytes');
-  const size = Number(headers.get('Content-Length'));
+  const size = Number(headers.get('Content-Length')) || videoSize;
   const range = /^bytes=([0-9]*)-([0-9]*)$/i.exec(request.headers.get('Range') ?? '');
   const validator = request.headers.get('If-Range');
   if (

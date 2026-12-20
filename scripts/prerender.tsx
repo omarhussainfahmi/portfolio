@@ -1,4 +1,4 @@
-import { copyFile, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import { stat, copyFile, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { resolve, dirname } from 'node:path';
 import { build, createServer, loadEnv } from 'vite';
@@ -105,8 +105,13 @@ try {
   await vite.close();
 }
 // The Pages direct-upload package includes a self-contained Module Worker.
+const videoSize = await stat('dist/documents/next-chapter.mp4').then(
+  (file) => file.size,
+  () => 0,
+);
 await build({
   configFile: false,
+  define: { __WALKTHROUGH_SIZE__: String(videoSize) },
   build: {
     target: 'es2022',
     emptyOutDir: false,
