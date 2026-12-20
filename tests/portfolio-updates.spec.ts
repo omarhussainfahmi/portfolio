@@ -106,11 +106,14 @@ test('Next Chapter offers a local walkthrough only on the project page', async (
     await page.goto(url);
     await expect(page.locator('video,iframe,a[href*="lnkd.in"],a[href$=".mp4"]')).toHaveCount(0);
   }
+  expect(requests).toEqual([]);
+  // WebKit can probe native media even with preload="none" once the project opens.
   await page.locator('[data-project="next-chapter"] .project-screenshot').click();
   await page.locator('a[href$="#walkthrough"]').click();
   const video = page.locator('#walkthrough video[controls]');
   await expect(video).toBeVisible();
   await expect(video).toHaveAttribute('src', '/documents/next-chapter.mp4');
   await expect(video).toHaveAttribute('preload', 'none');
-  expect(requests).toEqual([]);
+  for (const url of requests)
+    expect(url).toBe(new URL('/documents/next-chapter.mp4', page.url()).href);
 });
