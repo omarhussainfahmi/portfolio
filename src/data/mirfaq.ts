@@ -9,7 +9,7 @@ export const mirfaq: Project = {
     'A bilingual pet store and clinic where customers can check branch stock, book care and manage visits in Jeddah.',
   longDescription:
     'I built Mirfaq around two Jeddah branches. Customers can check which branch has a carrier in stock, book a vet visit and keep reminders for each pet. The same platform supports a shop, a clinic or both in Arabic and English.',
-  status: 'Public website · Browse only',
+  status: 'Live demo · Simulated payments',
   technologies: [
     'Next.js',
     'TypeScript',
@@ -157,9 +157,9 @@ export const mirfaq: Project = {
     },
   ],
   galleryInvite:
-    'The gallery shows the Coastal redesign. The public website uses the earlier layout and lets you browse the shop, clinic and branches.',
-  liveUrl: 'https://mirfaq-by-omar.vercel.app/en',
-  liveUrlAr: 'https://mirfaq-by-omar.vercel.app/ar',
+    'Explore the Coastal storefront in Arabic or English. Use fictional details only. Payments are simulated.',
+  liveUrl: 'https://mirfaq-coast.vercel.app/en',
+  liveUrlAr: 'https://mirfaq-coast.vercel.app/ar',
   liveLabel: 'Live website',
   githubUrl: 'https://github.com/omarhussainfahmi/mirfaq',
   privateRepository: true,
@@ -175,11 +175,11 @@ export const mirfaq: Project = {
   technical: [
     'Next.js serves the storefront on Vercel. The ASP.NET Core API on MonsterASP checks branch stock, prices and appointment holds in SQL Server.',
     'Firebase supports email and Google sign-in. The API verifies identity before opening a session.',
-    'The public website uses fictional data. The full application supports bookings and simulated checkout. Administrators sign in with a second factor.',
+    'The storefront is public. Customer records require a Mirfaq session. Staff dashboards require a separate staff account and an authenticator code.',
   ],
   evidence: [
-    { label: 'Live website in English', url: 'https://mirfaq-by-omar.vercel.app/en' },
-    { label: 'Live website in Arabic', url: 'https://mirfaq-by-omar.vercel.app/ar' },
+    { label: 'Live website in English', url: 'https://mirfaq-coast.vercel.app/en' },
+    { label: 'Live website in Arabic', url: 'https://mirfaq-coast.vercel.app/ar' },
   ],
 };
 
@@ -222,7 +222,7 @@ export const mirfaqCaseSections = [
   ],
   [
     'Development history and what reviewers can try',
-    'The live website opens directly in Arabic or English. Visitors can browse products, compare care services and check branch hours without signing in. The gallery shows the newer Coastal interface, including account and booking screens. Checkout in the full application uses simulated payments.',
+    'The Coastal storefront opens in Arabic or English without a Vercel account. Visitors can search the shop, compare services and check appointment times. Customers sign in to manage their pets and bookings. The demo uses fictional data and simulates checkout. Staff access requires two-factor authentication.',
   ],
   [
     'What remains before a merchant launch',

@@ -32,7 +32,7 @@ for (const lang of ['ar', 'en']) {
       await expect(page.getByRole('option')).toHaveCount(1);
       await q.press('Enter');
       await expect(page).toHaveURL(/projects\/mirfaq$/);
-      const live = 'https://mirfaq-by-omar.vercel.app/' + lang;
+      const live = 'https://mirfaq-coast.vercel.app/' + lang;
       await expect(page.locator('#gallery a[href^="https://mirfaq-"]')).toHaveAttribute(
         'href',
         live,
@@ -43,8 +43,8 @@ for (const lang of ['ar', 'en']) {
           .evaluateAll((links) => links.map((link) => link.getAttribute('href'))),
       ).resolves.toEqual([
         live,
-        'https://mirfaq-by-omar.vercel.app/en',
-        'https://mirfaq-by-omar.vercel.app/ar',
+        'https://mirfaq-coast.vercel.app/en',
+        'https://mirfaq-coast.vercel.app/ar',
         live,
       ]);
       await page.locator('#gallery figure button').first().click();

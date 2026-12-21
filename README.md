@@ -15,7 +15,7 @@ The four case studies explain how I handled competing bookings, out-of-order mar
 | Project | What to look for |
 | --- | --- |
 | [Stocklumo](https://omar-hussain-fahmi-portfolio.pages.dev/case-studies/stocklumo/) | How one market feed serves multiple browsers, how the app handles late quotes and how I tested recovery. Includes links to source, release checks and commit history. |
-| [Mirfaq](https://omar-hussain-fahmi-portfolio.pages.dev/case-studies/mirfaq/) | Arabic and English layouts, competing appointment requests, SQL transactions, access controls and recovery testing. The [public site](https://mirfaq-by-omar.vercel.app/en) supports browsing. The gallery shows the Coastal redesign. The source remains private. |
+| [Mirfaq](https://omar-hussain-fahmi-portfolio.pages.dev/case-studies/mirfaq/) | Arabic and English layouts, competing appointment requests, SQL transactions, access controls and recovery testing. The [public site](https://mirfaq-coast.vercel.app/en) opens the Coastal storefront with simulated payments and separate staff authentication. The source remains private. |
 | [Next Chapter](https://omar-hussain-fahmi-portfolio.pages.dev/case-studies/next-chapter/) | A university team project connecting Google Books to MySQL reading lists. Includes my responsibilities, a project report and an optional walkthrough. |
 | [ASP.NET MVC sample](https://omar-hussain-fahmi-portfolio.pages.dev/case-studies/asp-net-project/) | How Razor posts a form to an MVC controller. The study separates the runnable validation flow from dependency injection and persistence exercises. |
 
